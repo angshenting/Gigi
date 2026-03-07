@@ -22,7 +22,7 @@ def encode_observation(obs: dict, config: ModelConfig = None) -> dict:
         dict of tensors (unbatched):
           hand: (52,) float
           dummy: (52,) float
-          context: (8,) float
+          context: (17,) float  — vuln(2) + dealer(4) + phase(2) + strain(5) + role(4)
           action_tokens: (L,) long — bid IDs or card52 IDs
           action_types: (L,) long — 0=bid, 1=card
           player_ids: (L,) long — 0=me, 1=LHO, 2=partner, 3=RHO
@@ -38,7 +38,7 @@ def encode_observation(obs: dict, config: ModelConfig = None) -> dict:
     hand = torch.tensor(obs['hand'], dtype=torch.float32)
     dummy = torch.tensor(obs['dummy'], dtype=torch.float32)
 
-    # Context: [vuln_us, vuln_them, dealer_rel_onehot(4), phase_onehot(2)]
+    # Context: [vuln(2), dealer(4), phase(2), strain(5), role(4)] = 17 dims
     if player in (0, 2):  # NS
         vuln_us = float(obs['vuln_ns'])
         vuln_them = float(obs['vuln_ew'])
@@ -56,8 +56,26 @@ def encode_observation(obs: dict, config: ModelConfig = None) -> dict:
     else:
         phase_onehot[1] = 1.0
 
+    # Strain: 5-dim one-hot (0=NT, 1=S, 2=H, 3=D, 4=C), all-zero during bidding
+    strain_onehot = [0.0] * 5
+    if obs.get('strain_i') is not None:
+        strain_onehot[obs['strain_i']] = 1.0
+
+    # Role: 4-dim one-hot (0=declarer, 1=dummy, 2=LHO, 3=RHO), all-zero during bidding
+    role_onehot = [0.0] * 4
+    declarer = obs.get('declarer')
+    if declarer is not None:
+        if player == declarer:
+            role_onehot[0] = 1.0       # declarer
+        elif player == (declarer + 2) % 4:
+            role_onehot[1] = 1.0       # dummy
+        elif player == (declarer + 1) % 4:
+            role_onehot[2] = 1.0       # LHO
+        else:
+            role_onehot[3] = 1.0       # RHO
+
     context = torch.tensor(
-        [vuln_us, vuln_them] + dealer_onehot + phase_onehot,
+        [vuln_us, vuln_them] + dealer_onehot + phase_onehot + strain_onehot + role_onehot,
         dtype=torch.float32,
     )
 
