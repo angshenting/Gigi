@@ -219,8 +219,6 @@ class GameState:
             'player': player,
             'dealer': self.deal.dealer,
             'legal_actions': self.legal_actions(),
-            'declarer': self.declarer,
-            'strain_i': self.strain_i,
         }
 
     def _remaining_hand(self, player: int) -> np.ndarray:
