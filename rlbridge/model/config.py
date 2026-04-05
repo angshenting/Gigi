@@ -19,7 +19,7 @@ class ModelConfig:
     # Input dimensions
     hand_dim: int = 52
     dummy_dim: int = 52
-    context_dim: int = 17     # vuln(2) + dealer(4) + phase(2) + hcp(1) + suit_len(4) + suit_qual(4)
+    context_dim: int = 8      # vuln_us, vuln_them, dealer_rel[4], phase[2]
 
     # Output dimensions
     num_bid_actions: int = 38  # PASS=0..7N=37

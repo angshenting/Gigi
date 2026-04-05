@@ -17,7 +17,7 @@ def test_bidding_observation_shapes(sample_deal):
 
     assert encoded['hand'].shape == (52,)
     assert encoded['dummy'].shape == (52,)
-    assert encoded['context'].shape == (17,)
+    assert encoded['context'].shape == (8,)
     assert encoded['legal_mask_bids'].shape == (38,)
     assert encoded['legal_mask_cards'].shape == (52,)
 
@@ -36,7 +36,7 @@ def test_collate_produces_batched_tensors(sample_deals):
 
     assert batch['hand'].shape == (B, 52)
     assert batch['dummy'].shape == (B, 52)
-    assert batch['context'].shape == (B, 17)
+    assert batch['context'].shape == (B, 8)
     assert batch['legal_mask_bids'].shape == (B, 38)
     assert batch['legal_mask_cards'].shape == (B, 52)
     assert batch['seq_mask'].dtype == torch.bool
