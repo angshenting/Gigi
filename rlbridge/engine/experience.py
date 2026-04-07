@@ -25,3 +25,4 @@ class GameResult:
     par_ns: Optional[int] = None  # PAR score from DDS (filled later)
     contract: Optional[str] = None
     auction: tuple = ()
+    opponent_type: str = 'self'  # 'self' or 'ben'

@@ -112,16 +112,76 @@ class SelfPlayTrainer:
                 self._checkpoint(iteration)
 
     def _self_play(self) -> list:
-        """Run self-play games (batched or vs BEN)."""
+        """Run self-play games (batched, vs BEN, or mixed pool)."""
+        n_games = self.training_config.games_per_iteration
+        pool_ratio = self.training_config.pool_ben_ratio
+
+        # Mixed pool: split between batched self-play and sequential BEN games
+        if self.ben_models is not None and 0 < pool_ratio < 1:
+            return self._self_play_pool(n_games, pool_ratio)
+
+        # Pure BEN opponent
         if self.ben_models is not None:
             return self._self_play_vs_ben()
 
+        # Pure self-play (batched)
         self.model.eval()
         temperature = compute_temperature(self.training_config, self.iteration)
-        deals = [Deal.random() for _ in range(self.training_config.games_per_iteration)]
+        deals = [Deal.random() for _ in range(n_games)]
         runner = BatchGameRunner(self.model, self.model_config,
                                  temperature, self.device)
         results = runner.play_games(deals)
+        self.model.train()
+        return results
+
+    def _self_play_pool(self, n_games: int, ben_ratio: float) -> list:
+        """Run mixed self-play: some batched NN-vs-NN, some sequential NN-vs-BEN."""
+        from rlbridge.engine.ben_agent import BenAgent
+
+        n_ben = int(n_games * ben_ratio)
+        n_self = n_games - n_ben
+
+        self.model.eval()
+        temperature = compute_temperature(self.training_config, self.iteration)
+        results = []
+
+        # Batched self-play games
+        if n_self > 0:
+            deals = [Deal.random() for _ in range(n_self)]
+            runner = BatchGameRunner(self.model, self.model_config,
+                                     temperature, self.device)
+            results.extend(runner.play_games(deals))
+
+        # Sequential BEN games
+        use_ben_reward = self.training_config.reward_mode == 'ben'
+        for i in range(n_ben):
+            deal = Deal.random()
+            agents = [
+                NNAgent(self.model, self.model_config,
+                        temperature=temperature, device=self.device),  # N
+                BenAgent(self.ben_models, deal),                       # E
+                NNAgent(self.model, self.model_config,
+                        temperature=temperature, device=self.device),  # S
+                BenAgent(self.ben_models, deal),                       # W
+            ]
+            try:
+                result = Game(agents, deal).play()
+                result.opponent_type = 'ben'
+            except Exception as e:
+                logger.debug(f"BEN pool game {i} failed: {e}")
+                continue
+
+            if use_ben_reward:
+                ref_agents = [BenAgent(self.ben_models, deal) for _ in range(4)]
+                try:
+                    ref_result = Game(ref_agents, deal).play()
+                    result.par_ns = ref_result.score_ns
+                except Exception as e:
+                    logger.debug(f"BEN reference game {i} failed: {e}")
+                    continue
+
+            results.append(result)
+
         self.model.train()
         return results
 
@@ -152,6 +212,7 @@ class SelfPlayTrainer:
             ]
             try:
                 result = Game(agents, deal).play()
+                result.opponent_type = 'ben'
             except Exception as e:
                 logger.debug(f"BEN game {i} failed: {e}")
                 continue
@@ -186,15 +247,15 @@ class SelfPlayTrainer:
     def _process_trajectories(self, results: list) -> list:
         """Convert game results into PPO training data."""
         all_trajectories = []
-        filter_ns = self.ben_models is not None
 
         for result in results:
             returns = assign_rewards(result)
+            is_ben_game = result.opponent_type == 'ben'
 
             for step, ret in zip(result.trajectory, returns):
-                # Skip EW steps when training vs BEN — BenAgent returns
+                # Skip EW steps in BEN games — BenAgent returns
                 # dummy log_prob=0.0, value=0.0 which would break PPO.
-                if filter_ns and step.player not in (0, 2):
+                if is_ben_game and step.player not in (0, 2):
                     continue
 
                 advantage = ret - step.value_estimate

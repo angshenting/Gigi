@@ -58,6 +58,9 @@ class TrainingConfig:
     use_ben_opponent: bool = False
     ben_conf_path: Optional[str] = None
 
+    # Opponent pool: fraction of games per iter played vs BEN (0 = pure self-play)
+    pool_ben_ratio: float = 0.0
+
 
 def compute_temperature(config: TrainingConfig, iteration: int) -> float:
     """Compute temperature for a given iteration based on the schedule.

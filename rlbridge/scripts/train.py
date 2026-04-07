@@ -75,6 +75,10 @@ def parse_args():
     parser.add_argument('--distill-data', type=str, default=None,
                         help='Path to pickle of (obs, action, is_bid) from distill_ben.py')
 
+    # Opponent pool
+    parser.add_argument('--pool-ben-ratio', type=float, default=0.0,
+                        help='Fraction of games per iter played vs BEN (0-1, default 0)')
+
     # Reward mode
     parser.add_argument('--reward-mode', type=str, default='par',
                         choices=['par', 'ben'],
@@ -120,7 +124,11 @@ def main():
     if args.device is not None:
         tc_kwargs['device'] = args.device
     tc_kwargs['reward_mode'] = args.reward_mode
+    tc_kwargs['pool_ben_ratio'] = args.pool_ben_ratio
     training_config = TrainingConfig(**tc_kwargs)
+
+    if args.pool_ben_ratio > 0 and not args.ben_opponent:
+        raise SystemExit("ERROR: --pool-ben-ratio requires --ben-opponent")
 
     if args.reward_mode == 'ben' and not args.ben_opponent:
         parser = None  # already parsed, just raise
