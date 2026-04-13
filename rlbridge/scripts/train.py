@@ -159,8 +159,22 @@ def main():
     if args.resume:
         import torch
         checkpoint = torch.load(args.resume, map_location=args.device, weights_only=False)
-        trainer.model.load_state_dict(checkpoint['model_state_dict'])
-        trainer.ppo.optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
+        state_dict = checkpoint['model_state_dict']
+
+        # Migrate old checkpoint: policy.card_head → policy.card_hidden + policy.card_out
+        if 'policy.card_head.weight' in state_dict and 'policy.card_out.weight' not in state_dict:
+            logging.info("Migrating old checkpoint: card_head → card_hidden + card_out")
+            # Map old card_head to new card_out (same shape: d_model → 52)
+            state_dict['policy.card_out.weight'] = state_dict.pop('policy.card_head.weight')
+            state_dict['policy.card_out.bias'] = state_dict.pop('policy.card_head.bias')
+            # card_hidden is initialized by the model constructor (zero'd role/strain cols)
+            # — don't load it from checkpoint, let the fresh init stand
+
+        trainer.model.load_state_dict(state_dict, strict=False)
+        try:
+            trainer.ppo.optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
+        except (ValueError, KeyError):
+            logging.info("Optimizer state incompatible with new architecture, reinitializing")
         trainer.iteration = checkpoint.get('iteration', 0)
         logging.info(f"Resumed from {args.resume} at iteration {trainer.iteration}")
 

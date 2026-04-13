@@ -61,6 +61,25 @@ def encode_observation(obs: dict, config: ModelConfig = None) -> dict:
         dtype=torch.float32,
     )
 
+    # Role/strain for card play head conditioning (separate from context)
+    # Strain: 5-dim one-hot (0=NT, 1=S, 2=H, 3=D, 4=C), all-zero during bidding
+    strain_onehot = [0.0] * 5
+    if obs.get('strain_i') is not None:
+        strain_onehot[obs['strain_i']] = 1.0
+    # Role: 4-dim one-hot (0=declarer, 1=dummy, 2=LHO, 3=RHO), all-zero during bidding
+    role_onehot = [0.0] * 4
+    declarer = obs.get('declarer')
+    if declarer is not None:
+        if player == declarer:
+            role_onehot[0] = 1.0
+        elif player == (declarer + 2) % 4:
+            role_onehot[1] = 1.0
+        elif player == (declarer + 1) % 4:
+            role_onehot[2] = 1.0
+        else:
+            role_onehot[3] = 1.0
+    role_strain = torch.tensor(strain_onehot + role_onehot, dtype=torch.float32)
+
     # Build action token sequence from auction + played cards
     action_tokens = []
     action_types = []
@@ -134,6 +153,7 @@ def encode_observation(obs: dict, config: ModelConfig = None) -> dict:
         'hand': hand,
         'dummy': dummy,
         'context': context,
+        'role_strain': role_strain,
         'action_tokens': action_tokens_t,
         'action_types': action_types_t,
         'player_ids': player_ids_t,
@@ -160,6 +180,7 @@ def collate_observations(obs_list: list, config: ModelConfig = None) -> dict:
     hands = torch.stack([o['hand'] for o in obs_list])
     dummies = torch.stack([o['dummy'] for o in obs_list])
     contexts = torch.stack([o['context'] for o in obs_list])
+    role_strains = torch.stack([o['role_strain'] for o in obs_list])
     legal_bids = torch.stack([o['legal_mask_bids'] for o in obs_list])
     legal_cards = torch.stack([o['legal_mask_cards'] for o in obs_list])
 
@@ -184,6 +205,7 @@ def collate_observations(obs_list: list, config: ModelConfig = None) -> dict:
         'hand': hands,
         'dummy': dummies,
         'context': contexts,
+        'role_strain': role_strains,
         'action_tokens': action_tokens,
         'action_types': action_types,
         'player_ids': player_ids_batch,

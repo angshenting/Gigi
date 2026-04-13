@@ -20,6 +20,7 @@ class ModelConfig:
     hand_dim: int = 52
     dummy_dim: int = 52
     context_dim: int = 8      # vuln_us, vuln_them, dealer_rel[4], phase[2]
+    role_strain_dim: int = 9  # strain(5) + role(4), card play head only
 
     # Output dimensions
     num_bid_actions: int = 38  # PASS=0..7N=37

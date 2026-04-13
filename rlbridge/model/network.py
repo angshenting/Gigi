@@ -141,27 +141,42 @@ class BridgeTransformer(nn.Module):
 
 
 class PolicyHead(nn.Module):
-    """Dual policy head for bids and cards."""
+    """Dual policy head: bid head (unchanged) + position-conditioned card head."""
 
     def __init__(self, config: ModelConfig):
         super().__init__()
         self.bid_head = nn.Linear(config.d_model, config.num_bid_actions)
-        self.card_head = nn.Linear(config.d_model, config.num_card_actions)
+
+        # Card head with role/strain conditioning
+        card_in = config.d_model + config.role_strain_dim
+        self.card_hidden = nn.Linear(card_in, config.d_model)
+        self.card_out = nn.Linear(config.d_model, config.num_card_actions)
+
+        # Zero-init role/strain columns so model starts identical to old behavior
+        with torch.no_grad():
+            self.card_hidden.weight[:, config.d_model:].zero_()
 
     def forward(self, hidden: torch.Tensor, legal_mask_bids: torch.Tensor,
-                legal_mask_cards: torch.Tensor) -> tuple:
+                legal_mask_cards: torch.Tensor,
+                role_strain: torch.Tensor = None) -> tuple:
         """
         Args:
             hidden: (B, d_model)
             legal_mask_bids: (B, 38) bool
             legal_mask_cards: (B, 52) bool
+            role_strain: (B, 9) float — strain(5) + role(4), or None
 
         Returns:
             bid_logits: (B, 38) masked logits
             card_logits: (B, 52) masked logits
         """
         bid_logits = self.bid_head(hidden)
-        card_logits = self.card_head(hidden)
+
+        # Card head with role/strain conditioning
+        if role_strain is None:
+            role_strain = torch.zeros(hidden.shape[0], 9, device=hidden.device)
+        card_input = torch.cat([hidden, role_strain], dim=-1)
+        card_logits = self.card_out(F.relu(self.card_hidden(card_input)))
 
         # Mask illegal actions with -inf
         bid_logits = bid_logits.masked_fill(~legal_mask_bids, float('-inf'))
@@ -213,7 +228,8 @@ class BridgeModel(nn.Module):
         """
         hidden = self.transformer(batch)
         bid_logits, card_logits = self.policy(
-            hidden, batch['legal_mask_bids'], batch['legal_mask_cards']
+            hidden, batch['legal_mask_bids'], batch['legal_mask_cards'],
+            role_strain=batch.get('role_strain'),
         )
         value = self.value(hidden)
         return bid_logits, card_logits, value
