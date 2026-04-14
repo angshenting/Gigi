@@ -147,14 +147,15 @@ class PolicyHead(nn.Module):
         super().__init__()
         self.bid_head = nn.Linear(config.d_model, config.num_bid_actions)
 
-        # Card head with role/strain conditioning
-        card_in = config.d_model + config.role_strain_dim
-        self.card_hidden = nn.Linear(card_in, config.d_model)
+        # Card head: card_out(hidden + ReLU(card_cond(role_strain)))
+        # When role_strain is zero, this is exactly card_out(hidden) — matching old behavior.
+        self.card_cond = nn.Linear(config.role_strain_dim, config.d_model)
         self.card_out = nn.Linear(config.d_model, config.num_card_actions)
 
-        # Zero-init role/strain columns so model starts identical to old behavior
+        # Zero-init so conditioning has no effect at start
         with torch.no_grad():
-            self.card_hidden.weight[:, config.d_model:].zero_()
+            self.card_cond.weight.zero_()
+            self.card_cond.bias.zero_()
 
     def forward(self, hidden: torch.Tensor, legal_mask_bids: torch.Tensor,
                 legal_mask_cards: torch.Tensor,
@@ -172,11 +173,10 @@ class PolicyHead(nn.Module):
         """
         bid_logits = self.bid_head(hidden)
 
-        # Card head with role/strain conditioning
+        # Residual conditioning: hidden + ReLU(cond(role_strain))
         if role_strain is None:
             role_strain = torch.zeros(hidden.shape[0], 9, device=hidden.device)
-        card_input = torch.cat([hidden, role_strain], dim=-1)
-        card_logits = self.card_out(F.relu(self.card_hidden(card_input)))
+        card_logits = self.card_out(hidden + F.relu(self.card_cond(role_strain)))
 
         # Mask illegal actions with -inf
         bid_logits = bid_logits.masked_fill(~legal_mask_bids, float('-inf'))

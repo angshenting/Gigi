@@ -161,14 +161,19 @@ def main():
         checkpoint = torch.load(args.resume, map_location=args.device, weights_only=False)
         state_dict = checkpoint['model_state_dict']
 
-        # Migrate old checkpoint: policy.card_head → policy.card_hidden + policy.card_out
+        # Migrate old checkpoint: policy.card_head → policy.card_cond + policy.card_out
         if 'policy.card_head.weight' in state_dict and 'policy.card_out.weight' not in state_dict:
-            logging.info("Migrating old checkpoint: card_head → card_hidden + card_out")
+            logging.info("Migrating old checkpoint: card_head → card_cond + card_out")
             # Map old card_head to new card_out (same shape: d_model → 52)
             state_dict['policy.card_out.weight'] = state_dict.pop('policy.card_head.weight')
             state_dict['policy.card_out.bias'] = state_dict.pop('policy.card_head.bias')
-            # card_hidden is initialized by the model constructor (zero'd role/strain cols)
+            # card_cond is initialized by the model constructor (all zeros)
             # — don't load it from checkpoint, let the fresh init stand
+        # Also handle migration from run 18's card_hidden format
+        if 'policy.card_hidden.weight' in state_dict and 'policy.card_cond.weight' not in state_dict:
+            logging.info("Migrating card_hidden checkpoint → card_cond + card_out")
+            state_dict.pop('policy.card_hidden.weight')
+            state_dict.pop('policy.card_hidden.bias')
 
         trainer.model.load_state_dict(state_dict, strict=False)
         try:
