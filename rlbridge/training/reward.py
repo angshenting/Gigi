@@ -8,21 +8,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
 
 from compare import get_imps
 from rlbridge.engine.deal import Deal
+from rlbridge.engine.dds import get_solver as _get_solver
 from rlbridge.engine.experience import GameResult
 
 logger = logging.getLogger(__name__)
-
-# Module-level DDSolver singleton (reused across compute_par calls)
-_solver = None
-
-
-def _get_solver():
-    """Get or create the module-level DDSolver singleton."""
-    global _solver
-    if _solver is None:
-        from ddsolver.ddsolver import DDSolver
-        _solver = DDSolver(dds_mode=1, verbose=False)
-    return _solver
 
 
 def compute_par(deal: Deal) -> int:

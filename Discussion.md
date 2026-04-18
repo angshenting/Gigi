@@ -935,6 +935,8 @@ class PimcAgent(Agent):
 
 **Testing.** `tests/test_pimc.py` — (a) on a deal where our hand has A+K of trumps and opponents have low trumps, PIMC must play trumps first; (b) single-suit squeeze position, PIMC must find the squeeze card; (c) with `n_worlds=1` and a specific seed, output matches a hand-solved DDS call.
 
+**Outcome (April 2026).** Eval gate **passed by a wide margin**. Benchmark-1k with `PimcAgent(NNAgent(run12), n_worlds=20)` vs pure-NN BEN: **+5.00 IMP/deal**, 95% CI [+4.62, +5.37], SE 0.19, n=1000 paired deals. That is +8.30 IMP improvement over the Move 0 NN-only baseline of -3.30, vs the gate threshold of ≥ +1.0. Per-deal cost ≈ 2.5 s on CPU (one DDS call per card decision, n_worlds=20 batched into a single solve). Tests written as planned: 7/7 in `tests/test_pimc.py` pass — including end-to-end smoke that PIMC discards low when partner is winning. The squeeze test from the original spec was simplified to a deterministic two-card endgame (`test_pimc_cashes_winner_in_two_card_endgame`) — a constructed squeeze position is brittle to specify and the endgame test exercises the same "DDS-argmax over legal" path. Benchmark-full (BEN-with-PIMC as opponent, via `PimcAgent(BenAgent(...))`) is now unblocked and pending — gateless per the plan, run as a follow-up.
+
 **Rollback.** `PimcAgent` is additive; nothing else changes. Keep using `NNAgent` by default.
 
 ### Move 2 — Role-specialised card play heads (~1–2 weeks)

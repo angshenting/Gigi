@@ -58,6 +58,10 @@ def parse_args():
                         help='Path to BEN config (default: src/config/nn_only.conf)')
     parser.add_argument('--compute-par', action='store_true',
                         help='Compute PAR scores via DDS for IMP baselines')
+    parser.add_argument('--pimc', action='store_true',
+                        help='Wrap our NN agent with PimcAgent (NN bidding + PIMC card play)')
+    parser.add_argument('--pimc-worlds', type=int, default=20,
+                        help='Number of PIMC world samples per card decision (default 20)')
     return parser.parse_args()
 
 
@@ -139,16 +143,28 @@ def main():
     nn_ns_contracts = []
     nn_ew_contracts = []
 
+    pimc_rng = np.random.RandomState(args.seed + 1) if args.pimc else None
+
+    def make_us(seat_salt: int):
+        nn = NNAgent(our_model, our_config, temperature=args.temperature,
+                     device=args.device)
+        if not args.pimc:
+            return nn
+        from rlbridge.search.pimc import PimcAgent
+        return PimcAgent(
+            bid_agent=nn,
+            n_worlds=args.pimc_worlds,
+            rng=np.random.RandomState(args.seed + 1000 + seat_salt),
+        )
+
     t_start = time.time()
 
     for i, deal in enumerate(deals):
         # --- Match 1: Our NN as NS, BEN as EW ---
         agents_nn_ns = [
-            NNAgent(our_model, our_config, temperature=args.temperature,
-                    device=args.device),                    # N
+            make_us(0),                                     # N
             BenAgent(ben_models, deal),                     # E
-            NNAgent(our_model, our_config, temperature=args.temperature,
-                    device=args.device),                    # S
+            make_us(1),                                     # S
             BenAgent(ben_models, deal),                     # W
         ]
         r1 = play_game(agents_nn_ns, deal)
@@ -159,11 +175,9 @@ def main():
         # --- Match 2: BEN as NS, Our NN as EW ---
         agents_ben_ns = [
             BenAgent(ben_models, deal),                     # N
-            NNAgent(our_model, our_config, temperature=args.temperature,
-                    device=args.device),                    # E
+            make_us(2),                                     # E
             BenAgent(ben_models, deal),                     # S
-            NNAgent(our_model, our_config, temperature=args.temperature,
-                    device=args.device),                    # W
+            make_us(3),                                     # W
         ]
         r2 = play_game(agents_ben_ns, deal)
         if r2 is not None:
