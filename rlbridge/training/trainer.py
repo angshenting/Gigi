@@ -41,6 +41,31 @@ class SelfPlayTrainer:
         self.iteration = 0
         self.best_eval_score = float('-inf')
 
+        self._wandb = self._init_wandb()
+
+    def _init_wandb(self):
+        """Initialise W&B if WANDB_PROJECT is set; otherwise no-op."""
+        project = os.environ.get('WANDB_PROJECT')
+        if not project:
+            return None
+        try:
+            import wandb
+        except ImportError:
+            logger.warning("WANDB_PROJECT set but wandb not installed; skipping")
+            return None
+        config = {**vars(self.model_config), **vars(self.training_config)}
+        wandb.init(
+            project=project,
+            name=os.environ.get('WANDB_RUN_NAME'),
+            config=config,
+            resume='allow',
+        )
+        return wandb
+
+    def _wandb_log(self, payload: dict, step: int):
+        if self._wandb is not None:
+            self._wandb.log(payload, step=step)
+
     def run(self):
         """Main training loop."""
         logger.info("Starting self-play training")
@@ -102,6 +127,23 @@ class SelfPlayTrainer:
                 f"t_ppo={t_ppo:.1f}s | "
                 f"time={elapsed:.1f}s"
             )
+
+            self._wandb_log({
+                'train/games': len(results),
+                'train/passed_out': n_passed,
+                'train/avg_score': avg_score,
+                'train/avg_par': avg_par,
+                'train/avg_imp': avg_imp,
+                'train/policy_loss': metrics.get('policy_loss', 0),
+                'train/value_loss': metrics.get('value_loss', 0),
+                'train/entropy': metrics.get('entropy', 0),
+                'train/temperature': temperature,
+                'time/play_s': t_play,
+                'time/par_s': t_par,
+                'time/traj_s': t_traj,
+                'time/ppo_s': t_ppo,
+                'time/total_s': elapsed,
+            }, step=iteration)
 
             # 5. Evaluate periodically
             if (iteration + 1) % self.training_config.eval_interval == 0:
@@ -279,6 +321,7 @@ class SelfPlayTrainer:
 
         rng = np.random.RandomState(42)
         n_games = self.training_config.eval_games
+        eval_temp = self.training_config.eval_temperature
 
         # Generate all deals upfront and compute PAR in batch
         deals = [Deal.random(rng) for _ in range(n_games)]
@@ -291,11 +334,11 @@ class SelfPlayTrainer:
             # NN plays NS, Random plays EW
             agents = [
                 NNAgent(self.model, self.model_config,
-                        temperature=0.5, device=self.device),  # N
-                RandomAgent(rng),                                # E
+                        temperature=eval_temp, device=self.device),  # N
+                RandomAgent(rng),                                    # E
                 NNAgent(self.model, self.model_config,
-                        temperature=0.5, device=self.device),  # S
-                RandomAgent(rng),                                # W
+                        temperature=eval_temp, device=self.device),  # S
+                RandomAgent(rng),                                    # W
             ]
             game = Game(agents, deal)
             try:
@@ -307,12 +350,12 @@ class SelfPlayTrainer:
 
             # Random plays NS, NN plays EW
             agents2 = [
-                RandomAgent(rng),                                # N
+                RandomAgent(rng),                                    # N
                 NNAgent(self.model, self.model_config,
-                        temperature=0.5, device=self.device),  # E
-                RandomAgent(rng),                                # S
+                        temperature=eval_temp, device=self.device),  # E
+                RandomAgent(rng),                                    # S
                 NNAgent(self.model, self.model_config,
-                        temperature=0.5, device=self.device),  # W
+                        temperature=eval_temp, device=self.device),  # W
             ]
             game2 = Game(agents2, deal)
             try:
@@ -334,6 +377,14 @@ class SelfPlayTrainer:
             f"({n_games} games, {elapsed:.1f}s)"
         )
 
+        self._wandb_log({
+            'eval/nn_imp_vs_random': avg_nn,
+            'eval/rand_imp_vs_random': avg_rand,
+            'eval/nn_advantage_vs_random': avg_nn - avg_rand,
+            'eval/games': n_games,
+            'eval/elapsed_s': elapsed,
+        }, step=iteration)
+
         if self.ben_models is not None:
             self._evaluate_vs_ben(iteration)
 
@@ -347,6 +398,7 @@ class SelfPlayTrainer:
         t0 = time.time()
         rng = np.random.RandomState(42)
         n_games = self.training_config.eval_games
+        eval_temp = self.training_config.eval_temperature
 
         deals = [Deal.random(rng) for _ in range(n_games)]
         imp_advantages = []
@@ -355,11 +407,11 @@ class SelfPlayTrainer:
             # Match 1: NN as NS, BEN as EW
             agents1 = [
                 NNAgent(self.model, self.model_config,
-                        temperature=0.5, device=self.device),  # N
-                BenAgent(self.ben_models, deal),                # E
+                        temperature=eval_temp, device=self.device),  # N
+                BenAgent(self.ben_models, deal),                     # E
                 NNAgent(self.model, self.model_config,
-                        temperature=0.5, device=self.device),  # S
-                BenAgent(self.ben_models, deal),                # W
+                        temperature=eval_temp, device=self.device),  # S
+                BenAgent(self.ben_models, deal),                     # W
             ]
             try:
                 r1 = Game(agents1, deal).play()
@@ -369,12 +421,12 @@ class SelfPlayTrainer:
 
             # Match 2: BEN as NS, NN as EW
             agents2 = [
-                BenAgent(self.ben_models, deal),                # N
+                BenAgent(self.ben_models, deal),                     # N
                 NNAgent(self.model, self.model_config,
-                        temperature=0.5, device=self.device),  # E
-                BenAgent(self.ben_models, deal),                # S
+                        temperature=eval_temp, device=self.device),  # E
+                BenAgent(self.ben_models, deal),                     # S
                 NNAgent(self.model, self.model_config,
-                        temperature=0.5, device=self.device),  # W
+                        temperature=eval_temp, device=self.device),  # W
             ]
             try:
                 r2 = Game(agents2, deal).play()
@@ -393,6 +445,12 @@ class SelfPlayTrainer:
             f"vs_ben={avg_imp:+.2f} IMP/deal "
             f"({len(imp_advantages)} paired deals, {elapsed:.1f}s)"
         )
+
+        self._wandb_log({
+            'eval/vs_ben_imp': avg_imp,
+            'eval/vs_ben_paired_deals': len(imp_advantages),
+            'eval/vs_ben_elapsed_s': elapsed,
+        }, step=iteration)
 
     def _checkpoint(self, iteration: int):
         """Save model checkpoint."""

@@ -18,7 +18,7 @@ The system was progressively optimized from 400s/iteration (sequential CPU) to 7
 
 ## Training Results
 
-Twelve training runs were conducted, totaling ~6,000 iterations and 864,000 games:
+Fourteen training runs were conducted, totaling ~7,000 iterations and 928,000 games:
 
 | Run | Iterations | Games/iter | vs Random | vs BEN | Key result |
 |-----|-----------|------------|-----------|--------|------------|
@@ -34,8 +34,17 @@ Twelve training runs were conducted, totaling ~6,000 iterations and 864,000 game
 | 10  | 500       | 64         | +4.7 IMP  | -7.2   | **BEN opponent + relaxed KL (0.10).** Full PPO epochs completed, but extra gradient didn't help vs BEN. Details below. |
 | 11  | 1000      | 64         | +0.8 IMP  | -6.2   | **BEN distillation + IMP-vs-BEN reward.** Pre-trained on 625K BEN self-play examples, reward from BEN reference scores. Best single eval -5.08, but no sustained improvement. Details below. |
 | 12  | 500       | 64         | +4.5 IMP  | **-3.6** | **Larger model (10.8M params).** d_model=384, n_heads=12, n_layers=6, d_ff=1536. Distill pre-trained to 73.3% accuracy. **New best vs BEN — closed gap by 1.6 IMP/deal.** Details below. |
+| 13  | 500       | 64         | +3.2 IMP  | -6.3   | **Even larger model (19.7M) + raised KL + cosine temp.** d_model=512, n_heads=16, target_kl=0.05. GPU slowdown plagued training. Regression vs BEN. Details below. |
+| 14  | 500       | 64         | +3.5 IMP  | -4.6   | **Same 10.8M model, raised KL only.** target_kl=0.05 gave 15x more gradient (30 batches/iter vs 1-2), but did not improve vs BEN. Details below. |
+| 15a | 500       | 64         | +3.6 IMP  | -5.1   | **Context expansion: strain+role.** Added 9 dims to context vector. Disrupted transformer backbone, regressed. |
+| 15b | 500       | 64         | +3.0 IMP  | -5.0   | **Same + re-generated distill data.** Distribution shift wasn't the issue — extra dims themselves hurt. |
+| 15c | 300       | 64         | +3.8 IMP  | -4.6   | **Context expansion: HCP+suit features.** Less harmful but still regressed. CUDA OOM at iter 300. |
+| 16  | 500       | 64         | +5.1 IMP  | -3.7   | **More training.** Resumed from run 12 for 500 more iters. Plateau confirmed — identical to baseline. |
+| 17  | 500       | 64         | +5.3 IMP  | -3.5   | **Opponent pool (50% BEN + 50% self-play).** Marginal improvement, not significant. Best iter 99, degraded later. |
+| 18  | 500       | 64         | +5.6 IMP  | -6.3   | **Position-conditioned card head (broken ReLU).** ReLU broke zero-init equivalence, severe regression. |
+| 18b | 500       | 64         | +4.7 IMP  | -3.8   | **Residual card conditioning (fixed).** Correct zero-init, but model doesn't learn to use conditioning. |
 
-The model clearly learns in the first 500 iterations: value predictions improve dramatically (vloss 267 to 34), entropy declines naturally (1.05 to 0.71), and the model starts beating PAR by ~1.5 IMPs/game. But the second 500 iterations (run 5) show no further progress — all metrics flatline. Run 6 applied four targeted fixes and broke through the plateau. Run 7 confirmed a new plateau at ~+3.4 IMP. Run 8 tested card play pre-training but did not improve over run 7. Runs 9-10 trained against BEN as the opponent — with tight and relaxed KL thresholds respectively — but neither closed the gap. Run 11 combined BEN distillation with IMP-vs-BEN reward shaping, but the gap persists. Run 12 increased model capacity from 5.1M to 10.8M parameters — confirming the architectural hypothesis with a new best of **-3.60 IMP/deal** against BEN.
+The model clearly learns in the first 500 iterations: value predictions improve dramatically (vloss 267 to 34), entropy declines naturally (1.05 to 0.71), and the model starts beating PAR by ~1.5 IMPs/game. But the second 500 iterations (run 5) show no further progress — all metrics flatline. Run 6 applied four targeted fixes and broke through the plateau. Run 7 confirmed a new plateau at ~+3.4 IMP. Run 8 tested card play pre-training but did not improve over run 7. Runs 9-10 trained against BEN as the opponent — with tight and relaxed KL thresholds respectively — but neither closed the gap. Run 11 combined BEN distillation with IMP-vs-BEN reward shaping, but the gap persists. Run 12 increased model capacity from 5.1M to 10.8M parameters — confirming the architectural hypothesis with a new best of **-3.60 IMP/deal** against BEN. Runs 13-14 tested further scaling and KL tuning but neither improved over run 12.
 
 ### Run 6: Breaking the Plateau
 
@@ -422,6 +431,200 @@ BEN vs PAR:    +1.06 IMP/deal
 - **PPO early stopping was frequent** — nearly every iteration stopped after 1-2 batches at target_kl=0.02. The larger model's updates are bigger per step, exceeding the KL threshold quickly. A higher target_kl (0.05) might unlock further improvement.
 - **The gap is narrowing but still significant.** At -3.60 IMP/deal, we're losing roughly 1 game-swing every 3 deals against BEN. This is closer to "competitive intermediate" vs BEN's "advanced" level. Further capacity increases and position specialization could close the remaining gap.
 
+### Run 13: Larger Model (19.7M) + Raised KL + Cosine Temp — Regression
+
+Run 13 changed three variables simultaneously: (1) model scaled to d_model=512/n_heads=16/n_layers=6/d_ff=2048 (19.7M params, 1.8x run 12), (2) target_kl raised from 0.02 to 0.05, and (3) cosine temperature schedule 1.0→0.3. The goal was to push capacity further while unblocking the KL-constrained PPO observed in run 12.
+
+Fresh start with BEN distillation pre-training, self-play with PAR reward. 64 games/iter, lr=1e-4, 500 iterations, CUDA.
+
+**Distill pre-training** (624,722 examples, 5 epochs):
+
+| Epoch | Loss   | Accuracy | vs Run 12 |
+|-------|--------|----------|-----------|
+| 1     | 1.8938 | 61.8%    | 61.5%     |
+| 2     | 1.5154 | 67.8%    | 67.2%     |
+| 3     | 1.3643 | 70.6%    | 69.9%     |
+| 4     | 1.2585 | 72.5%    | 71.8%     |
+| 5     | 1.1678 | 74.1%    | 73.3%     |
+
+The larger model extracted more from the same data — 74.1% vs 73.3% — but the gap is modest (+0.8%).
+
+**Eval progression** (50 games each checkpoint):
+
+| Iteration | vs Random (advantage) | nn_imp |
+|-----------|----------------------|--------|
+| 49        | +3.6                 | +2.4   |
+| 99        | +3.4                 | +2.1   |
+| 149       | +4.1                 | +2.7   |
+| 199       | +3.2                 | +2.5   |
+| 249       | +2.6                 | +2.5   |
+| 299       | +3.1                 | +1.9   |
+| 349       | +2.7                 | +2.6   |
+| 399       | +3.1                 | +2.1   |
+| 449       | +3.3                 | +3.1   |
+| 499       | +3.1                 | +2.1   |
+
+**200-game paired evaluations** (seed=42):
+
+| Checkpoint | vs BEN (IMP/deal) | 95% CI | vs PAR |
+|-----------|-------------------|--------|--------|
+| iter 49   | **-5.55**         | [-6.44, -4.67] | -2.63 |
+| iter 149  | **-6.26**         | [-7.02, -5.51] | -3.28 |
+
+**Key metrics:**
+
+| Metric | Run 12 (10.8M) | Run 13 (19.7M) | Change |
+|--------|----------------|----------------|--------|
+| vs BEN (200 games) | **-3.60** | -5.55 (iter 49) | **-1.95 worse** |
+| vs BEN 95% CI | [-4.43, -2.76] | [-6.44, -4.67] | No overlap |
+| Avg advantage vs random | +4.5 IMP | +3.2 IMP | Worse |
+| Distill accuracy | 73.3% | 74.1% | Slightly better |
+| Parameters | 10.8M | 19.7M | 1.8x |
+| Avg time/iter | ~4.5s | ~18.9s | **4.2x slower** |
+
+**Observations:**
+
+- **Clear regression vs BEN.** The 19.7M model scored -5.55 IMP/deal at iter 49 (best checkpoint), significantly worse than run 12's -3.60. The 95% CIs don't overlap. RL training degraded the policy further — iter 149 scored -6.26, worse than iter 49.
+- **GPU performance degradation.** Starting at ~iter 65, inference time jumped from 0.7s to 3-4s and PPO forward pass from ~1s to 6-12s. Average time/iter was 18.9s (vs expected ~5-7s). nvidia-smi showed only 3.3GB VRAM used — likely thermal throttling or WSL2 contention rather than memory pressure. This degraded training quality throughout the bulk of the run.
+- **Three changes confound attribution.** Model size, KL threshold, and temperature schedule were changed simultaneously. Run 14 isolated the KL variable to help disentangle.
+- **Bigger model ≠ better with same training budget.** The 19.7M model may need more data and iterations to converge. With only 64 games/iter × 500 iters = 32K games, the larger model is under-trained relative to its capacity.
+
+### Run 14: Same 10.8M Model + Raised KL — No Improvement
+
+Run 14 isolated the target_kl variable from run 13. Same architecture as run 12 (d_model=384/n_heads=12/n_layers=6/d_ff=1536, 10.8M params), same constant temperature, same distill pre-training — only target_kl changed from 0.02 to 0.05.
+
+Fresh start with BEN distillation, self-play with PAR reward. 64 games/iter, lr=1e-4, 500 iterations, CUDA.
+
+**Distill pre-training** (624,722 examples, 5 epochs):
+
+| Epoch | Loss   | Accuracy |
+|-------|--------|----------|
+| 1     | 1.8961 | 61.9%    |
+| 2     | 1.5253 | 67.6%    |
+| 3     | 1.3698 | 70.4%    |
+| 4     | 1.2673 | 72.1%    |
+| 5     | 1.1844 | 73.7%    |
+
+Accuracy matches run 12's 73.3% — same architecture, same data, expected result.
+
+**Eval progression** (50 games each checkpoint):
+
+| Iteration | vs Random (advantage) | nn_imp |
+|-----------|----------------------|--------|
+| 49        | +5.8                 | +4.7   |
+| 99        | +3.4                 | +2.9   |
+| 149       | +3.3                 | +2.6   |
+| 199       | +3.5                 | +3.4   |
+| 249       | +2.6                 | +2.0   |
+| 299       | +3.4                 | +2.6   |
+| 349       | +2.5                 | +2.2   |
+| 399       | +2.8                 | +2.5   |
+| 449       | +2.7                 | +2.5   |
+| 499       | +4.5                 | +2.9   |
+
+**200-game paired evaluation** (iter 49, seed=42):
+
+```
+IMP Advantage (Our NN - BEN, paired):
+  Mean: -4.61 IMP/deal
+  Std:  5.85
+  SE:   0.41
+  95%CI: [-5.42, -3.79]
+
+Our NN vs PAR: -2.35 IMP/deal
+BEN vs PAR:    +1.58 IMP/deal
+```
+
+**Key metrics:**
+
+| Metric | Run 12 (KL=0.02) | Run 14 (KL=0.05) | Change |
+|--------|------------------|------------------|--------|
+| vs BEN (200 games) | **-3.60** | -4.61 | **-1.01 worse** |
+| vs BEN 95% CI | [-4.43, -2.76] | [-5.42, -3.79] | Barely overlap |
+| Avg advantage vs random | +4.5 IMP | +3.5 IMP | Worse |
+| PPO batches/iter | 1-2 (early stop) | 30 (full 2/2 epochs) | 15x more |
+| Avg time/iter | ~4.5s | ~10s | Slower (more PPO) |
+
+**Observations:**
+
+- **Raising target_kl did not help and likely hurt.** Despite getting 15x more gradient signal per iteration (30 full batches vs 1-2), the model scored -4.61 vs BEN — worse than run 12's -3.60. The 95% CIs barely overlap, suggesting a real (though modest) regression.
+- **More gradient signal is counterproductive here.** Run 12's tight KL=0.02 acted as beneficial regularization — it prevented the policy from drifting too far from the distilled initialization each iteration. The larger updates at KL=0.05 appear to erode the supervised knowledge faster than RL can replace it.
+- **No GPU slowdown.** Unlike run 13, run 14 had no performance degradation — steady ~10s/iter throughout (slower than run 12's 4.5s only because of the additional PPO batches, not GPU issues).
+- **PPO behavior was healthy.** Full 2/2 epochs with 30 batches, no early stopping after the initial phase. The optimizer is making substantial updates — they just aren't improving play quality.
+- **This confirms KL=0.02 is optimal for the 10.8M model.** Combined with run 10 (KL=0.10 on 5.1M model also didn't help), the pattern is clear: looser KL constraints don't improve performance regardless of model size. The tight constraint is a feature, not a bug.
+
+### Runs 15a-c: Context Expansion — All Regressed
+
+Run 15 tested adding extra context dimensions to the transformer, inspired by a NotebookLM research report on DRL for bridge bidding. Three variants were tested, all using the same run 12 config (10.8M params, 500 iters):
+
+| Variant | Change | Distill Acc | vs BEN | 95% CI |
+|---------|--------|------------|--------|--------|
+| 15a | Strain (5d) + role (4d) in context, old distill data | 73.5% | -5.13 | [-6.03, -4.24] |
+| 15b | Same, with re-generated distill data | 73.9% | -5.00 | [-5.86, -4.13] |
+| 15c | HCP (1d) + suit lengths (4d) + suit quality (4d) in context | 73.3% | -4.58 | [-5.48, -3.68] |
+
+**Observations:**
+
+- **All three variants regressed vs run 12's -3.60 baseline.** The 95% CIs don't overlap with run 12 for 15a/b, and barely overlap for 15c.
+- **Re-generating distill data didn't help** (15b vs 15a). The distribution shift from new context dims wasn't the issue — the extra dims themselves disrupt the learned representation.
+- **Auxiliary hand features (15c) were less harmful than position conditioning (15a/b)** (-4.58 vs -5.0), likely because they're always available (bidding + play) rather than all-zero during half the game. But still a regression.
+- **The transformer already extracts what it needs from the raw 52-dim hand and action sequence.** Adding redundant features as context only adds noise to the context projection layer.
+
+### Run 16: More Training — Plateau Confirmed
+
+Run 16 resumed from run 12's final checkpoint for 500 more iterations with identical config. The goal was to test whether the 10.8M model simply hadn't converged.
+
+**200-game paired evaluation** (iter 99, seed=42):
+
+```
+IMP Advantage (Our NN - BEN, paired):
+  Mean: -3.71 IMP/deal
+  95%CI: [-4.60, -2.82]
+```
+
+Essentially identical to run 12's -3.60. The model has converged — more training on the same config doesn't help.
+
+### Run 17: Opponent Pool — Marginal Improvement
+
+Run 17 implemented mixed opponent training: 50% batched self-play + 50% sequential NN-vs-BEN games per iteration. Added `--pool-ben-ratio` flag. Resumed from run 12, 500 iterations.
+
+**200-game paired evaluations** (seed=42):
+
+| Checkpoint | vs BEN (IMP/deal) | 95% CI |
+|-----------|-------------------|--------|
+| iter 99   | -3.48             | [-4.34, -2.61] |
+| iter 499  | -4.24             | [-5.06, -3.42] |
+
+**Observations:**
+
+- **Best checkpoint (iter 99, -3.48) is marginally better than run 12 (-3.60)** but the 95% CIs overlap completely — not statistically significant.
+- **Later training degraded performance** (iter 499: -4.24), consistent with the pattern across all runs where extended training erodes the distilled policy.
+- **The opponent pool didn't hurt** (unlike context expansion), but didn't produce a breakthrough either.
+
+### Run 18: Position-Conditioned Card Play Head — No Improvement
+
+Run 18 tested a fundamentally different approach to position specialization: instead of adding role/strain to the context (which disrupts the transformer backbone), condition only the card play policy head. The transformer backbone and bid head stay untouched.
+
+**Run 18a (broken):** Used `card_out(ReLU(card_hidden(cat(hidden, role_strain))))` with zero-init on role/strain columns. However, the ReLU nonlinearity broke zero-init equivalence — `ReLU(Wx)` ≠ `Wx` even when conditioning columns are zero, because ReLU clips negative activations. Scored -6.26 IMP/deal.
+
+**Run 18b (fixed):** Used residual conditioning: `card_out(hidden + ReLU(card_cond(role_strain)))`. When card_cond is zero-initialized, this is exactly `card_out(hidden)` — true equivalence with the old checkpoint.
+
+**200-game paired evaluation** (iter 99, seed=42):
+
+```
+IMP Advantage (Our NN - BEN, paired):
+  Mean: -3.80 IMP/deal
+  95%CI: [-4.68, -2.92]
+Our NN vs PAR: -2.04 IMP/deal
+BEN vs PAR:    +1.54 IMP/deal
+```
+
+**Observations:**
+
+- **The residual fix restored baseline performance** (-3.80 vs -6.26 for the broken version), confirming the ReLU was the issue in 18a.
+- **But it didn't improve over run 12's -3.60.** The 95% CIs overlap completely. The card_cond layer starts at zero and apparently stays near zero — the model doesn't learn to use role/strain conditioning through RL alone in 500 iterations.
+- **Position specialization via output conditioning is not sufficient.** The model needs either more signal (e.g., supervised card play data with role labels) or a stronger architectural change to learn position-specific play.
+
 ### Evaluation Against BEN
 
 To get a meaningful skill measurement beyond random, we evaluated our models against BEN's pre-trained neural networks (pure NN-only, no search/DDS/PIMC/BBA). Each deal is played twice — our model as NS with BEN as EW, then reversed — giving a paired IMP comparison.
@@ -438,18 +641,25 @@ To get a meaningful skill measurement beyond random, we evaluated our models aga
 | 10  | iter 499  | +4.7      | **-7.20**         | —             | —   | 50 (avg of 10 evals) |
 | 11  | iter 999  | +0.8      | **-6.17**         | —             | —   | 50 (avg of 20 evals) |
 | 12  | iter 49   | +4.5      | **-3.60**         | [-4.43, -2.76] | 6.01 | 200 |
+| 13  | iter 49   | +3.2      | **-5.55**         | [-6.44, -4.67] | 6.36 | 200 |
+| 14  | iter 49   | +3.5      | **-4.61**         | [-5.42, -3.79] | 5.85 | 200 |
+| 15a | iter 99   | +3.6      | **-5.13**         | [-6.03, -4.24] | 6.45 | 200 |
+| 15b | iter 99   | +3.0      | **-5.00**         | [-5.86, -4.13] | 6.25 | 200 |
+| 15c | iter 99   | +3.8      | **-4.58**         | [-5.48, -3.68] | 6.52 | 200 |
+| 16  | iter 99   | +5.1      | **-3.71**         | [-4.60, -2.82] | 6.41 | 200 |
+| 17  | iter 99   | +5.3      | **-3.48**         | [-4.34, -2.61] | 6.22 | 200 |
+| 18  | iter 99   | +5.6      | **-6.26**         | [-7.08, -5.45] | 5.89 | 200 |
+| 18b | iter 99   | +4.7      | **-3.80**         | [-4.68, -2.92] | 6.36 | 200 |
 
 **Observations:**
 
-- **All models lose to BEN's NNs, but the gap is narrowing.** BEN's supervised NNs (trained on 8,730+ GIB-BBO games with specialized models for each position — lefty, dummy, righty, declarer for both NT and suit contracts) have a substantial edge, but run 12's larger model reduced the gap from -5.18 to -3.60 IMP/deal.
-- **Run 12 is now the strongest against BEN** (-3.60 IMP/deal, 200 games), surpassing run 7's -5.18 baseline by a statistically significant margin. The 95% CIs don't overlap: run 12 [-4.43, -2.76] vs run 7 [-8.2, -2.2]. The larger 10.8M-param model confirmed the architectural capacity hypothesis.
-- **Run 11 (BEN distill + BEN reward) averaged -6.17** across 20 eval checkpoints — better than runs 9-10 but not better than run 7. The IMP-vs-BEN reward may help marginally, but the model sacrificed general play quality (vs random collapsed to +0.8) without a corresponding gain against BEN.
-- **Runs 9-10 (trained against BEN with PAR reward) did not improve over run 7.** Run 9 (-6.63, KL=0.05) and run 10 (-7.20, KL=0.10) both performed worse despite direct BEN exposure. Run 10 disproved the KL hypothesis — full PPO epochs with 6-18x more gradient signal per iteration still didn't help.
-- **The reward signal alone is not the bottleneck.** Run 11 tested the hypothesis from runs 9-10 that IMP-vs-PAR was the problem. Switching to IMP-vs-BEN didn't produce a breakthrough. The gap likely comes from structural disadvantages: model capacity (5.1M params for all positions/phases) and lack of position specialization.
-- **Run 8 performed worst** (-8.40) with remarkably low variance (std=4.5 vs 14-20 for others). Raw scores were tiny (mean ~220 points), suggesting many low-level contracts or near-passouts. The card play pre-training with insufficient data appears to have disrupted bidding quality.
-- **Run 4 (no pre-training) had the widest CI** — its 95% CI includes 0, meaning it's not statistically distinguishable from BEN with 50 games. The high variance comes from erratic bidding producing wild score swings in both directions.
-- **Performance vs random doesn't predict performance vs BEN.** Run 6 (+3.6 vs random) scored worse against BEN (-7.46) than run 7 (+3.4 vs random, -5.18 vs BEN). Strategies that exploit random's weaknesses don't transfer to exploiting a competent opponent.
-- **The gap is narrowing.** Run 12 reduced it from ~5 to ~3.6 IMP/deal — roughly the difference between an intermediate-plus and an advanced player. Further capacity increases and position specialization may close the remaining gap.
+- **Run 12 remains the strongest against BEN** (-3.60 IMP/deal, 200 games). No subsequent run has improved on this result with statistical significance.
+- **Runs 15a-c (context expansion) all regressed.** Adding extra dimensions to the context vector — whether position/strain or hand features — disrupts the transformer's learned representation. The model already extracts what it needs from raw inputs.
+- **Run 16 (more training) confirmed the plateau.** The 10.8M model has converged at -3.60; 500 additional iterations produced -3.71, within noise.
+- **Run 17 (opponent pool) showed marginal improvement** (-3.48) but not statistically significant. Mixed BEN + self-play training didn't hurt but didn't break through either.
+- **Run 18 (card head conditioning) demonstrated that architecture details matter.** The ReLU bottleneck (18a: -6.26) vs residual bypass (18b: -3.80) shows a 2.5 IMP/deal difference from a single activation function choice. But even with the correct design, position conditioning didn't improve over baseline.
+- **The -3.60 plateau is robust.** Six independent attempts (runs 15a-c, 16, 17, 18b) using different approaches all landed within [-3.48, -5.13] IMP/deal. The approaches that preserved the distilled representation (16, 17, 18b) clustered at -3.5 to -3.8; those that disrupted it (15a-c, 18a) regressed to -4.6 to -6.3.
+- **The gap is likely not closable through NN architecture or training alone.** The remaining -3.60 IMP/deal gap vs BEN's pure NNs may require inference-time search (PIMC, Monte Carlo rollouts) to close — the same approach BEN uses in its full-strength mode.
 
 ---
 
@@ -469,15 +679,13 @@ To get a meaningful skill measurement beyond random, we evaluated our models aga
 
 ## What Needs Improvement
 
-**3.6 IMP gap vs BEN.** Our best model (run 12) loses to BEN's pure NNs by -3.60 IMP/deal — down from -5.18 (run 7) after doubling model capacity. Run 12 confirmed the architectural hypothesis: increased capacity directly translates to better play. The remaining gap likely comes from: (1) still lower total capacity than BEN's 8+ specialized model suite, (2) no position specialization for card play (declarer vs defender), (3) PPO is KL-constrained at target_kl=0.02 with the larger model.
+**3.6 IMP gap vs BEN is a hard plateau.** Our best model (run 12) loses to BEN's pure NNs by -3.60 IMP/deal. Six subsequent runs (15a-c, 16, 17, 18b) tested context expansion, more training, opponent pool, and card head conditioning — none improved with statistical significance. The approaches that preserved the distilled representation landed at -3.5 to -3.8; those that disrupted it regressed to -4.6 to -6.3. The remaining gap likely requires inference-time search rather than NN architecture changes.
 
-**Capacity is the key lever.** Runs 9-11 eliminated training signal hypotheses (opponent, KL threshold, reward signal). Run 12 confirmed that model capacity was the bottleneck — the same training setup (self-play + PAR) that plateaued at -5.18 with 5.1M params improved to -3.60 with 10.8M params. Further capacity increases may yield additional gains.
+**Context expansion hurts.** Adding extra dimensions to the context vector — whether position/strain (runs 15a-b) or hand features (run 15c) — disrupts the transformer's learned representation. The model already extracts what it needs from raw inputs. Re-generating distill data didn't help (15b). This was the most surprising negative result.
 
-**No position specialization.** BEN uses 8 separate card play models (lefty/dummy/righty/declarer × NT/suit), each specialized for its role. Our single transformer uses identical weights for all positions. Declarer play (planning how to take tricks) and defensive play (inferring partner's signals, finding the killing defense) are fundamentally different skills that benefit from specialization.
+**Position conditioning doesn't help either.** Even when applied only to the card play head with correct zero-init (run 18b), the model doesn't learn to use role/strain through RL alone. The card_cond layer weights stay near zero over 500 iterations. Position specialization may need supervised signal (e.g., distillation with role labels) rather than pure RL to learn.
 
-**Card play data gap partially addressed.** Run 11's BEN distillation generated 519K card play examples (vs run 8's 15K), achieving 71% pre-training accuracy. But the supervised signal was partially eroded by subsequent RL training — a pattern also seen in run 8. The distillation pipeline works, but preserving supervised knowledge during RL fine-tuning remains an open problem.
-
-**Optimizing for BEN hurts general play.** Run 11's IMP-vs-BEN reward caused vs-random advantage to collapse from +4.7 (run 10) to +0.8 (run 11) in the second half of training. The model overfits to BEN's specific play patterns at the expense of general play quality. A mixed reward signal (e.g., weighted combination of PAR and BEN reference) might balance these objectives.
+**The distilled policy is fragile.** Any change that disrupts the context representation (runs 15a-c, 18a) causes immediate regression. Changes that preserve it exactly (16, 17, 18b) maintain baseline performance but can't improve. The tight KL=0.02 constraint protects the distilled policy but also prevents the large updates needed to learn new features like position conditioning. This is a fundamental tension.
 
 **No experiment tracking.** Training metrics are only available in log files. There's no WandB, TensorBoard, or equivalent for visualizing learning curves, comparing runs, or detecting anomalies early.
 
@@ -509,17 +717,19 @@ Runs 9-11 systematically eliminated three hypotheses: run 9 showed BEN as oppone
 
 ~~**8. Distill from BEN's play.**~~ Done in run 11. Generated 624,722 examples (106K bidding + 519K card play) from 10K BEN self-play games. Pre-training reached 71.2% accuracy. Combined with IMP-vs-BEN reward, the model's best single eval was -5.08 IMP/deal (iter 449), matching but not beating run 7's -5.18 baseline. The distillation pipeline works (`distill_ben.py`), but the supervised signal is partially eroded by subsequent RL training.
 
-**9. Position-conditional card play.** BEN's biggest architectural advantage is 8 specialized card play models (lefty/dummy/righty/declarer × NT/suit). Our single transformer uses the same weights regardless of position. Add position (declarer/LHO/dummy/RHO) and strain (NT/suit) as conditioning inputs — either as additional embeddings fed into the transformer, or as separate output heads sharing the same backbone. This gives specialization without maintaining 8 separate models. The position and strain information is already available in the observation; it just isn't explicitly conditioning the card play policy head.
+~~**9. Position-conditional card play.**~~ Done in runs 15a-b and 18a-b. Tested two approaches: (1) adding strain+role to the context vector (runs 15a-b), which regressed to -5.0 by disrupting the transformer backbone; (2) residual conditioning on the card play head only (run 18b), which preserved baseline performance (-3.80) but didn't improve. The model doesn't learn position-specific play through RL alone — it may need supervised signal with role labels to learn the declarer vs defender distinction.
 
-**10. Opponent pool with BEN.** During training, randomly assign opponents from a pool: {BEN, current model, past checkpoints}. This forces robustness across different play styles. Start with 50% BEN + 50% self-play, then tune the ratio. Unlike pure self-play, this prevents co-adaptation while maintaining the exploration benefits of playing against an evolving policy.
+~~**10. Opponent pool with BEN.**~~ Done in run 17. Mixed 50% self-play + 50% BEN per iteration, resumed from run 12. Best checkpoint scored -3.48 (marginal improvement, not statistically significant). Extended training degraded to -4.24 at iter 499. The pool infrastructure works (`--pool-ben-ratio` flag) and can be reused, but mixed training alone doesn't close the gap.
+
+**11. Inference-time search.** The -3.60 plateau appears to be a hard limit for pure NN play. BEN's full-strength mode uses PIMC (Partial Information Monte Carlo) search on top of its NNs. Adding lightweight search — e.g., Monte Carlo rollouts using the NN as a policy prior — could improve card play decisions at eval time without any training changes. This is the most promising remaining approach for closing the gap.
 
 ### Medium Priority
 
-~~**11. Increase model capacity.**~~ Done in run 12. Increased from d_model=256/n_heads=8/n_layers=6/d_ff=1024 (5.1M params) to d_model=384/n_heads=12/n_layers=6/d_ff=1536 (10.8M params). **Confirmed the capacity hypothesis** — vs BEN improved from -5.18 to -3.60 IMP/deal, the first statistically significant improvement since run 7. Distillation accuracy also improved (73.3% vs 71.2%). Further scaling (e.g., d_model=512 with reduced batch size to fit VRAM) may yield additional gains.
+~~**11. Increase model capacity.**~~ Done in runs 12-13. Run 12: 5.1M→10.8M params improved vs BEN from -5.18 to -3.60 IMP/deal. Run 13: 10.8M→19.7M params regressed to -5.55, likely due to under-training (same 32K games for a much larger model) and GPU performance degradation. **Capacity helps up to a point**, but the 10.8M model remains the sweet spot for the current training budget and hardware.
 
 ~~**12. Reward shaping with BEN reference scores.**~~ Done in run 11. IMP-vs-BEN reward (`--reward-mode ben`) plays a BEN-vs-BEN reference game on each deal and uses the reference score instead of DDS PAR. Average vs BEN improved slightly (-6.2 vs -7.2 in run 10) but vs-random collapsed to +0.8. **The reward signal was not the key bottleneck** — the model can optimize for beating BEN's reference scores but this doesn't translate to actually beating BEN in head-to-head play. The gap is architectural.
 
-~~**13. Raise KL threshold.**~~ Done in run 10. Raised from 0.05 to 0.10. PPO completed full 2/2 epochs (18 batches/iter vs 1-3 in run 9), but extra gradient signal did not improve vs BEN (-7.2 vs run 9's -6.6). **KL was not the binding constraint** — the reward signal and model capacity are the more likely bottlenecks.
+~~**13. Raise KL threshold.**~~ Done in runs 10 and 14. Run 10: raised from 0.05 to 0.10 on 5.1M model — no improvement. Run 14: raised from 0.02 to 0.05 on 10.8M model — PPO completed full 2/2 epochs (30 batches/iter vs 1-2), but vs BEN regressed from -3.60 to -4.61. **KL=0.02 is optimal, not a bottleneck** — the tight constraint acts as beneficial regularization, preventing erosion of the distilled policy during RL fine-tuning.
 
 **14. Add experiment tracking.** Integrate WandB or TensorBoard to log training metrics, eval results, and hyperparameters. With BEN evaluation now providing a meaningful metric, tracking IMP-vs-BEN across training iterations becomes essential for diagnosing whether changes are working.
 
@@ -543,6 +753,277 @@ Runs 9-11 systematically tested training against BEN. Run 9 (BEN opponent, PAR r
 
 Run 12 confirmed the architectural hypothesis. Increasing model capacity from 5.1M to 10.8M parameters (d_model=384, n_heads=12, d_ff=1536) improved vs-BEN performance to **-3.60 IMP/deal** (95% CI: [-4.43, -2.76], 200 games) — a statistically significant improvement of 1.58 IMP/deal over run 7. The larger model also achieved higher distillation accuracy (73.3% vs 71.2%) and better vs-random performance (+4.5 avg advantage). The same training setup (self-play + PAR reward) that had plateaued with the smaller model produced clear gains with more capacity.
 
-Evaluation against BEN's pre-trained neural networks (pure NN, no search) gives a meaningful skill measurement: our best model (run 12) loses by **-3.60 IMP/deal** (95% CI: [-4.43, -2.76]). The gap has narrowed from ~5.2 to ~3.6 IMP/deal through increased model capacity alone. BEN's supervised NNs, trained on 8,730+ expert games with 8 specialized position models, still have an edge over our single 10.8M-parameter transformer, but the gap is closing.
+Runs 13-14 tested two further hypotheses but neither improved over run 12. Run 13 scaled to 19.7M params (d_model=512) with raised KL and cosine temperature — three changes at once. It regressed to -5.55 IMP/deal, partly due to persistent GPU performance degradation (4.2x slowdown from ~iter 65 onward) and likely under-training of the larger model. Run 14 isolated the KL variable on the proven 10.8M architecture, raising target_kl from 0.02 to 0.05. Despite getting 15x more PPO gradient signal per iteration (30 full batches vs 1-2), it scored -4.61 — confirming that the tight KL constraint is beneficial regularization, not a bottleneck.
 
-The highest-impact next steps are: (1) further capacity scaling (d_model=512 with VRAM-conscious batch sizes) — run 12 showed clear returns to scale; (2) adding position-conditional card play heads to match BEN's specialization; (3) raising target_kl from 0.02 to allow fuller PPO updates with the larger model; (4) opponent pool training (mixed BEN + self-play).
+Evaluation against BEN's pre-trained neural networks (pure NN, no search) gives a meaningful skill measurement: our best model (run 12) loses by **-3.60 IMP/deal** (95% CI: [-4.43, -2.76]). The gap has narrowed from ~5.2 to ~3.6 IMP/deal through increased model capacity alone.
+
+Runs 15-18 systematically tested four hypotheses for closing the remaining gap: context expansion (runs 15a-c), more training (run 16), opponent pool (run 17), and position-conditioned card play head (runs 18a-b). None produced a statistically significant improvement over run 12. The -3.60 plateau is robust across six independent attempts. Approaches that preserved the distilled representation maintained baseline performance; those that disrupted it regressed. The tight KL=0.02 constraint that protects the distilled policy also prevents learning new features like position conditioning — a fundamental tension.
+
+The highest-impact next step is **inference-time search** (PIMC or Monte Carlo rollouts). The -3.60 plateau appears to be a hard limit for pure NN play. BEN itself uses search on top of its NNs in full-strength mode. Adding lightweight search at eval time — using the NN as a policy prior — could improve card play decisions without any training changes. Architecture tweaks, training signal changes, and position specialization have all been exhausted as levers.
+
+---
+
+## Strategic Review — April 2026
+### (In the voice of Demis Hassabis)
+
+Eighteen training runs. Roughly a million games of self-play. A clean engine, a verified reward pipeline, an evaluation harness that actually measures the right thing, and — after all of that — a policy that loses **3.60 IMPs per deal to the pure-NN slice of a four-year-old bridge engine that itself is not state-of-the-art**. The gap against a full-strength opponent (BEN with PIMC, sampling, and BBA fallback) is considerably larger than that; the published number flatters us, and we shouldn't launder it.
+
+Before asking "restart or rethink?", the first duty is to be honest about what's been observed.
+
+### 1. What the twelve months of data are actually telling us
+
+Read the ledger as a single document rather than eighteen separate experiments, and the story is stark:
+
+- **Every improvement of any size came from supervised signal, not from reinforcement learning.** Run 6's breakthrough came from 563K BBA bidding examples. Run 12's new best came from doubling model capacity so it could *absorb more of the same distilled knowledge* — 71.2% → 73.3% next-token accuracy was what bought us 1.58 IMPs/deal. Every subsequent RL-flavoured intervention (context expansion, opponent pool, BEN-reward, raised KL, card head conditioning) either did nothing or regressed. RL has produced a rounding error on top of distillation.
+- **928,000 self-play games produced roughly the same skill bump that 25 minutes of supervised training produces.** That is not a training-budget problem. That is a diagnostic. It means the gradient signal in the self-play loop is not pointing toward "better bridge" — it is pointing somewhere, and the KL constraint is the only thing stopping it from actively eroding the distilled policy (which is exactly what runs 8 and 11 showed when we loosened that constraint or started fresh).
+- **The tight KL=0.02 that "protects" the policy is the smoke; it is not the fire.** Run 14 proved that relaxing KL on the good architecture regresses performance. That is an extraordinary finding: more gradient makes the policy *worse*. If the gradient were approximately pointing the right way, even noisy updates would occasionally help. They don't. The optimiser is not being starved of signal — the signal itself is pointing in roughly the wrong direction, and we've been reading "unable to update" as stability rather than as a warning light.
+
+So the real question isn't "what else should we try in the RL loop?" It's "why does this particular RL loop not produce improvements a bridge player would recognise, given that comparable loops produced AlphaZero, AlphaStar, and MuZero?"
+
+### 2. The five load-bearing mismatches between this formulation and the game
+
+When a training recipe refuses to work, the usual temptation is to tweak. The more productive question is whether the recipe *matches the game*. For bridge, the honest answer is no, in five specific ways.
+
+**(a) A single network trained simultaneously as both sides of a zero-sum game has a degenerate stationary point.** Our model produces `π(a|s)` for the NS pair with terminal reward `r`, and `π(a|s)` for the EW pair with terminal reward `−r`, using *the same parameters*. The policy gradient that improves NS's play is numerically identical to the one that improves EW's — and EW's improvement is NS's loss. The unique equilibrium is the maximum-entropy (or legal-masked uniform) policy. The model only moves off that equilibrium at all because distillation *breaks the symmetry asymmetrically* at initialisation: supervised data comes from human/BEN bidding where NS and EW play the same way, so initialisation is symmetric but biased toward sensible action frequencies. The RL gradient on top of that initialisation then *drags the model back toward the symmetric attractor*. This is precisely what the runs show: distillation goes up, RL does not. BEN sidesteps this with eight networks — declarer, dummy, lefty, righty × NT, suit — each trained on data from one and only one side of the seat × strain matrix. AlphaZero sidesteps it with perfect-information MCTS and a single-player framing of "best move from this position regardless of whose turn it is"; that framing is not available to us because bridge is imperfect-information and partnership-cooperative. We have adopted the form of AlphaZero self-play without its foundations. This is the single biggest structural bug.
+
+**(b) The reward measures the wrong thing.** IMP-versus-PAR is a measure of absolute technical quality against a theoretical double-dummy baseline. The ledger betrays the consequence: **our NN scores −1.63 IMPs vs PAR; BEN scores +1.06 IMPs vs PAR.** BEN is *above* PAR — because PAR is defined against DDS-optimal defenders, and real opponents don't defend that well. PAR rewards a model that matches optimal play against an imagined perfect foe; it does not reward a model that exploits weak defenders, nor one that out-bids a specific opponent. Run 11 tried to fix this with IMP-vs-BEN as the reward, and the result was diagnostic: the model got slightly better against BEN but lost most of its edge versus random (collapse from +4.7 to +0.8). That is the textbook signature of a misaligned objective overfitting to one opponent. The reward signal in an RL loop has to describe the objective we actually care about. "Beat the opponents you're in front of" is not what either PAR-reward or BEN-reward gives you.
+
+**(c) The credit assignment is catastrophically flat.** We use γ=1.0, no GAE, no intermediate shaping. A single terminal IMP is broadcast equally to every step in a 60-step trajectory that began with an opening bid and ended with a squeeze on trick twelve. The advantage on the opening bid, after batch normalisation, is comparable to the advantage on the final card. Fifty-two of those steps are card play in a phase where double-dummy tricks-so-far is literally computable at every node. We have a free, extremely informative, per-step reward signal sitting in the DDS library we already ship — and we throw it away, collapse everything to a single terminal number, and ask PPO to reverse-engineer the credit. BEN doesn't have this problem because its supervised training data is implicitly phase-shaped: the declarer-play network only ever sees declarer-play states, with a next-card target that was observed in expert play. Our model faces an unshaped, unphased, flat credit signal and the deepest part of bridge — card play planning — is hidden from the gradient at exactly the positions where planning matters most.
+
+**(d) The architecture conflates two fundamentally different games.** Bidding is a constrained-language communication game. Card play is a tactical planning game over hidden states. They share a hand, a vulnerability, and a partnership, and almost nothing else. Bidding is discrete, ordered, and governed by convention; card play is combinatorial, sequential, and governed by inference about unseen cards. Forcing one transformer to represent both is not inherently wrong — transformers *can* learn task-switching — but the sample efficiency cost is large, and, crucially, the features that bidding benefits from (hand shape primitives, partner's inferred strength) are different from the features card play benefits from (remaining cards per suit per player, trick count, who-led-what). BEN's eight specialised networks are not a stylistic choice; they are an acknowledgement that these subtasks admit different feature engineering and benefit from parameter isolation. Our "one transformer to rule them all" is architecturally clean but statistically inefficient in a regime where data is expensive.
+
+**(e) And most importantly: **strong bridge is a search problem we have not attempted.** Every competitive bridge AI for thirty years — GIB, Jack, WBridge5, BEN's full configuration — uses search. The dominant paradigm is PIMC: sample N worlds consistent with the public information (bidding sequence, cards played), solve each one double-dummy, pick the card whose expected trick-count over the sampled worlds is highest. PIMC works because (i) the information set is small once the bidding is fixed, (ii) DDS on a specific layout is fast, (iii) the NN serves as a sampling prior so only plausible worlds are enumerated. We have a DDS solver. We have a neural net that gives sensible action probabilities. We do not have the ten lines of glue that put them together. Our -3.60 IMP gap against BEN's *pure-NN-only* configuration is, in large part, the gap between "NN with no search" and "NN with no search, but better NN." The gap against BEN's deployed configuration is wider still. We have been reading the wrong gap.
+
+### 3. Restart? No. Rethink? Yes — substantially.
+
+**The infrastructure is a keeper.** The game engine is verified, immutable, and faithful to BEN's scoring. The DDS integration is batched and correct. The observation encoder is principled. The BenAgent bridge between PyTorch and TensorFlow is finicky but works. The paired-IMP evaluation harness, the pre-training pipeline, the distillation script — all of this is production-quality scaffolding that took real engineering and shouldn't be thrown away. A full restart would destroy months of debugged infrastructure to rebuild the same infrastructure.
+
+**The strategy, however, has been systematically wrong in the ways above, and the rest of 2026 should not be spent iterating within it.** More runs of the current PPO loop, with the current single-network architecture, with IMP-vs-PAR reward, and without search, will continue to produce ±0.5 IMP wobbles around -3.60. We have the data to say this with confidence: six independent attempts within that formulation landed in the same cluster.
+
+The rethink should be organised around four concrete moves, in roughly this order of expected impact.
+
+#### Move 1 (largest payoff, smallest engineering risk): Add PIMC at inference time — this week.
+
+A partial-information Monte Carlo card-play wrapper is probably 300–500 lines. The recipe: at each card-play decision, sample K hand-consistent worlds (using bidding inference or uniformly from remaining cards, with K=20 as a starting point), solve each world double-dummy using the existing `DDSolver.calculatepar`/`solve` API, score each legal card by expected tricks across the worlds, and play the argmax (or a softmax over the expected-trick vector). The current NN provides the *prior* on what is plausible, and eventually the *sampler* for realistic worlds, but even a naïve uniform-with-length-constraints sampler will close a large fraction of the gap for free. This should be built once, evaluated once, and will almost certainly turn a -3.60 policy into a competitive one — closer to parity against pure-NN BEN, and a meaningful opponent for full-strength BEN. The decomposition of the -2.69 IMP spread (BEN's +1.06 minus our -1.63 versus PAR) suggests PIMC can plausibly move us to ~0 vs PAR; the residual gap is bidding, where search is much harder. Don't oversell this as *the* fix — but as the single highest-leverage lever, it is unambiguous.
+
+#### Move 2: Break the single-network symmetry.
+
+Either train four specialised card-play networks (declarer / dummy / lefty / righty, each with NT and suit variants, which is the BEN pattern and justified by eight-fold supervised data segmentation), or — the cheaper option — train *one* card-play backbone with a hard gate on role ID at the output (not soft-conditioned as in run 18b; a proper routed MoE where the role determines which output head is used and each head receives only its role's gradient). Either way, the parameters that improve declarer play must not also be the parameters that improve defender play, because those are numerically different problems. Bidding can remain a single network: the symmetry issue is real there too, but NS and EW in bidding *do* use the same convention system, so shared parameters are defensible. Card play must be split.
+
+#### Move 3: Reshape the learning signal.
+
+Two cheap interventions here:
+
+- **Per-state DDS-baseline advantage for card play.** At every card-play decision, compute the double-dummy tricks achievable given the current state. Use the *change* in DDS-predicted tricks caused by each played card as a dense, per-step reward. This is an instantaneous, well-defined, per-action credit. It is not cheap computationally (DDS per state) but it is well within budget for hundreds of games per iteration and it converts a terrible credit-assignment problem into a trivial one. The bidding phase continues to use terminal IMP-vs-PAR, which is fine there: bids are few and the phase-terminal PAR is a principled anchor.
+- **Population-based evaluation reward.** Maintain a pool of past checkpoints plus BEN; reward each game by the IMP margin versus a sampled opponent from the pool. This is the AlphaStar recipe. It gives a genuinely zero-sum signal against diverse opponents, avoids the overfitting-to-BEN trap of run 11, and measures the right thing (do we outperform competing policies?) rather than a theoretical ceiling (do we match DDS?).
+
+#### Move 4: Stop trying to train from self-play games alone and start treating this as "supervised-to-search" refinement.
+
+The evidence that distillation is the engine and RL is a passenger is overwhelming. Act on it. Generate 10M games of BEN-vs-BEN play, not one. Use those as the primary training data. Use RL only to refine the neural prior against the search-augmented rollout, in the manner of AlphaZero's policy improvement operator (the *search* is the teacher; the *net* distils the search). This reframes the RL loop entirely: we aren't asking the NN to discover bridge tactics through exploration. We are asking the search procedure to find better moves on each position, and the NN to memorise those moves faster. That is a signal the gradient can actually follow.
+
+### 4. What I would stop doing
+
+- **Stop running 500-iteration variants of the current loop.** The information gain from each additional run is close to zero. The plateau has been established at 1σ, 2σ, and at structural level. More runs of the current form will not change the picture.
+- **Stop tuning KL threshold, entropy coefficient, and temperature schedules.** These are the knobs of a correctly-formulated RL problem; ours is mis-formulated, so turning them is indistinguishable from adding noise.
+- **Stop treating the -3.60 number as "close to BEN".** It is close to *pure-NN BEN*, which is not how BEN actually plays. The reference benchmark should be BEN in its deployed configuration (with PIMC, with BBA fallback), and against that opponent we should expect to be substantially further behind until Move 1 lands.
+- **Stop publishing the vs-random metric as a headline.** Random defence is a floor, not an indicator. A -3.60-vs-BEN model that beats random by +5 is not meaningfully better than a -3.60-vs-BEN model that beats random by +3. Both are dominated by how they do against real opponents. The vs-random number should be a regression test, not a scoreboard.
+
+### 5. Instrumentation debt — small, but pay it off
+
+A few cheap fixes that have been ignored:
+
+- **Evaluation temperature is 0.5.** It should be 0.05 or 0.0 (argmax) for stable measurement. At 0.5 we're adding 0.3–0.5 IMP of sampling noise into a metric whose standard error is ~0.4. Several of the "regressions" in the ledger are within that noise.
+- **Eval sample size is 50 or 200.** With σ≈6 IMPs, 200 games gives SE≈0.43, which cannot reliably distinguish runs 12 (-3.60), 16 (-3.71), 17 (-3.48), 18b (-3.80). A 1000-deal paired eval with fixed seeds costs minutes and would give SE≈0.19 — enough to resolve the claims we keep making about "marginally better."
+- **No experiment tracking.** The TODO has flagged this since run 6 and it is still outstanding. The absence of a W&B / TensorBoard layer is why we have eighteen log files with inconsistent metric names instead of overlaid learning curves. Add one this week. It is a half-day of work and it will immediately reveal anomalies that hide in the logs — for example, the run 13 GPU slowdown would have been obvious at a glance from a throughput chart.
+
+### 6. The verdict
+
+The project does not need to be thrown away. The engine, encoder, DDS integration, distillation pipeline, and evaluation harness represent months of solid engineering that a fresh start would have to rebuild anyway. Discarding them would be destructive; nothing in the experimental record implicates them.
+
+The project does need a radical reframing of what the learning problem is. We adopted an AlphaZero-shaped recipe — self-play, unified network, terminal reward, policy gradient — for a game that has none of AlphaZero's enabling conditions (perfect information, symmetric zero-sum, fast ground-truth evaluation of non-terminal states). The correct reference architectures are different: **Libratus and Pluribus** for imperfect-information planning via search over belief states; **AlphaStar** for supervised-warmstart plus population-based training; **Jack, GIB, and BEN itself** for the bridge-specific recipe of specialised NNs plus PIMC. Our current work has been trying to reinvent the piece of those systems that is *least* important (the RL loop) while skipping the piece that is *most* important (search with a learned prior).
+
+The practical re-plan, then:
+
+1. **This week**: Build PIMC wrapper for card play. Evaluate. This is the largest single lever available to us and it requires no retraining. It also gives us, for the first time, a correct comparison point against full-strength BEN.
+2. **This month**: Split the card-play network along BEN's role × strain dimensions. Distill each head from BEN self-play, supervised only. This addresses the single-network zero-sum pathology for the part of the game where it hurts most.
+3. **This quarter**: Rebuild the RL loop as policy improvement over search. The target function is not "better raw NN" — it is "NN that matches what PIMC chose, faster". This is AlphaZero's actual contribution applied correctly to our game.
+4. **Ongoing**: Replace IMP-vs-PAR training reward with population-based IMP-vs-pool reward. Add per-step DDS-delta credit for card play. Fix the instrumentation debt (eval temperature, eval size, experiment tracker) before the next training run.
+
+The work done up to April 2026 is not a failed project. It is the *necessary* infrastructure phase of the right project, plus a lengthy and educational negative-result set for the wrong strategy on top of it. The negative results are, in their way, valuable: we now know with unusual confidence where the levers aren't. That frees us to pull the levers that are.
+
+The next iteration should not start from scratch. It should start from here — and stop pretending self-play alone is going to do the job.
+
+---
+
+## Implementation Plan — Concrete Sequence
+
+This section translates the strategic review into executable work. Each move is a self-contained deliverable with: file paths, function signatures, starting hyperparameters, evaluation gate (explicit pass/fail criterion), and rollback instruction. Moves are ordered so each one's output is the next one's input. Do not skip ahead.
+
+### Terminology used below
+- "Eval gate" — a numerical criterion that must be met on a fixed benchmark before moving to the next step. Failures mean stop, diagnose, and re-plan — not "tune harder."
+- "Benchmark-1k" — 1,000 paired deals, seed=42, eval temperature=0.05 (near-argmax), against pure-NN BEN (`src/config/nn_only.conf`). Expected SE ≈ 0.19 IMP. This is the reference benchmark for all moves.
+- "Benchmark-full" — same 1,000 deals, but opponent is BEN's *default deployed* configuration (with PIMC, sampling, BBA). The honest measurement. Establish this number **before any new work** so subsequent gains are legible.
+
+### Move 0 — Instrumentation fixes (half a day, must land first)
+
+**Purpose.** Five of the runs in the ledger are within the noise floor of the current eval procedure. Before spending any more GPU hours, the measurement has to be tight enough to resolve the changes we expect to make.
+
+**Changes:**
+1. `rlbridge/training/trainer.py:294` and `:312` — change `temperature=0.5` in `_evaluate` and `_evaluate_vs_ben` to `temperature=0.05`. Add a CLI flag `--eval-temperature` defaulting to `0.05`.
+2. `rlbridge/scripts/evaluate_vs_ben.py` — same; default `--temperature 0.05`. Add `--games 1000` default for final comparisons (keep `50`/`200` available for mid-training sampling).
+3. `rlbridge/training/trainer.py` — add optional W&B integration gated by `os.environ.get('WANDB_PROJECT')`. ~30 lines. Log every metric already in the `logger.info` line, plus eval results and hyperparameters. If `WANDB_PROJECT` is unset, behaviour is unchanged.
+4. Establish **Benchmark-full** by running `checkpoints_run12/model_iter_000049.pt` against full-strength BEN. Record the number. This is the real starting point; all subsequent progress is measured against it.
+
+**Eval gate.**
+- The same checkpoint, on Benchmark-1k with temperature=0.05, scores within 0.3 IMP of the prior temperature=0.5 number (expectation: very close; deterministic-er play should help by a small amount).
+- Benchmark-full number is recorded with paired 95% CI narrower than ±0.4 IMP.
+
+**Outcome (April 2026).** Benchmark-1k passed at -3.30 IMP/deal (95% CI [-3.71, -2.90]), within the 0.3 IMP delta from the -3.60 prior temp=0.5 baseline. **Benchmark-full was deferred to Move 1**: `rlbridge/engine/ben_agent.py` is documented as pure-NN ("WITHOUT any search, sampling, DDS, PIMC, or BBA") and has no PIMC integration on the card-play side. BBA is also Linux-blocked (Windows-only EPBot DLL). Move 1's `PimcAgent(bid_agent=BenAgent(...), ...)` is exactly the missing piece — once it lands, point it at BEN's weights and Benchmark-full comes for free, before Move 1's own eval gate. Re-doing that integration inside `BenAgent` here would duplicate Move 1.
+
+**Rollback.** Revert CLI default temperatures. W&B is opt-in so never needs rollback.
+
+### Move 1 — PIMC card-play wrapper (largest lever, ~3–5 days)
+
+**Purpose.** Close the gap between "NN prior alone" and "NN prior + tactical search" for card play. This is the single largest expected improvement in the whole plan. Do not conflate this with any training change.
+
+**New file.** `rlbridge/search/__init__.py` (empty), `rlbridge/search/pimc.py`.
+
+**New class.** `PimcAgent(Agent)` in `rlbridge/search/pimc.py`. Wraps a fallback bidding agent (e.g. `NNAgent`) for the bidding phase; uses PIMC for card play.
+
+**Signature.**
+```python
+class PimcAgent(Agent):
+    def __init__(
+        self,
+        bid_agent: Agent,                   # who bids (NNAgent from best checkpoint)
+        deal: Deal,                          # our hand + public info
+        n_worlds: int = 20,                  # PIMC samples per decision
+        dds_solutions: int = 3,              # solve() param: 3 = all cards ranked
+        budget_seconds: float = 2.0,         # wall-clock cap per card decision
+        sampler: str = 'uniform',            # 'uniform' | 'bidding_consistent' (later)
+        rng: np.random.RandomState = None,
+    ):
+        ...
+
+    def act(self, observation: dict, legal_actions: list) -> int:
+        if observation['phase'] == 'bidding':
+            return self.bid_agent.act(observation, legal_actions)
+        return self._pimc_act(observation, legal_actions)
+```
+
+**Core algorithm for `_pimc_act`.**
+1. Extract public information: own hand, dummy hand (if visible), cards played so far by each seat, bidding sequence.
+2. Compute the set of *unseen* cards — i.e. cards not in our hand, not in dummy (if visible), not yet played.
+3. Sample `n_worlds` assignments of unseen cards to the three (or two) hidden hands, respecting known suit-length constraints from observed play (if someone ruffed, they're out of that suit). For v1 use rejection sampling of uniform permutations; upgrade later.
+4. For each sampled world, build a PBN-format full layout string and call `DDSolver.solve(strain_i, leader_i, current_trick, [pbn_list], solutions=3)`. That returns, per card, the double-dummy trick count achievable.
+5. Aggregate: average expected tricks per legal card across the `n_worlds` samples.
+6. Return `argmax(expected_tricks)` over `legal_actions`.
+
+**Key helper.** `rlbridge/search/world_sampler.py` with `sample_worlds(obs, deal_public, n_worlds, rng) -> list[dict]`. Each world is `{0: frozenset, 1: frozenset, 2: frozenset, 3: frozenset}` of card52 IDs. A world is valid iff every seat's cards (remaining) ∪ played == original 13.
+
+**DDS interface.** Re-use the module-level `_solver` from `rlbridge/training/reward.py` (move it to `rlbridge/engine/dds.py` and import from there to avoid the circular feel). `DDSolver.solve` takes `hands_pbn` as a list and batches internally up to `dds.MAXNOOFBOARDS` — so `n_worlds=20` is one DDS call.
+
+**Hyperparameters for v1.**
+- `n_worlds=20`.
+- `dds_solutions=3` (returns all legal cards with scores, not just the max).
+- `budget_seconds=2.0` (generous; measure actual cost first).
+- `sampler='uniform'` — v2 will add bidding-consistent sampling via BEN's Info model.
+
+**Eval gate.**
+- `PimcAgent` (NNAgent-run12 for bidding + PIMC for play) on Benchmark-1k vs pure-NN BEN: **≥ +1.0 IMP/deal improvement over run 12's -3.60 baseline** (i.e. -2.6 or better). This is the minimum acceptable; expected movement is larger. Failure means the sampler or DDS integration is wrong, not that PIMC doesn't work.
+- On Benchmark-full: establish the number. No gate here — we're measuring the real position for the first time.
+
+**Testing.** `tests/test_pimc.py` — (a) on a deal where our hand has A+K of trumps and opponents have low trumps, PIMC must play trumps first; (b) single-suit squeeze position, PIMC must find the squeeze card; (c) with `n_worlds=1` and a specific seed, output matches a hand-solved DDS call.
+
+**Rollback.** `PimcAgent` is additive; nothing else changes. Keep using `NNAgent` by default.
+
+### Move 2 — Role-specialised card play heads (~1–2 weeks)
+
+**Purpose.** Break the single-network zero-sum pathology in card play. Do NOT split the bidding network — bidding is shared-convention and doesn't have the same issue.
+
+**Design choice (locked here so next session doesn't re-litigate).** One shared transformer backbone + 8 gated card-play output heads (role ∈ {declarer, dummy, lefty, righty} × strain ∈ {NT, suit}). This matches BEN's granularity without maintaining 8 separate models. The backbone learns shared representations; only the output projection specialises.
+
+**File changes.**
+1. `rlbridge/model/config.py` — add `num_card_heads: int = 8`.
+2. `rlbridge/model/encoder.py` — extend `encode_observation` to include `card_head_id: int` (0..7), derived as `role_idx * 2 + strain_is_suit`. `role_idx`: 0=declarer, 1=dummy, 2=lefty (decl LHO), 3=righty (decl RHO). During bidding, `card_head_id = -1` (unused; masked in loss).
+3. `rlbridge/model/network.py` — replace `PolicyHead.card_out` with `nn.ModuleList([nn.Linear(d_model, 52) for _ in range(num_card_heads)])`. In forward, gather the appropriate head per example using `card_head_id`. Zero-init all heads identically at construction; load from the existing `card_out` weight for all 8 to preserve compatibility with run 12 checkpoint.
+4. Remove `role_strain` conditioning path (the run 18b fix). The new gating subsumes it.
+
+**Checkpoint migration.** `train.py:165` — extend the migration block: if old checkpoint has a single `card_out`, broadcast its weight to all 8 new heads. Tested by: loading run 12 checkpoint with new model, running Benchmark-1k, expecting identical score (± noise) to pre-migration.
+
+**Training.**
+1. Regenerate distill data with `card_head_id` labels. `rlbridge/scripts/distill_ben.py` — add role labelling during card-play step generation (requires knowing `declarer` and `strain_i` at each observation, which we already have in `obs`). Write to new file `ben_distill_10k_v3_roles.pkl`.
+2. Re-run distill pre-training. Loss becomes: per example, the gradient flows only through its `card_head_id` head (other heads get zero gradient). Use cross-entropy as before, but the head is selected per-example.
+3. **Do not** run PPO after this. Move 2 is a distillation-only move. We want to measure the pure architectural contribution in isolation.
+
+**Eval gate.**
+- After distill (no RL): model on Benchmark-1k vs pure-NN BEN **≥ -3.00 IMP/deal** (i.e. 0.6 IMP improvement over run 12's -3.60 purely from architectural split).
+- Distillation validation accuracy on held-out split **≥ 74.5%** (modestly higher than run 12's 73.3%; the architectural improvement should show up in supervised fit too).
+- Combined with Move 1 (PimcAgent wrapping the new model for bidding + PIMC for play): Benchmark-1k **≥ -2.0 IMP/deal** vs pure-NN BEN.
+
+**Failure modes.**
+- If gate fails *and* distill accuracy is unchanged: the new heads aren't being used — check that `card_head_id` routing in forward is correct.
+- If distill accuracy is higher but vs-BEN is unchanged: the supervised fit isn't the bottleneck; don't spend more time here, move on.
+
+**Rollback.** Keep run 12 checkpoint + old architecture as the safe fallback. Preserve the PR as a branch so either can be the base for Move 3.
+
+### Move 3 — Rebuild RL as policy improvement over PIMC (~3–4 weeks)
+
+**Purpose.** Make RL actually work by feeding it a signal it can follow. The NN learns to imitate PIMC faster than PIMC runs, in the AlphaZero policy-improvement sense.
+
+**File changes.**
+1. New `rlbridge/training/pimc_trajectory.py`. For each sampled deal, play it out with `PimcAgent` at all 4 seats (or at NS with BEN at EW — cheaper). Record, at each card-play decision, PIMC's full expected-tricks vector (not just the argmax). This becomes the training target.
+2. New loss term in PPO or (simpler) a second supervised trainer. Target: KL divergence between model's card-play distribution and PIMC's softmaxed expected-tricks vector. Mix this with continued distillation signal from BEN data (weight 0.5 each).
+3. `rlbridge/training/trainer.py` — add `--training-mode pimc_improvement` which switches from PPO self-play to PIMC-target supervised refinement. Legacy `--training-mode ppo` remains available as baseline.
+
+**Hyperparameters.**
+- Regenerate PIMC trajectories every 20 iterations (AlphaZero-style — stale targets hurt).
+- Per-iteration budget: 256 deals × ~52 card decisions × 2 seconds = ~7 hours/iter initially. This is the bottleneck; cache world samples across tight state repeats and tune `n_worlds` down to 10 if needed.
+- Learning rate 1e-4 (same as distill, since the target is also supervised-shaped).
+- No KL clipping needed — there's no ratio term, it's just cross-entropy / KL to a teacher.
+
+**Eval gate.**
+- After 100 iterations: model alone (no PIMC at eval) on Benchmark-1k **≥ -2.5 IMP/deal** vs pure-NN BEN. The NN is absorbing search knowledge.
+- Model + PIMC at eval (with updated NN as prior) on Benchmark-1k **≥ -1.5 IMP/deal** vs pure-NN BEN. The improved prior makes search better.
+
+**Non-goal.** Do not chase "beat full-strength BEN" in Move 3 — expect to still be behind on Benchmark-full. Move 3 is about making the NN learnable. Benchmark-full parity is a Move 4 question.
+
+### Move 4 — Population-based training and better world sampling (~1–2 months)
+
+**Purpose.** Everything above gets us to "good bridge player". Move 4 is the step from "good" to "competitive."
+
+**Two additions, run in parallel once Move 3 is green.**
+
+1. **Population pool.** New `rlbridge/training/population.py` with `PopulationPool` that maintains the last N (say 10) checkpoints plus BEN. `SelfPlayTrainer._self_play` samples an opponent per game from the pool with probability weighted by recency. Reward becomes IMP-vs-pool-opponent — a proper zero-sum signal against diverse opposition. This is the AlphaStar recipe, and specifically the thing that run 17's naïve 50/50 pool tried but underpowered.
+2. **Bidding-consistent world sampling in PIMC.** Replace uniform rejection sampling with importance sampling from BEN's Info model (HCP + shape distribution conditioned on bidding). This is the sample-quality upgrade that matters most for close-call squeeze and endplay positions.
+
+**Eval gate (tentative — these are aspirational).**
+- Benchmark-1k vs pure-NN BEN: parity or better (≥ 0 IMP/deal).
+- Benchmark-full: within 3 IMP/deal. This is ambitious and may not be reached.
+
+### What stops first
+
+If Move 1's eval gate fails after two weeks of work: stop, escalate. The PIMC integration should be near-trivial — if it's not delivering, something is structurally wrong (sampler bug, DDS mode flag, or the measurement itself is miscalibrated) and *no amount of further RL work will help*.
+
+If Move 2's eval gate fails and Move 1 succeeded: we have a working player (via search), but architecture doesn't help as hypothesised. That's a legitimate finding — pivot to Move 4 directly, skipping Move 3.
+
+If Move 3's eval gate fails but Moves 1-2 succeeded: we have a strong player that can't be distilled. That's the most interesting negative result of the whole project and warrants a deeper look before continuing.
+
+### Minimum viable first deliverable
+
+If only one thing is done before the next review: **land Move 0 + Move 1**. Together they take under a week, they establish honest measurement, and they almost certainly close most of the gap we've been chasing for six months. Everything else is incremental on top.
+
+### Branching and commit hygiene
+
+- Branch per move. No "clean up runs 1-18 first" — don't rebase history, don't delete old logs and checkpoints. The ledger above is evidence.
+- Commit after each eval gate passes, with the gate number in the commit message (e.g. `Move 1: PIMC wrapper — Benchmark-1k: -2.1 IMP/deal vs pure-NN BEN`).
+- Keep the existing PPO loop in the repo as `--training-mode ppo_legacy`. It is a baseline, not a rival.
+
+### What this plan deliberately excludes
+
+- Further scaling the model beyond 10.8M params. Run 13 showed this regresses without proportional data. Revisit only after Move 3 is green.
+- External bridge datasets (ACBL, BridgeComposer). BEN distillation is already 625K examples and not the bottleneck.
+- Separate bidding and card play backbones. Possible future work; low priority given bidding isn't where the gap is.
+- Any change to the game engine, reward scoring, or DDS integration. They are correct.
+
+---

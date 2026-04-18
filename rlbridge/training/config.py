@@ -40,6 +40,7 @@ class TrainingConfig:
     # Evaluation
     eval_interval: int = 50
     eval_games: int = 100
+    eval_temperature: float = 0.05  # near-argmax evaluation temperature
 
     # Checkpointing
     checkpoint_interval: int = 100

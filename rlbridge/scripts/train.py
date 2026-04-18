@@ -43,6 +43,8 @@ def parse_args():
     # Evaluation & checkpointing
     parser.add_argument('--eval-interval', type=int, default=50)
     parser.add_argument('--eval-games', type=int, default=100)
+    parser.add_argument('--eval-temperature', type=float, default=0.05,
+                        help='Temperature for in-loop evaluation (near-argmax by default)')
     parser.add_argument('--checkpoint-interval', type=int, default=100)
     parser.add_argument('--checkpoint-dir', type=str, default='checkpoints')
 
@@ -118,6 +120,7 @@ def main():
         target_kl=args.target_kl if args.target_kl != 0 else None,
         eval_interval=args.eval_interval,
         eval_games=args.eval_games,
+        eval_temperature=args.eval_temperature,
         checkpoint_interval=args.checkpoint_interval,
         checkpoint_dir=args.checkpoint_dir,
     )

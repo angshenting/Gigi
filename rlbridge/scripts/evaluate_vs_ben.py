@@ -46,12 +46,12 @@ def parse_args():
     )
     parser.add_argument('--checkpoint', type=str, required=True,
                         help='Path to our model checkpoint')
-    parser.add_argument('--games', type=int, default=100,
-                        help='Number of deals to play')
+    parser.add_argument('--games', type=int, default=1000,
+                        help='Number of deals to play (use 50/200 for quick sampling)')
     parser.add_argument('--seed', type=int, default=42,
                         help='Random seed for deal generation')
-    parser.add_argument('--temperature', type=float, default=0.5,
-                        help='Temperature for our NN agent sampling')
+    parser.add_argument('--temperature', type=float, default=0.05,
+                        help='Temperature for our NN agent sampling (near-argmax by default)')
     parser.add_argument('--device', type=str, default='cpu',
                         help='Device for our model (cpu or cuda)')
     parser.add_argument('--ben-conf', type=str, default=None,
@@ -75,7 +75,19 @@ def load_our_model(checkpoint_path, device):
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     config = checkpoint.get('model_config', ModelConfig())
     model = BridgeModel(config)
-    model.load_state_dict(checkpoint['model_state_dict'])
+    state_dict = checkpoint['model_state_dict']
+
+    # Migrate old checkpoints — same logic as train.py:165
+    if 'policy.card_head.weight' in state_dict and 'policy.card_out.weight' not in state_dict:
+        logger.info("Migrating old checkpoint: card_head → card_cond + card_out")
+        state_dict['policy.card_out.weight'] = state_dict.pop('policy.card_head.weight')
+        state_dict['policy.card_out.bias'] = state_dict.pop('policy.card_head.bias')
+    if 'policy.card_hidden.weight' in state_dict and 'policy.card_cond.weight' not in state_dict:
+        logger.info("Migrating card_hidden checkpoint → card_cond + card_out")
+        state_dict.pop('policy.card_hidden.weight')
+        state_dict.pop('policy.card_hidden.bias')
+
+    model.load_state_dict(state_dict, strict=False)
     model.eval()
     return model, config
 
