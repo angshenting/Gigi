@@ -76,6 +76,8 @@ def parse_args():
     # BEN distillation data
     parser.add_argument('--distill-data', type=str, default=None,
                         help='Path to pickle of (obs, action, is_bid) from distill_ben.py')
+    parser.add_argument('--val-split-frac', type=float, default=0.05,
+                        help='Held-out fraction of distill data for validation (default 0.05)')
 
     # Opponent pool
     parser.add_argument('--pool-ben-ratio', type=float, default=0.0,
@@ -161,23 +163,9 @@ def main():
 
     if args.resume:
         import torch
+        from rlbridge.model.checkpoint import migrate_state_dict
         checkpoint = torch.load(args.resume, map_location=args.device, weights_only=False)
-        state_dict = checkpoint['model_state_dict']
-
-        # Migrate old checkpoint: policy.card_head → policy.card_cond + policy.card_out
-        if 'policy.card_head.weight' in state_dict and 'policy.card_out.weight' not in state_dict:
-            logging.info("Migrating old checkpoint: card_head → card_cond + card_out")
-            # Map old card_head to new card_out (same shape: d_model → 52)
-            state_dict['policy.card_out.weight'] = state_dict.pop('policy.card_head.weight')
-            state_dict['policy.card_out.bias'] = state_dict.pop('policy.card_head.bias')
-            # card_cond is initialized by the model constructor (all zeros)
-            # — don't load it from checkpoint, let the fresh init stand
-        # Also handle migration from run 18's card_hidden format
-        if 'policy.card_hidden.weight' in state_dict and 'policy.card_cond.weight' not in state_dict:
-            logging.info("Migrating card_hidden checkpoint → card_cond + card_out")
-            state_dict.pop('policy.card_hidden.weight')
-            state_dict.pop('policy.card_hidden.bias')
-
+        state_dict = migrate_state_dict(checkpoint['model_state_dict'])
         trainer.model.load_state_dict(state_dict, strict=False)
         try:
             trainer.ppo.optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
@@ -248,15 +236,31 @@ def main():
         logging.info(f"Loaded {len(examples)} examples: {bid_count} bidding, {card_count} card play")
 
         if examples:
-            dataset = PretrainDataset(examples, model_config)
+            # Held-out validation split: take the last `val_split_frac` of the
+            # examples as a contiguous block. Index split (rather than shuffle)
+            # keeps most val games away from the train games above them.
+            val_n = int(len(examples) * args.val_split_frac)
+            train_examples = examples[:len(examples) - val_n]
+            val_examples = examples[len(examples) - val_n:]
+            logging.info(
+                f"Distill split: train={len(train_examples)} val={len(val_examples)}"
+            )
+
             collate_fn = make_collate_fn(model_config)
-            dataloader = DataLoader(
-                dataset,
+            train_loader = DataLoader(
+                PretrainDataset(train_examples, model_config),
                 batch_size=args.pretrain_batch_size,
                 shuffle=True,
                 collate_fn=collate_fn,
                 num_workers=0,
             )
+            val_loader = DataLoader(
+                PretrainDataset(val_examples, model_config),
+                batch_size=args.pretrain_batch_size,
+                shuffle=False,
+                collate_fn=collate_fn,
+                num_workers=0,
+            ) if val_n > 0 else None
 
             device = training_config.device
             sup_trainer = SupervisedTrainer(
@@ -264,11 +268,29 @@ def main():
             )
 
             for epoch in range(args.pretrain_epochs):
-                metrics = sup_trainer.train_epoch(dataloader)
-                logging.info(
+                metrics = sup_trainer.train_epoch(train_loader)
+                msg = (
                     f"Distill epoch {epoch + 1}/{args.pretrain_epochs}: "
-                    f"loss={metrics['loss']:.4f} accuracy={metrics['accuracy']:.4f}"
+                    f"train_loss={metrics['loss']:.4f} train_acc={metrics['accuracy']:.4f}"
                 )
+                if val_loader is not None:
+                    val_m = sup_trainer.evaluate(val_loader)
+                    msg += f" val_loss={val_m['loss']:.4f} val_acc={val_m['accuracy']:.4f}"
+                logging.info(msg)
+
+            # Save checkpoint at end of distill so eval / downstream training
+            # can pick up from a known artifact regardless of whether PPO runs.
+            import torch as _torch
+            os.makedirs(args.checkpoint_dir, exist_ok=True)
+            distill_ckpt = os.path.join(args.checkpoint_dir, 'model_distill_complete.pt')
+            _torch.save({
+                'iteration': -1,
+                'model_state_dict': trainer.model.state_dict(),
+                'optimizer_state_dict': trainer.ppo.optimizer.state_dict(),
+                'model_config': model_config,
+                'training_config': training_config,
+            }, distill_ckpt)
+            logging.info(f"Distill checkpoint saved: {distill_ckpt}")
 
             logging.info("=== Distill Pre-Training Complete ===")
         else:

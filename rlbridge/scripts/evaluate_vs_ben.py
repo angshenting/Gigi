@@ -78,21 +78,15 @@ def load_ben_models(conf_path, base_path):
 
 def load_our_model(checkpoint_path, device):
     """Load our RL model from checkpoint."""
+    from rlbridge.model.checkpoint import migrate_state_dict
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     config = checkpoint.get('model_config', ModelConfig())
+    # Old checkpoints may have a stale model_config without num_card_heads;
+    # backfill from the current default so BridgeModel constructor sees it.
+    if not hasattr(config, 'num_card_heads'):
+        config.num_card_heads = ModelConfig().num_card_heads
     model = BridgeModel(config)
-    state_dict = checkpoint['model_state_dict']
-
-    # Migrate old checkpoints — same logic as train.py:165
-    if 'policy.card_head.weight' in state_dict and 'policy.card_out.weight' not in state_dict:
-        logger.info("Migrating old checkpoint: card_head → card_cond + card_out")
-        state_dict['policy.card_out.weight'] = state_dict.pop('policy.card_head.weight')
-        state_dict['policy.card_out.bias'] = state_dict.pop('policy.card_head.bias')
-    if 'policy.card_hidden.weight' in state_dict and 'policy.card_cond.weight' not in state_dict:
-        logger.info("Migrating card_hidden checkpoint → card_cond + card_out")
-        state_dict.pop('policy.card_hidden.weight')
-        state_dict.pop('policy.card_hidden.bias')
-
+    state_dict = migrate_state_dict(checkpoint['model_state_dict'])
     model.load_state_dict(state_dict, strict=False)
     model.eval()
     return model, config

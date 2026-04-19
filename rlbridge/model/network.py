@@ -141,31 +141,32 @@ class BridgeTransformer(nn.Module):
 
 
 class PolicyHead(nn.Module):
-    """Dual policy head: bid head (unchanged) + position-conditioned card head."""
+    """Dual policy head: bid head + 8 role/strain-gated card heads (Move 2).
+
+    card_head_id selects one of 8 heads per example:
+      role_idx (4) × strain_is_suit (2)
+    Bidding examples pass card_head_id=-1; we clamp to 0 for the gather (the
+    output is masked illegal so the value doesn't matter).
+    """
 
     def __init__(self, config: ModelConfig):
         super().__init__()
         self.bid_head = nn.Linear(config.d_model, config.num_bid_actions)
-
-        # Card head: card_out(hidden + ReLU(card_cond(role_strain)))
-        # When role_strain is zero, this is exactly card_out(hidden) — matching old behavior.
-        self.card_cond = nn.Linear(config.role_strain_dim, config.d_model)
-        self.card_out = nn.Linear(config.d_model, config.num_card_actions)
-
-        # Zero-init so conditioning has no effect at start
-        with torch.no_grad():
-            self.card_cond.weight.zero_()
-            self.card_cond.bias.zero_()
+        self.num_card_heads = config.num_card_heads
+        self.card_heads = nn.ModuleList([
+            nn.Linear(config.d_model, config.num_card_actions)
+            for _ in range(config.num_card_heads)
+        ])
 
     def forward(self, hidden: torch.Tensor, legal_mask_bids: torch.Tensor,
                 legal_mask_cards: torch.Tensor,
-                role_strain: torch.Tensor = None) -> tuple:
+                card_head_id: torch.Tensor) -> tuple:
         """
         Args:
             hidden: (B, d_model)
             legal_mask_bids: (B, 38) bool
             legal_mask_cards: (B, 52) bool
-            role_strain: (B, 9) float — strain(5) + role(4), or None
+            card_head_id: (B,) long in {-1, 0..7}
 
         Returns:
             bid_logits: (B, 38) masked logits
@@ -173,10 +174,12 @@ class PolicyHead(nn.Module):
         """
         bid_logits = self.bid_head(hidden)
 
-        # Residual conditioning: hidden + ReLU(cond(role_strain))
-        if role_strain is None:
-            role_strain = torch.zeros(hidden.shape[0], 9, device=hidden.device)
-        card_logits = self.card_out(hidden + F.relu(self.card_cond(role_strain)))
+        # (B, num_card_heads, 52)
+        per_head = torch.stack([h(hidden) for h in self.card_heads], dim=1)
+        # -1 (bidding) → 0 for the gather; bidding logits are masked illegal anyway.
+        safe_id = card_head_id.clamp(min=0)
+        idx = safe_id.view(-1, 1, 1).expand(-1, 1, per_head.shape[-1])
+        card_logits = per_head.gather(1, idx).squeeze(1)
 
         # Mask illegal actions with -inf
         bid_logits = bid_logits.masked_fill(~legal_mask_bids, float('-inf'))
@@ -229,7 +232,7 @@ class BridgeModel(nn.Module):
         hidden = self.transformer(batch)
         bid_logits, card_logits = self.policy(
             hidden, batch['legal_mask_bids'], batch['legal_mask_cards'],
-            role_strain=batch.get('role_strain'),
+            card_head_id=batch['card_head_id'],
         )
         value = self.value(hidden)
         return bid_logits, card_logits, value

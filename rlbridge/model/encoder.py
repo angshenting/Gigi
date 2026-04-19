@@ -61,24 +61,50 @@ def encode_observation(obs: dict, config: ModelConfig = None) -> dict:
         dtype=torch.float32,
     )
 
-    # Role/strain for card play head conditioning (separate from context)
-    # Strain: 5-dim one-hot (0=NT, 1=S, 2=H, 3=D, 4=C), all-zero during bidding
-    strain_onehot = [0.0] * 5
-    if obs.get('strain_i') is not None:
-        strain_onehot[obs['strain_i']] = 1.0
-    # Role: 4-dim one-hot (0=declarer, 1=dummy, 2=LHO, 3=RHO), all-zero during bidding
-    role_onehot = [0.0] * 4
+    # Card-play head id: 0..7 = role_idx (4) × strain_is_suit (2). -1 during bidding.
+    # role_idx: 0=declarer, 1=dummy, 2=LHO of declarer, 3=RHO of declarer
+    # strain_is_suit: 0 if NT (BEN strain_i==0), else 1
+    #
+    # Older distill pickles (pre-2026-04) don't carry declarer/strain_i in the
+    # obs dict — fall back to parsing them from `contract`. obs['player'] is
+    # the *acting* agent (declarer when dummy is to play), so for the dummy
+    # role we look at whose physical seat is to play, derived from the trick
+    # state.
     declarer = obs.get('declarer')
-    if declarer is not None:
-        if player == declarer:
-            role_onehot[0] = 1.0
-        elif player == (declarer + 2) % 4:
-            role_onehot[1] = 1.0
-        elif player == (declarer + 1) % 4:
-            role_onehot[2] = 1.0
+    strain_i = obs.get('strain_i')
+    contract = obs.get('contract')
+    if (declarer is None or strain_i is None) and contract:
+        try:
+            from bidding.bidding import get_decl_i, get_strain_i
+            declarer = get_decl_i(contract)
+            strain_i = get_strain_i(contract)
+        except Exception:
+            declarer, strain_i = None, None
+
+    if declarer is None or strain_i is None or obs['phase'] == 'bidding':
+        head_id = -1
+    else:
+        # Whose physical seat is actually to play this card?
+        n_played = len(obs.get('current_trick', ()))
+        leader = obs.get('current_leader')
+        if leader is None:
+            # Opening lead: declarer's LHO leads
+            seat_to_play = (declarer + 1) % 4
         else:
-            role_onehot[3] = 1.0
-    role_strain = torch.tensor(strain_onehot + role_onehot, dtype=torch.float32)
+            seat_to_play = (leader + n_played) % 4
+
+        dummy_seat = (declarer + 2) % 4
+        if seat_to_play == declarer:
+            role_idx = 0
+        elif seat_to_play == dummy_seat:
+            role_idx = 1
+        elif seat_to_play == (declarer + 1) % 4:
+            role_idx = 2
+        else:
+            role_idx = 3
+        strain_is_suit = 0 if strain_i == 0 else 1
+        head_id = role_idx * 2 + strain_is_suit
+    card_head_id = torch.tensor(head_id, dtype=torch.long)
 
     # Build action token sequence from auction + played cards
     action_tokens = []
@@ -153,7 +179,7 @@ def encode_observation(obs: dict, config: ModelConfig = None) -> dict:
         'hand': hand,
         'dummy': dummy,
         'context': context,
-        'role_strain': role_strain,
+        'card_head_id': card_head_id,
         'action_tokens': action_tokens_t,
         'action_types': action_types_t,
         'player_ids': player_ids_t,
@@ -180,7 +206,7 @@ def collate_observations(obs_list: list, config: ModelConfig = None) -> dict:
     hands = torch.stack([o['hand'] for o in obs_list])
     dummies = torch.stack([o['dummy'] for o in obs_list])
     contexts = torch.stack([o['context'] for o in obs_list])
-    role_strains = torch.stack([o['role_strain'] for o in obs_list])
+    card_head_ids = torch.stack([o['card_head_id'] for o in obs_list])
     legal_bids = torch.stack([o['legal_mask_bids'] for o in obs_list])
     legal_cards = torch.stack([o['legal_mask_cards'] for o in obs_list])
 
@@ -205,7 +231,7 @@ def collate_observations(obs_list: list, config: ModelConfig = None) -> dict:
         'hand': hands,
         'dummy': dummies,
         'context': contexts,
-        'role_strain': role_strains,
+        'card_head_id': card_head_ids,
         'action_tokens': action_tokens,
         'action_types': action_types,
         'player_ids': player_ids_batch,

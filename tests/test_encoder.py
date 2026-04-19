@@ -18,7 +18,9 @@ def test_bidding_observation_shapes(sample_deal):
     assert encoded['hand'].shape == (52,)
     assert encoded['dummy'].shape == (52,)
     assert encoded['context'].shape == (8,)
-    assert encoded['role_strain'].shape == (9,)
+    assert encoded['card_head_id'].shape == ()  # scalar long
+    # Bidding observation -> head id is -1
+    assert encoded['card_head_id'].item() == -1
     assert encoded['legal_mask_bids'].shape == (38,)
     assert encoded['legal_mask_cards'].shape == (52,)
 

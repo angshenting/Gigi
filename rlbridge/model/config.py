@@ -25,6 +25,7 @@ class ModelConfig:
     # Output dimensions
     num_bid_actions: int = 38  # PASS=0..7N=37
     num_card_actions: int = 52
+    num_card_heads: int = 8     # 4 roles × 2 strain types (NT/suit) — Move 2
 
     # Sequence limits
     max_bid_seq: int = 80     # max auction length
