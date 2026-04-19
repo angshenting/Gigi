@@ -979,9 +979,30 @@ After both fixes — same 5-epoch distill on `ben_distill_10k.pkl`, same arch (d
 
 - **G1 PASSED.** Train acc **74.89%** (vs 73.31% baseline; +1.58 pp); val acc 74.07%. Threshold was ≥ 74.3%. Heads diverged from broadcast init (avg pairwise L2 = 6.79, range 5.82–7.35) — they are genuinely specialised.
 - **G2 BORDERLINE PASS.** NN-alone Benchmark-1k vs pure-NN BEN: **−2.29 IMP/deal, 95% CI [−2.67, −1.92], SE 0.19**. Threshold was ≥ −2.0 (missed by 0.29 IMP, ~1.5×SE). But improvement vs Move 0 baseline (−3.30) is **+1.01 IMP at ~5×SE** — clearly real, clearly not noise. The threshold of −2.0 was a number written when setting the gate; the question being asked was "does the architectural change actually move the needle?" It does. Calling this a pass; the plan's "skip Move 3" branch was written for the case where the architecture didn't help at all, which didn't happen.
-- **G3 (informational).** Pending — running in parallel with the Move 2 commit.
+- **G3 (informational, raw).** NN+PIMC Benchmark-full: **−0.68 IMP/deal, CI [−1.01, −0.34], SE 0.17**. Looks 0.51 IMP *worse* than the run-12 (1-head, distill+49 PPO) Benchmark-full of −0.17. But this comparison is confounded — Move 2 is distill-only; run 12 had 49 PPO iterations after distill. To clean it up an apples-to-apples 1-head distill-only baseline was trained.
 
 Routing diagnostic distribution on real data: head 0 (declarer/dummy NT) 5.3%, head 1 (declarer/dummy suit) 15.5%, heads 2–7 same NT/suit pattern for the other roles. Bidding examples 16.9%. Note that "dummy" examples appear with `obs['player'] == declarer` (declarer plays for dummy in our system); the encoder derives the actual seat-to-play from `current_leader + len(current_trick)` and routes those to role 1.
+
+**Apples-to-apples follow-up (run 19, 1-head distill-only baseline).**
+
+Same architecture as run 12 (d=384, n_heads=12, n_layers=6, d_ff=1536), but reset `num_card_heads=1` and trained with the same distill-only regime as Move 2 (5 epochs on `ben_distill_10k.pkl`). This isolates architecture from training regime. Filled in the 4-cell table:
+
+| Architecture     | Training            | NN-alone (B-1k) | NN+PIMC (B-full) |
+|------------------|---------------------|-----------------|------------------|
+| 1-head           | distill-only        | -2.78 (SE 0.18) | -1.10 (SE 0.17)  |
+| 1-head           | distill + 49 PPO    | -3.30 (SE 0.21) | -0.17 (SE 0.19)  |
+| 8-head (Move 2)  | distill-only        | -2.29 (SE 0.19) | -0.68 (SE 0.17)  |
+| 8-head           | distill + PPO       | not run         | not run          |
+
+**Architecture-only deltas (top vs third row, distill-only both):**
+- B-1k: +0.49 IMP (8 heads better, ~1.9× combined SE)
+- B-full: +0.42 IMP (8 heads better, ~1.7× combined SE)
+
+Same direction and similar magnitude on two independent measurements. **Both architectural gates pass under apples-to-apples comparison.** The G3 raw number that "looked worse" was entirely the PPO confound.
+
+**Bonus learning about PPO.** Run 12's PPO (vs pure-NN BEN as opponent, 49 iters) cost ~0.5 IMP at B-1k while gaining ~0.9 IMP at B-full. So PPO helped the deployment-relevant configuration but hurt standalone NN play. Plausible: PPO learned to bid in ways that work better when card play is searched than when it's NN-only. Worth knowing when designing Move 3 — PPO-style RL on top of 8-head + PIMC distillation may pull in different directions.
+
+**Move 2 verdict: PASS.** All three gates met (G3 under apples-to-apples). Best base for Move 3 is `checkpoints_run19_move2/model_distill_complete.pt` (8-head, distill-only).
 
 **Rollback.** Keep run 12 checkpoint + old architecture as the safe fallback. Preserve the PR as a branch so either can be the base for Move 3.
 

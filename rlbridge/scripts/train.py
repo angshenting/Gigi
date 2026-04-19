@@ -23,6 +23,8 @@ def parse_args():
     parser.add_argument('--n-layers', type=int, default=6)
     parser.add_argument('--d-ff', type=int, default=1024)
     parser.add_argument('--dropout', type=float, default=0.1)
+    parser.add_argument('--num-card-heads', type=int, default=8,
+                        help='Number of role/strain card-play heads (1 = ablation baseline)')
 
     # Training config
     parser.add_argument('--games-per-iter', type=int, default=64)
@@ -105,6 +107,7 @@ def main():
         n_layers=args.n_layers,
         d_ff=args.d_ff,
         dropout=args.dropout,
+        num_card_heads=args.num_card_heads,
     )
 
     tc_kwargs = dict(

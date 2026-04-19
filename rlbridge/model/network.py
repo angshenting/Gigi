@@ -177,7 +177,9 @@ class PolicyHead(nn.Module):
         # (B, num_card_heads, 52)
         per_head = torch.stack([h(hidden) for h in self.card_heads], dim=1)
         # -1 (bidding) → 0 for the gather; bidding logits are masked illegal anyway.
-        safe_id = card_head_id.clamp(min=0)
+        # Also clamp top so num_card_heads=1 (1-head ablation) routes everything
+        # through head 0 even when the encoder emits 0..7.
+        safe_id = card_head_id.clamp(min=0, max=self.num_card_heads - 1)
         idx = safe_id.view(-1, 1, 1).expand(-1, 1, per_head.shape[-1])
         card_logits = per_head.gather(1, idx).squeeze(1)
 
