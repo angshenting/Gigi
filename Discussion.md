@@ -1070,7 +1070,24 @@ Concretely: soft-KL training drove train loss down cleanly (1.43 → 1.03 on the
 **Two additions, run in parallel once Move 3 is green.**
 
 1. **Population pool.** New `rlbridge/training/population.py` with `PopulationPool` that maintains the last N (say 10) checkpoints plus BEN. `SelfPlayTrainer._self_play` samples an opponent per game from the pool with probability weighted by recency. Reward becomes IMP-vs-pool-opponent — a proper zero-sum signal against diverse opposition. This is the AlphaStar recipe, and specifically the thing that run 17's naïve 50/50 pool tried but underpowered.
-2. **Bidding-consistent world sampling in PIMC.** Replace uniform rejection sampling with importance sampling from BEN's Info model (HCP + shape distribution conditioned on bidding). This is the sample-quality upgrade that matters most for close-call squeeze and endplay positions.
+2. **Bidding-consistent world sampling in PIMC.** Replace uniform rejection sampling with importance sampling from BEN's Info model (HCP + shape distribution conditioned on bidding). This is the sample-quality upgrade that matters most for close-call squeeze and endplay positions. *(See "PIMC v2 — bidding-consistent sampling" outcome below.)*
+
+### PIMC v2 — bidding-consistent sampling (April 2026)
+
+**Approach.** Lightweight integration: query BEN's `binfo_model` via `Sample.get_bidding_info` to get predicted (HCP, suit-length) per hidden hand from the auction; oversample uniform candidate worlds (5×) and keep the `n_worlds` closest to the prediction, scoring by weighted L1 over per-hand HCP and suit-length deviations. Caches the Info-model output per `(player, auction)` so it costs one TF forward per deal. Did *not* reuse BEN's full `sample_cards_auction` because that pipeline is entangled with BEN's 32-card encoding and `botcardplayer.py` expansion logic — the rejection-scoring approach captures the first-order benefit (HCP/shape constraints from auction) without the entanglement.
+
+New files: `rlbridge/search/bidding_sampler.py`. `PimcAgent` gains `sampler='bidding_consistent'` plus `ben_models`, `sample_helper`, `oversample` arguments. `evaluate_vs_ben.py` gains `--pimc-use-bidding`.
+
+**Symmetric eval (both sides v2 vs both sides v1, 8-head Move 2 base, n=1000).**
+
+| Sampler         | Benchmark-full IMP | 95% CI            | SE   |
+|-----------------|--------------------|-------------------|------|
+| v1 uniform      | -0.68              | [-1.01, -0.34]    | 0.17 |
+| v2 bidding-consistent | -0.74              | [-1.08, -0.40]    | 0.17 |
+
+**Delta = -0.06 IMP** at ~0.25× combined SE — statistically indistinguishable from zero. Per-deal cost rose from 3.3s → 4.0s (~20% overhead). The earlier n=50 directional read suggested +0.5 IMP movement but that was a noise excursion at the trigger threshold (SE 0.73 at n=50).
+
+**Asymmetric test (planned, pending).** Symmetric paired IMP can't detect a sampler that helps both sides equally. The clean diagnostic is "our v2 vs their v1" — if that shows +X IMP movement, v2 is genuinely better card-play and we just couldn't see it because both sides got it. If flat, the rejection scheme isn't doing useful work. Requires splitting `--pimc-use-bidding` into per-side flags. Result will be appended.
 
 **Eval gate (tentative — these are aspirational).**
 - Benchmark-1k vs pure-NN BEN: parity or better (≥ 0 IMP/deal).

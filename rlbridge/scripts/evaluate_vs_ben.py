@@ -64,6 +64,13 @@ def parse_args():
                         help='Wrap BEN with PimcAgent too (BEN bidding + PIMC card play) — for Benchmark-full')
     parser.add_argument('--pimc-worlds', type=int, default=20,
                         help='Number of PIMC world samples per card decision (default 20)')
+    parser.add_argument('--pimc-use-bidding', action='store_true',
+                        help='Use bidding-consistent sampling on OUR side (PIMC v2). '
+                             'Requires BEN Info model loaded via --ben-conf.')
+    parser.add_argument('--ben-pimc-use-bidding', action='store_true',
+                        help='Use bidding-consistent sampling on BEN side (PIMC v2).')
+    parser.add_argument('--pimc-oversample', type=int, default=5,
+                        help='Oversample factor for bidding-consistent sampling (default 5)')
     return parser.parse_args()
 
 
@@ -139,6 +146,16 @@ def main():
     nn_ns_contracts = []
     nn_ew_contracts = []
 
+    sample_helper = None
+    if args.pimc_use_bidding or args.ben_pimc_use_bidding:
+        from sample import Sample
+        _conf = ConfigParser()
+        _conf.read(conf_path)
+        sample_helper = Sample.from_conf(_conf, verbose=False)
+
+    us_sampler = 'bidding_consistent' if args.pimc_use_bidding else 'uniform'
+    ben_sampler = 'bidding_consistent' if args.ben_pimc_use_bidding else 'uniform'
+
     def make_us(seat_salt: int):
         nn = NNAgent(our_model, our_config, temperature=args.temperature,
                      device=args.device)
@@ -149,6 +166,10 @@ def main():
             bid_agent=nn,
             n_worlds=args.pimc_worlds,
             rng=np.random.RandomState(args.seed + 1000 + seat_salt),
+            sampler=us_sampler,
+            ben_models=ben_models if args.pimc_use_bidding else None,
+            sample_helper=sample_helper if args.pimc_use_bidding else None,
+            oversample=args.pimc_oversample,
         )
 
     def make_ben(deal, seat_salt: int):
@@ -160,6 +181,10 @@ def main():
             bid_agent=ben,
             n_worlds=args.pimc_worlds,
             rng=np.random.RandomState(args.seed + 2000 + seat_salt),
+            sampler=ben_sampler,
+            ben_models=ben_models if args.ben_pimc_use_bidding else None,
+            sample_helper=sample_helper if args.ben_pimc_use_bidding else None,
+            oversample=args.pimc_oversample,
         )
 
     t_start = time.time()

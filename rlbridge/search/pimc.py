@@ -1,7 +1,8 @@
 """PimcAgent — wraps a bidding agent with PIMC (Partial Info Monte Carlo) for card play.
 
-For each card decision: sample ``n_worlds`` uniform completions of unseen cards,
-solve each by DDS, average expected tricks per legal card, play the argmax.
+For each card decision: sample ``n_worlds`` completions of unseen cards
+(uniform v1, bidding-consistent v2), solve each by DDS, average expected
+tricks per legal card, play the argmax.
 """
 
 from __future__ import annotations
@@ -15,6 +16,10 @@ import numpy as np
 from rlbridge.engine.agents import Agent
 from rlbridge.engine.dds import get_solver
 from rlbridge.search.world_sampler import sample_worlds, world_to_pbn
+from rlbridge.search.bidding_sampler import (
+    bidding_consistent_sample_worlds,
+    query_bidding_info,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -30,15 +35,29 @@ class PimcAgent(Agent):
         budget_seconds: float = 2.0,
         sampler: str = 'uniform',
         rng: Optional[np.random.RandomState] = None,
+        ben_models=None,
+        sample_helper=None,
+        oversample: int = 5,
     ):
-        if sampler != 'uniform':
-            raise NotImplementedError(f"sampler={sampler!r} not implemented in v1")
+        if sampler not in ('uniform', 'bidding_consistent'):
+            raise ValueError(f"unknown sampler={sampler!r}")
+        if sampler == 'bidding_consistent' and (ben_models is None or sample_helper is None):
+            raise ValueError(
+                "sampler='bidding_consistent' requires ben_models and sample_helper"
+            )
         self.bid_agent = bid_agent
         self.n_worlds = n_worlds
         self.dds_solutions = dds_solutions
         self.budget_seconds = budget_seconds
         self.sampler = sampler
         self.rng = rng or np.random.RandomState()
+        self.ben_models = ben_models
+        self.sample_helper = sample_helper
+        self.oversample = oversample
+        # Cache (player, auction_tuple) -> (c_hcp, c_shp). The Info-model
+        # output is constant across card play within a single deal, so we
+        # query it at most once per (player, auction).
+        self._info_cache: dict = {}
         self._last_info = {'log_prob': 0.0, 'value': 0.0}
         self._last_scores = None  # most recent {card52: mean_tricks} for inspection
 
@@ -58,7 +77,19 @@ class PimcAgent(Agent):
             return legal_actions[0]
 
         t0 = time.time()
-        worlds = sample_worlds(observation, self.n_worlds, self.rng)
+        if self.sampler == 'bidding_consistent':
+            key = (observation['player'], tuple(observation['auction']))
+            cached = self._info_cache.get(key)
+            if cached is None:
+                cached = query_bidding_info(observation, self.ben_models, self.sample_helper)
+                self._info_cache[key] = cached
+            c_hcp, c_shp = cached
+            worlds = bidding_consistent_sample_worlds(
+                observation, self.n_worlds, self.rng,
+                c_hcp=c_hcp, c_shp=c_shp, oversample=self.oversample,
+            )
+        else:
+            worlds = sample_worlds(observation, self.n_worlds, self.rng)
         hands_pbn = [world_to_pbn(w) for w in worlds]
 
         strain_i = observation['strain_i']
