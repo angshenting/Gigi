@@ -1087,7 +1087,19 @@ New files: `rlbridge/search/bidding_sampler.py`. `PimcAgent` gains `sampler='bid
 
 **Delta = -0.06 IMP** at ~0.25× combined SE — statistically indistinguishable from zero. Per-deal cost rose from 3.3s → 4.0s (~20% overhead). The earlier n=50 directional read suggested +0.5 IMP movement but that was a noise excursion at the trigger threshold (SE 0.73 at n=50).
 
-**Asymmetric test (planned, pending).** Symmetric paired IMP can't detect a sampler that helps both sides equally. The clean diagnostic is "our v2 vs their v1" — if that shows +X IMP movement, v2 is genuinely better card-play and we just couldn't see it because both sides got it. If flat, the rejection scheme isn't doing useful work. Requires splitting `--pimc-use-bidding` into per-side flags. Result will be appended.
+**Asymmetric test (our v2, BEN v1, n=1000): -0.92 IMP/deal, CI [-1.26, -0.58], SE 0.17.** Directionally *worse* than symmetric-v1 by 0.24 IMP (~1× combined SE). This rules out the "works but cancels symmetrically" hypothesis: if v2 were genuinely better, it would show up when only one side has it.
+
+**Full three-way summary (8-head Move 2 base, Benchmark-full, n=1000):**
+
+| Our side | BEN side | B-full IMP | Δ vs v1/v1 |
+|----------|----------|------------|------------|
+| v1 uniform | v1 uniform | -0.68 | baseline |
+| v2 bidding | v2 bidding | -0.74 | -0.06 |
+| v2 bidding | v1 uniform | -0.92 | -0.24 |
+
+All three points sit within ~0.3 IMP of each other at SE 0.17. At this precision the rejection-scoring approach delivers **~0 IMP**, possibly slightly negative. Most likely cause of the slight negative, if real: concentrating worlds around the Info-model prediction reduces DDS-aggregation diversity faster than the prediction accuracy gains back it — a fine-scale property of rejection sampling at `n_worlds=20`, not a bug.
+
+**Status: branch closed.** The PIMC-v2-via-rejection-scoring direction is bounded on this codebase at this scale. A more capable version — BEN's full `sample_cards_auction` with bidder-NN validation, paying the 32↔52-card conversion cost — *might* recover the 0.1-0.5 IMP order-of-magnitude originally estimated, but given evidence that the first-order HCP/shape mechanism is weak, the 2-3 day engineering investment is not the highest-leverage next step. Infrastructure (`rlbridge/search/bidding_sampler.py`, per-side `--pimc-use-bidding` flags) is preserved for any future attempt.
 
 **Eval gate (tentative — these are aspirational).**
 - Benchmark-1k vs pure-NN BEN: parity or better (≥ 0 IMP/deal).
