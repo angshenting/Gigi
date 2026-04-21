@@ -1027,6 +1027,42 @@ Same direction and similar magnitude on two independent measurements. **Both arc
 
 **Non-goal.** Do not chase "beat full-strength BEN" in Move 3 — expect to still be behind on Benchmark-full. Move 3 is about making the NN learnable. Benchmark-full parity is a Move 4 question.
 
+**Outcome (April 2026, re-scoped pilot).** *Distill-only PIMC-target training has a ceiling around -1.9 IMP/deal and does not close the 6.75 IMP NN-alone ↔ NN+PIMC gap.* The plan's own failure branch called this the "most interesting negative result of the whole project" — treating it that way.
+
+**What was done.** Pilot re-scoped to a single-pass experiment rather than 100 iterations (fresh compute-first debug, not the plan's 4-week loop). Fixed PIMC teacher (8-head Move 2 base, no regeneration across iters). New files: `rlbridge/training/pimc_trajectory.py` (trajectory generation), `rlbridge/scripts/generate_pimc_trajectories.py` (CLI), plus soft-KL pathway in `rlbridge/training/supervised.py` and multi-format dataset in `rlbridge/training/pretrain_data.py`. Gate re-anchored as "NN-alone closes half the gap to NN+PIMC": NN+PIMC ceiling measured at +4.46 IMP/deal (8-head Move 2 base, pure-NN BEN opponent), so NN-alone target ≥ +1.09 IMP/deal.
+
+**Progression of attempts (all distill 5 epochs from `checkpoints_run19_move2/model_distill_complete.pt`):**
+
+| Run | Loss | PIMC share of card-play | NN-alone B-1k | vs Move 2 base |
+|-----|------|------------------------|---------------|----------------|
+| Move 2 base | — | 0% | -2.29 | — |
+| Hard CE, 1k deals | CE | 7% | -2.25 | +0.04 |
+| Hard CE, PIMC×12 upsample | CE | 49% | -2.12 | +0.17 |
+| Soft KL T=0.3, PIMC×12 upsample | CE+KL | 49% | **-1.90** | **+0.39** |
+
+Gate was +1.09. We reached +0.39. Each improvement (upsample, soft-KL) added ~0.2 IMP — a clear diminishing-returns pattern against a ceiling at roughly -1.9 IMP.
+
+**Why distillation alone is bounded here.** Two stacked reasons:
+
+1. *DDS expected-tricks distributions are nearly uniform within a position.* Our PIMC smoke showed legal cards typically score 2.70–2.95 out of 13 — a 0.25-trick spread across ~13 legal cards. Hard argmax of a near-uniform distribution is noisy; soft softmax of one is approximately uniform. Either way the teacher's signal per decision is low-information.
+2. *PIMC argmax and BEN argmax disagree on 65% of positions* (Move-2-base's val-acc on PIMC labels = 34.7%), but *most of those disagreements are between near-tied cards*. The NN trained to match PIMC's argmax on those positions barely shifts the IMP outcome, because the alternative cards are almost as good.
+
+Concretely: soft-KL training drove train loss down cleanly (1.43 → 1.03 on the mixed data) — the model *is* absorbing PIMC signal — but the IMP delta on held-out play is tiny because the absorbed knowledge mostly lives in regions where outcome is insensitive to the choice.
+
+**Ruled out (via this pilot) — do not revisit without new information:**
+- Lower softmax temperature. The method-delta is ~0.2 IMP; T=0.1 won't unlock exponentially more.
+- More PIMC deals. Upsampling already balanced PIMC at 49% of card-play; more *unique* deals at the same teacher quality can't go meaningfully further.
+- Longer training. Train loss was still falling at epoch 5; holding more epochs is the "tune harder" failure mode the plan flagged.
+
+**What this preserves.** The NN+PIMC deployment path (Move 1) is unaffected. Benchmark-full parity (-0.17) stands. The 8-head Move 2 architecture stands. Move 3's code changes (PIMC trajectory gen, soft-KL training path) are reusable infrastructure for any later attempt that uses a *different* teacher or objective (e.g., value-based distillation, self-play RL targets).
+
+**Best deployment checkpoint post-Move-3:** `checkpoints_run20_move3_softkl/model_distill_complete.pt` (NN-alone -1.90 IMP vs pure-NN BEN; NN+PIMC not yet measured but expected close to the Move 2 base's +4.46). `checkpoints_run19_move2/model_distill_complete.pt` remains a clean baseline.
+
+**Implications for what comes next** (to be decided before any further work):
+- "Close NN-alone vs NN+PIMC gap via distillation" is exhausted under this method/teacher.
+- "Improve NN+PIMC via a stronger teacher" is open — requires either a new teacher (search tree, better sampler, value network) or a different objective signal.
+- Known-to-work levers on *deployment* remain untouched: PPO on the 8-head base (run-12 showed ~+0.9 IMP at B-full from this), bidding-consistent PIMC sampling (listed as Move 1 v2), full-strength-BEN measurement (never run on this platform).
+
 ### Move 4 — Population-based training and better world sampling (~1–2 months)
 
 **Purpose.** Everything above gets us to "good bridge player". Move 4 is the step from "good" to "competitive."

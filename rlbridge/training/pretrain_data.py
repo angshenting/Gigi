@@ -595,12 +595,15 @@ class PretrainDataset(Dataset):
     def __getitem__(self, idx):
         ex = self.examples[idx]
         if len(ex) == 3:
-            obs, action_id, is_bid = ex
+            obs, target, is_bid = ex
         else:
-            obs, action_id = ex
+            obs, target = ex
             is_bid = True
         enc = encode_observation(obs, self.model_config)
-        return enc, action_id, is_bid
+        # is_soft is True iff target is a per-card vector (PIMC raw scores).
+        # Otherwise target is an int action id (BEN-style hard label).
+        is_soft = isinstance(target, np.ndarray)
+        return enc, target, is_bid, is_soft
 
 
 # Backwards-compatible alias
@@ -613,20 +616,33 @@ def bidding_collate_fn(batch, model_config=None):
     Uses collate_observations() for proper padding of variable-length sequences.
 
     Args:
-        batch: list of (encoded_obs, target_action_id, is_bid) tuples
+        batch: list of (encoded_obs, target, is_bid, is_soft) tuples
+            where ``target`` is either int (hard label) or np.ndarray(52,)
+            (raw DDS expected-tricks for soft KL targets).
 
     Returns:
-        (batch_dict, targets_tensor, is_bid_tensor)
+        (batch_dict, targets_int, soft_targets, is_bid, is_soft)
+        targets_int : (B,) long  — valid where is_soft=False
+        soft_targets: (B, 52) float — valid where is_soft=True
     """
     if model_config is None:
         model_config = ModelConfig()
 
     obs_list = [item[0] for item in batch]
-    targets = torch.tensor([item[1] for item in batch], dtype=torch.long)
+    raw_targets = [item[1] for item in batch]
     is_bid = torch.tensor([item[2] for item in batch], dtype=torch.bool)
+    is_soft = torch.tensor([item[3] for item in batch], dtype=torch.bool)
+
+    targets_int = torch.zeros(len(batch), dtype=torch.long)
+    soft_targets = torch.zeros(len(batch), 52, dtype=torch.float32)
+    for i, (t, soft) in enumerate(zip(raw_targets, is_soft.tolist())):
+        if soft:
+            soft_targets[i] = torch.from_numpy(t)
+        else:
+            targets_int[i] = int(t)
 
     batch_dict = collate_observations(obs_list, model_config)
-    return batch_dict, targets, is_bid
+    return batch_dict, targets_int, soft_targets, is_bid, is_soft
 
 
 def make_collate_fn(model_config: ModelConfig = None):

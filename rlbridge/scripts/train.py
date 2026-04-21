@@ -223,20 +223,26 @@ def main():
         else:
             logging.warning("No valid examples generated, skipping pre-training")
 
-    # Distill pre-training from BEN self-play data (only if not resuming)
-    if args.distill_data and not args.resume:
+    # Distill pre-training from BEN self-play data. Allowed on top of --resume
+    # so Move 3 can fine-tune Move 2's checkpoint on BEN + PIMC mixture data.
+    if args.distill_data:
         import pickle
         from torch.utils.data import DataLoader
         from rlbridge.training.pretrain_data import PretrainDataset, make_collate_fn
         from rlbridge.training.supervised import SupervisedTrainer
 
         logging.info("=== Distill Pre-Training ===")
-        with open(args.distill_data, 'rb') as f:
-            examples = pickle.load(f)
+        paths = [p.strip() for p in args.distill_data.split(',') if p.strip()]
+        examples = []
+        for p in paths:
+            with open(p, 'rb') as f:
+                chunk = pickle.load(f)
+            logging.info(f"  loaded {len(chunk):>8} examples from {p}")
+            examples.extend(chunk)
 
         bid_count = sum(1 for _, _, ib in examples if ib)
         card_count = len(examples) - bid_count
-        logging.info(f"Loaded {len(examples)} examples: {bid_count} bidding, {card_count} card play")
+        logging.info(f"Total: {len(examples)} examples: {bid_count} bidding, {card_count} card play")
 
         if examples:
             # Held-out validation split: take the last `val_split_frac` of the
