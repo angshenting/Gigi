@@ -1101,6 +1101,27 @@ All three points sit within ~0.3 IMP of each other at SE 0.17. At this precision
 
 **Status: branch closed.** The PIMC-v2-via-rejection-scoring direction is bounded on this codebase at this scale. A more capable version — BEN's full `sample_cards_auction` with bidder-NN validation, paying the 32↔52-card conversion cost — *might* recover the 0.1-0.5 IMP order-of-magnitude originally estimated, but given evidence that the first-order HCP/shape mechanism is weak, the 2-3 day engineering investment is not the highest-leverage next step. Infrastructure (`rlbridge/search/bidding_sampler.py`, per-side `--pimc-use-bidding` flags) is preserved for any future attempt.
 
+### PPO on the 8-head Move 2 base — run 21 (April 2026)
+
+**Motivation.** The Move 2 apples-to-apples table noted that run 12's PPO (on the old 1-head architecture) cost ~0.5 IMP at B-1k but bought ~0.9 IMP at B-full. With the 8-head base at `-2.29` B-1k / `-0.68` B-full (distill-only), running the same PPO configuration on top was one of three candidate next directions after Move 3 and PIMC v2 closed. Config mirrored run 12: 150 iters, games_per_iter=64, target_kl=0.02, lr=3e-4, temperature=1.0 constant, entropy_coef=0.01. Base: `checkpoints_run19_move2/model_distill_complete.pt`.
+
+**Result — catastrophic regression.**
+
+| Checkpoint                   | B-1k NN-only | B-full (NN+PIMC both sides) |
+|------------------------------|--------------|-----------------------------|
+| 8-head Move 2 base (distill) | -2.29 (SE 0.19) | -0.68 (SE 0.17)          |
+| 1-head + 49 PPO (run 12)     | -3.30 (SE 0.21) | -0.17 (SE 0.19)          |
+| 8-head + 149 PPO (run 21)    | -5.31 (SE 0.20) | -2.37 (SE 0.21)          |
+| 8-head + 49 PPO (run 21)     | -5.58 (SE 0.19) | —                        |
+
+Relative to the 8-head distill base: **B-1k −3.02 IMP, B-full −1.69 IMP**. Both confidence intervals are well separated from the base. The B-1k regression stabilised early (iter 49 = -5.58, iter 149 = -5.31 — noise-level movement) — PPO did not "find its footing" with more iterations, it just stayed collapsed.
+
+**Structural hypothesis.** The 8-head policy shares a single value head. PPO computes advantages from that shared value estimate, but each of the 8 roles (declarer-NT, dummy-suit, …) sees a different distribution of states. The advantage signal the shared value head emits is an average over roles; no single role gets a well-calibrated advantage; each head's gradient drifts away from distilled initialisation in a different direction and the composite policy degrades. Run 12's PPO worked because there was only one policy head — the shared value aligned with it by construction.
+
+**What this does *not* prove.** It doesn't show PPO is broken in the current codebase; only that *this* PPO config applied to *this* 8-head base regresses. Possible alternative explanation: something in the codebase has drifted since run 12 (encoder changes, checkpoint migration, eval-temperature change) and even 1-head PPO wouldn't reproduce run 12's numbers today. The sanity check is: run the same PPO config on the 1-head distill baseline (`checkpoints_run19_baseline_1head/model_distill_complete.pt`) and see whether it lands near run-12's B-full of -0.17. If it does, the regression is 8-head-specific and the shared-value-head hypothesis holds. If it doesn't, the codebase has drifted.
+
+**Status: branch on hold pending 1-head PPO sanity check.** Not declared bounded yet — the diagnosis matters. If 8-head-specific: fix is per-head or per-role value heads (non-trivial architectural change). If codebase-drift: fix is bisecting what changed since commit 5194aba. No more PPO-on-8-head work until that question is answered.
+
 **Eval gate (tentative — these are aspirational).**
 - Benchmark-1k vs pure-NN BEN: parity or better (≥ 0 IMP/deal).
 - Benchmark-full: within 3 IMP/deal. This is ambitious and may not be reached.
