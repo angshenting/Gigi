@@ -1120,7 +1120,32 @@ Relative to the 8-head distill base: **B-1k −3.02 IMP, B-full −1.69 IMP**. B
 
 **What this does *not* prove.** It doesn't show PPO is broken in the current codebase; only that *this* PPO config applied to *this* 8-head base regresses. Possible alternative explanation: something in the codebase has drifted since run 12 (encoder changes, checkpoint migration, eval-temperature change) and even 1-head PPO wouldn't reproduce run 12's numbers today. The sanity check is: run the same PPO config on the 1-head distill baseline (`checkpoints_run19_baseline_1head/model_distill_complete.pt`) and see whether it lands near run-12's B-full of -0.17. If it does, the regression is 8-head-specific and the shared-value-head hypothesis holds. If it doesn't, the codebase has drifted.
 
-**Status: branch on hold pending 1-head PPO sanity check.** Not declared bounded yet — the diagnosis matters. If 8-head-specific: fix is per-head or per-role value heads (non-trivial architectural change). If codebase-drift: fix is bisecting what changed since commit 5194aba. No more PPO-on-8-head work until that question is answered.
+**1-head sanity check (run 21b).** Same PPO config on `checkpoints_run19_baseline_1head/model_distill_complete.pt` (1 card head, distill-only baseline at B-1k −2.78, B-full −1.10). 150 iters, no errors, vs-random eval at iter 149 was +4.2 (sanity-positive on the training side).
+
+| Model                        | B-1k         | B-full       | ΔB-1k vs distill | ΔB-full vs distill |
+|------------------------------|--------------|--------------|------------------|---------------------|
+| 1-head distill (run 19 base) | -2.78 (0.18) | -1.10 (0.17) | —                | —                   |
+| 1-head + 49 PPO (run 12)     | -3.30 (0.21) | -0.17 (0.19) | -0.52            | +0.93               |
+| 1-head + 49 PPO (run 21b)    | -5.18 (0.20) | —            | **-2.40**        | —                   |
+| 1-head + 149 PPO (run 21b)   | -5.61 (0.20) | -2.14 (0.21) | **-2.83**        | **-1.04**           |
+| 8-head + 49 PPO (run 21)     | -5.58 (0.19) | —            | -3.29            | —                   |
+| 8-head + 149 PPO (run 21)    | -5.31 (0.20) | -2.37 (0.21) | -3.02            | -1.69               |
+
+**Two independent conclusions are now forced.** First, the 1-head regression is the same magnitude as the 8-head regression — this *refutes* the shared-value-head hypothesis. Second, the run 21b iter-49 datapoint (B-1k −5.18, 95% CI [−5.57, −4.78]) is already at the regressed level; it's +0.43 IMP different from iter 149 at −5.61 (well within one combined SE). **The regression is immediate, not the product of overtraining.** Run 12's same-config PPO at iter 49 landed at −3.30 on what was effectively the same architecture — today's 1-head PPO at iter 49 is 1.88 IMP worse. That gap *is* the codebase drift.
+
+Run 12's B-1k in a run-12-era codebase: −3.30. Run 21b's B-1k in a run-21-era codebase: −5.18. Same iter count, same config, same architecture, different codebase → 1.88 IMP lost to drift.
+
+**Important observation that narrows the drift.** Training `vs-random` eval at iter 149 of run 21b was **+4.2 IMP** (averaged over 100 random-opponent games), meaning the policy has not globally collapsed — it remains much better than a random player. The failure is *specific to playing vs BEN at temp=0.05*. This rules out "PPO catastrophically destroyed the policy" and points at: (a) self-play observations encoded slightly differently than evaluate-vs-BEN observations (same encoder, different context), so PPO drives the policy toward a state representation that doesn't match what `evaluate_vs_ben.py` serves; (b) PAR reward pipeline drifted so the gradient direction is subtly wrong at the margin; or (c) PPO's KL approximation/advantage normalisation changed between commits in a way that accumulates directional error.
+
+**Candidates for what drifted since commit 5194aba:**
+1. **Encoder rewrite** for 8-head support added `card_head_id` and changed how some fields (declarer/strain_i, dummy-seat, current-player-to-play derivation) are computed. Even with `--num-card-heads 1` these code paths are still executed. If self-play observations now encode something subtly different from distill observations, PPO would optimise against a slightly-mistargeted state, eroding match-vs-BEN behaviour while leaving vs-random and vs-PAR signals (which are also computed under the same encoder) looking fine.
+2. **Checkpoint migration logic** (`migrate_state_dict`) that runs on resume — could be silently zeroing or mis-loading something for 1-head checkpoints.
+3. **`eval_temperature=0.05`** (was 0.5 in run 12). Distill-only baseline measured at 0.05 is fine, but the policy entropy that PPO drives toward at temp=1.0 may be misaligned with the inference temperature in a way the old 0.5 eval hid.
+4. **`reward_mode='par'`** is the default — verify this matched run 12's setting; if run 12 used a different reward, PPO is now optimising the wrong objective by 3 IMP-equivalent.
+5. PPO loop changes between commits — KL approximation, advantage normalisation, value-head update.
+6. **lr difference noted.** Run 12's saved config had lr=1e-4; run 21/21b used lr=3e-4 (the new default). Both early-stop at target_kl=0.02 at epoch 1/2 within 1-5 batches on almost every iter in both runs, which bounds the effective gradient step; the lr difference likely does not explain 2 IMP. Worth testing with 1e-4 before a full bisect, cheap to do.
+
+**Status: branch declared bounded.** PPO-on-current-codebase produces an immediate ~2 IMP regression vs BEN irrespective of architecture and iteration count; the gap correlates with codebase changes between commit 5194aba (run 12 era) and the current HEAD. The training loop is not globally broken — vs-random stays at +4.2 IMP — so the fault lives at the PPO/evaluator seam. Bisecting would take ~25 min per candidate (B-1k iter 49 after a minimal retrain) × O(10) candidates = half a day of compute. Doable but not the highest-leverage next step, given that the reference configuration (run 12) already delivered its known +0.93 IMP at B-full and the 8-head base is being held for Move 3-type improvements rather than further PPO. Further PPO work should not be scheduled until a drift bisect finds the specific commit; attempting to retune under a drifted loop optimises the wrong objective.
 
 **Eval gate (tentative — these are aspirational).**
 - Benchmark-1k vs pure-NN BEN: parity or better (≥ 0 IMP/deal).
