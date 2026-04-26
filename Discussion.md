@@ -1167,7 +1167,19 @@ Before committing to a code-bisect, two cheaper discriminators ran:
 
 **Mechanism for the lr effect.** target_kl=0.02 is checked *after* each PPO step, not before. With lr=3e-4 the per-step KL excursion is 3× what run 12 took, so the same KL counter admits larger policy moves per iteration; cumulative drift after 49 iters lands further from the distilled basin in directions that vs-random can't punish but BEN can.
 
-**Status: branch reopened.** lr=1e-4 is the production setting for any future PPO on this codebase. The residual 1.15 IMP gap is not worth a half-day bisect — 1-2 untested knobs (eg eval_temperature interaction, shape of the new auxiliary hand features in the encoder) may be cheaper to A/B than a commit-walk. If 21d's pending B-full eval (next section) is ≥0 IMP, the +0.93 IMP at B-full lever from run 12 is approximately recovered and PPO becomes usable on the 8-head Move 2 base for production.
+**Status: branch reopened pending B-full.**
+
+**Run 21d B-full result: −1.68 IMP** (CI [−2.08, −1.29]).
+
+| Run     | Base/PPO config        | B-1k iter 49 | B-full iter 49 | ΔB-full vs distill base |
+|---------|------------------------|---------------|-----------------|--------------------------|
+| run 19  | 1-head distill only    | -2.78         | -1.10           | —                        |
+| run 12  | 1-head + 49 PPO lr=1e-4 (OLD codebase) | -3.30 | -0.17 | **+0.93** |
+| run 21d | 1-head + 49 PPO lr=1e-4 (NEW codebase) | -4.45 | -1.68 | **-0.58** |
+
+**Branch declared bounded (final).** lr was the larger of two effects but the smaller-mattering one. Even with run 12's exact lr, today's PPO loses 0.58 IMP at B-full vs the distill base — the *opposite* direction from run 12, which gained 0.93 IMP at B-full from PPO. The deployment-relevant lever is gone, not just attenuated. A successful drift-bisect might recover the lr-corrected residual (~1.15 IMP at B-1k) but the *direction* of the residual at B-full says the change isn't a single mis-tuned knob — it's something that flipped the sign of PPO's contribution at B-full. That's structurally a harder fix than a bisect, possibly requiring re-deriving the reward shaping or the value-head warmup that run 12 implicitly benefited from.
+
+**Final disposition:** PPO is **not** a usable lever on this codebase as currently configured. Run 12's checkpoint remains preserved (the +0.93 IMP at B-full it delivered is real and was repeatedly verified). For any future production-grade PPO work, the prerequisite is reproducing run 12's iter 49 → B-full = −0.17 result on a checkpoint that today's evaluator can score; without that working baseline as a fixed point, further PPO tuning is operating in the dark. Move 4 / value-aware PIMC / population pool are higher-leverage with the time saved.
 
 **Eval gate (tentative — these are aspirational).**
 - Benchmark-1k vs pure-NN BEN: parity or better (≥ 0 IMP/deal).
