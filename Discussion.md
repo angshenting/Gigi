@@ -1145,7 +1145,29 @@ Run 12's B-1k in a run-12-era codebase: −3.30. Run 21b's B-1k in a run-21-era 
 5. PPO loop changes between commits — KL approximation, advantage normalisation, value-head update.
 6. **lr difference noted.** Run 12's saved config had lr=1e-4; run 21/21b used lr=3e-4 (the new default). Both early-stop at target_kl=0.02 at epoch 1/2 within 1-5 batches on almost every iter in both runs, which bounds the effective gradient step; the lr difference likely does not explain 2 IMP. Worth testing with 1e-4 before a full bisect, cheap to do.
 
-**Status: branch declared bounded.** PPO-on-current-codebase produces an immediate ~2 IMP regression vs BEN irrespective of architecture and iteration count; the gap correlates with codebase changes between commit 5194aba (run 12 era) and the current HEAD. The training loop is not globally broken — vs-random stays at +4.2 IMP — so the fault lives at the PPO/evaluator seam. Bisecting would take ~25 min per candidate (B-1k iter 49 after a minimal retrain) × O(10) candidates = half a day of compute. Doable but not the highest-leverage next step, given that the reference configuration (run 12) already delivered its known +0.93 IMP at B-full and the 8-head base is being held for Move 3-type improvements rather than further PPO. Further PPO work should not be scheduled until a drift bisect finds the specific commit; attempting to retune under a drifted loop optimises the wrong objective.
+**Status before lr investigation: branch declared bounded.** PPO-on-current-codebase produces an immediate ~2 IMP regression vs BEN irrespective of architecture and iteration count; the gap correlates with codebase changes between commit 5194aba (run 12 era) and the current HEAD. The training loop is not globally broken — vs-random stays at +4.2 IMP — so the fault lives at the PPO/evaluator seam. Bisecting would take ~25 min per candidate × O(10) candidates = half a day of compute.
+
+### PPO regression — variance and lr follow-ups (April 2026)
+
+Before committing to a code-bisect, two cheaper discriminators ran:
+
+**Variance (run 21c).** Replicate of run 21b at lr=3e-4 from the same distill base. iter 49 B-1k = **−5.64** (vs run 21b's −5.18, run 21's 8-head −5.58). Four PPO runs on this codebase cluster at −5.5 ± 0.23 IMP; per-run variance is small. Regression is not a single-seed noise event.
+
+**lr (run 21d).** Run 12's saved `training_config.lr` was 1e-4; runs 21/21b/21c used 3e-4 (the new default in `rlbridge/training/config.py`). Same-config retrain at lr=1e-4: **iter 49 B-1k = −4.45** (CI [−4.84, −4.06]).
+
+| Run        | lr   | B-1k iter 49 | Δ vs run 12 |
+|------------|------|---------------|-------------|
+| run 12     | 1e-4 | -3.30         | —           |
+| run 21d    | 1e-4 | -4.45         | -1.15       |
+| run 21b    | 3e-4 | -5.18         | -1.88       |
+| run 21c    | 3e-4 | -5.64         | -2.34       |
+| run 21 (8h)| 3e-4 | -5.58         | -2.28       |
+
+**Decomposition.** lr explains ~1.0 IMP of the regression (3e-4 vs 1e-4 in current codebase: −5.41 vs −4.45). A residual ~1.15 IMP gap remains relative to run 12. Within-codebase per-run variance is 0.23 IMP, so the residual is well outside noise but is bounded — not the catastrophic 2-3 IMP picture run 21b first painted.
+
+**Mechanism for the lr effect.** target_kl=0.02 is checked *after* each PPO step, not before. With lr=3e-4 the per-step KL excursion is 3× what run 12 took, so the same KL counter admits larger policy moves per iteration; cumulative drift after 49 iters lands further from the distilled basin in directions that vs-random can't punish but BEN can.
+
+**Status: branch reopened.** lr=1e-4 is the production setting for any future PPO on this codebase. The residual 1.15 IMP gap is not worth a half-day bisect — 1-2 untested knobs (eg eval_temperature interaction, shape of the new auxiliary hand features in the encoder) may be cheaper to A/B than a commit-walk. If 21d's pending B-full eval (next section) is ≥0 IMP, the +0.93 IMP at B-full lever from run 12 is approximately recovered and PPO becomes usable on the 8-head Move 2 base for production.
 
 **Eval gate (tentative — these are aspirational).**
 - Benchmark-1k vs pure-NN BEN: parity or better (≥ 0 IMP/deal).
