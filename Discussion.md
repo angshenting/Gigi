@@ -1185,6 +1185,43 @@ Before committing to a code-bisect, two cheaper discriminators ran:
 - Benchmark-1k vs pure-NN BEN: parity or better (≥ 0 IMP/deal).
 - Benchmark-full: within 3 IMP/deal. This is ambitious and may not be reached.
 
+### Next directions (April 2026, post-PPO close)
+
+Three branches were exhausted (Move 3 distillation, PIMC v2 rejection-scoring, PPO at lr=3e-4 and lr=1e-4). Best deployment configuration is currently the 8-head Move 2 base + uniform-sampling PIMC, which sits at **B-full = −0.68 IMP/deal** (statistical parity neighborhood). Three candidate next moves, in recommended order:
+
+#### Move 4a — Value-aware PIMC (~3–5 days, recommended next)
+
+**Hypothesis.** `PimcAgent._pimc_act` currently picks `argmax(mean(DDS expected tricks))` over legal cards. The NN's policy prior over those same cards is computed but discarded. When DDS scores are nearly tied (which is most card-play decisions outside critical positions), the prior carries real information about which card matches the bidding's implications and prior-trick context. Combining DDS with the prior should improve close-call decisions without hurting clear-cut ones.
+
+**Concrete plan.**
+1. Modify `rlbridge/search/pimc.py:_pimc_act` to accept a `prior_weight: float = 0.0` (zero preserves current behavior). When `>0`, query the bid_agent's underlying `NNAgent` for a card-play distribution at the current obs, then compute combined score = `dds_mean + prior_weight * log_pi(card)`. Argmax that.
+2. New flag `--pimc-prior-weight` in `evaluate_vs_ben.py`. Note that `BenAgent` doesn't expose a card-play prior on the BEN side cleanly; for symmetric A/B start with us-only prior_weight, BEN-side prior_weight=0.
+3. Sweep prior_weight ∈ {0.0, 0.1, 0.3, 1.0, 3.0} at n=200 deals each (~30 min total) for a coarse scan, then n=1000 at the best two for the headline number.
+
+**Eval gate.** **NN+PIMC Benchmark-full ≥ +0.5 IMP/deal** (currently −0.68). A real improvement here matters because it lifts the deployment configuration directly, not via a subsequent training stage.
+
+**Cost/risk.** Code change is small (~30 lines in `pimc.py`, additive flag in `evaluate_vs_ben.py`). Failure mode: prior dominates DDS and degrades; bounded by the coarse scan finding `prior_weight=0` optimal. Worst case is "no improvement, ~1 day spent."
+
+**Open question.** Whether to use NN policy *log-prob* or the value-head's expected-tricks-style output. Default to log-prob since the value head is a per-deal scalar (less actionable per-card). The value head could become useful later as a node-evaluator inside a deeper search.
+
+#### Move 4b — Population-based opponent pool (~2–3 weeks)
+
+The Move 4 population-pool sub-piece (originally documented around line 1066) **stands as written**, with the PIMC v2 sub-piece removed (closed: see "PIMC v2" section above). Population pool requires PPO to be working; given PPO is currently bounded, this branch is **blocked behind a working PPO replication first** — see "Reproduce run 12 PPO baseline" below.
+
+#### Move 4c — Reproduce run 12 PPO as a fixed point (~1 day)
+
+Before any further PPO experimentation, get one repeatable iter-49 → B-full = −0.17 measurement on today's evaluator from a checkpoint trained under today's training loop. Two paths:
+1. **Worktree at ef9192a**: check out the run-12 commit in a git worktree, run PPO with the same starting checkpoint and config. If reproduces -0.17 at B-full, we have an untouched fallback known-good loop and the drift bisect becomes a real option. If it does *not* reproduce -0.17 (e.g. lands at -1.5), then the regression is environmental (pytorch/numpy/CUDA version) — non-bisectable without rolling the whole environment back.
+2. **Old-format checkpoint replay**: rewrite `checkpoints_run19_baseline_1head/model_distill_complete.pt` to ef9192a-era state-dict keys (rename `card_heads.0.weight` → `card_head.weight`, drop `card_head_id`-related fields), then resume PPO under ef9192a's train.py.
+
+This is *not* a production direction — it's the prerequisite for treating PPO as a serious lever. If skipped, every future PPO result is in the same "is it working or not?" fog as run 21.
+
+#### Lower-priority parked items
+
+- **PPO drift bisect** (~half day): only worth doing if Move 4c reproduces -0.17. Otherwise the drift is environmental and bisecting code commits won't find it.
+- **Full-strength BEN measurement**: BBA is Windows-only; would establish the *true* deployment ceiling. Out-of-scope on this Linux platform without dual-boot or VM work.
+- **Stronger PIMC sampler**: BEN's full `sample_cards_auction` (not the rejection-scoring variant we tried in PIMC v2) might recover the 0.1-0.5 IMP originally hoped for. ~2-3 days. Lower priority than 4a because the rejection-scoring evidence suggests the bidding-info mechanism is weak.
+
 ### What stops first
 
 If Move 1's eval gate fails after two weeks of work: stop, escalate. The PIMC integration should be near-trivial — if it's not delivering, something is structurally wrong (sampler bug, DDS mode flag, or the measurement itself is miscalibrated) and *no amount of further RL work will help*.
