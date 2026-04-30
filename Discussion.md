@@ -1228,13 +1228,50 @@ B-full check at the only non-degraded weight (prior=0.1, n=200, both-side PIMC):
 
 The Move 4 population-pool sub-piece (originally documented around line 1066) **stands as written**, with the PIMC v2 sub-piece removed (closed: see "PIMC v2" section above). Population pool requires PPO to be working; given PPO is currently bounded, this branch is **blocked behind a working PPO replication first** — see "Reproduce run 12 PPO baseline" below.
 
-#### Move 4c — Reproduce run 12 PPO as a fixed point (~1 day)
+#### Move 4c — Reproduce run 12 PPO as a fixed point (~1 day) — **NEXT**
 
-Before any further PPO experimentation, get one repeatable iter-49 → B-full = −0.17 measurement on today's evaluator from a checkpoint trained under today's training loop. Two paths:
-1. **Worktree at ef9192a**: check out the run-12 commit in a git worktree, run PPO with the same starting checkpoint and config. If reproduces -0.17 at B-full, we have an untouched fallback known-good loop and the drift bisect becomes a real option. If it does *not* reproduce -0.17 (e.g. lands at -1.5), then the regression is environmental (pytorch/numpy/CUDA version) — non-bisectable without rolling the whole environment back.
-2. **Old-format checkpoint replay**: rewrite `checkpoints_run19_baseline_1head/model_distill_complete.pt` to ef9192a-era state-dict keys (rename `card_heads.0.weight` → `card_head.weight`, drop `card_head_id`-related fields), then resume PPO under ef9192a's train.py.
+Before any further PPO experimentation, get one repeatable iter-49 → B-full = −0.17 measurement on today's evaluator from a checkpoint trained under the **run-12-era** training loop. The April PPO failure (run 21d at lr=1e-4 lost 0.58 IMP at B-full vs run-12's +0.93 — a *sign flip*, not just a magnitude drop) means the lever isn't recoverable by knob tuning; we need a known-good fixed point or we admit defeat on PPO.
+
+**Plan: worktree path (recommended).** Path 2 (state-dict replay) is parked — checkpoint format and training-loop changes both shifted, so renaming keys won't be sufficient.
+
+Concrete steps, run from `/mnt/d/dev/Gigi`:
+
+1. **Create worktree** at the run-12-era commit (this is where ef9192a is — the "Add run 11 results" commit, code state run 12 launched against):
+   ```
+   git worktree add ../Gigi-ef9192a ef9192a
+   ```
+
+2. **Replicate run 12 training** in that worktree. Per `training_run12.log` and the run-12 results section above:
+   - Architecture: d_model=384, n_heads=12, n_layers=6, d_ff=1536 (~10.8M params; was the default `ModelConfig` at ef9192a — verify no override needed).
+   - Distill: BEN distill, 5 epochs (lands at ~73.3% accuracy, ~30 min on this hardware).
+   - PPO: lr=1e-4, target_kl=0.02, games_per_iter=64, temperature=1.0 constant, entropy_coef=0.01. Train at minimum 49 iterations (only need iter 49 for the comparison).
+   - Find the original launch command in `git show ef9192a:rlbridge/scripts/train.py --help` or the training log header. The training log shows distill+PPO ran inline as a single train.py invocation.
+
+3. **Copy the iter-49 checkpoint** out of the worktree:
+   ```
+   cp ../Gigi-ef9192a/checkpoints_runXX/model_iter_000049.pt \
+      checkpoints_run22_repro_run12/model_iter_000049.pt
+   ```
+
+4. **Evaluate under today's evaluator** (from master, today's HEAD):
+   ```
+   python -m rlbridge.scripts.evaluate_vs_ben \
+     --checkpoint checkpoints_run22_repro_run12/model_iter_000049.pt \
+     --games 1000 --pimc --ben-pimc --seed 42 \
+     > eval_run22_repro_iter49_bfull.log 2>&1
+   ```
+   The 10.8M-param run-12 architecture is 1-head; today's `BridgeModel` should load it after `migrate_state_dict` (already used by `evaluate_vs_ben.py`). If `model_config` is absent on the old checkpoint, the loader falls back to `ModelConfig()` defaults — those defaults must match d_model=384/n_heads=12/n_layers=6/d_ff=1536 to load. **Pre-flight check: load the checkpoint in a Python REPL before launching the 1000-game eval.** If it errors, capture the keys mismatch and either (a) hand-build a `ModelConfig(d_model=384, ...)` and inject into `load_our_model`, or (b) extend `migrate_state_dict` for run-12-era keys.
+
+**Decision gate (B-full at n=1000, iter 49):**
+- **Within [−0.40, +0.10] (i.e. ~−0.17 ± noise)**: PPO is a real lever; today's evaluator + run-12-era loop reproduces. The drift bisect (~half day) becomes worth doing to recover the lever inside the current codebase. Move 4b (population pool) unblocks.
+- **Outside that band (e.g. ≤ −0.50)**: drift is environmental (pytorch/numpy/CUDA version diff), not code-bisectable without rolling the whole environment back. PPO is closed for the foreseeable future on this codebase; Move 4b stays blocked. Pivot to "Stronger PIMC sampler" or other parked work.
 
 This is *not* a production direction — it's the prerequisite for treating PPO as a serious lever. If skipped, every future PPO result is in the same "is it working or not?" fog as run 21.
+
+**Risks / known unknowns.**
+- Distill is non-deterministic across torch versions; run-12 might land at 73.0% rather than 73.3%, shifting the PPO trajectory at the margin. Acceptable as long as iter-49 B-full lands inside the band.
+- Original run 12 used CUDA on RTX 5070 Ti; current eval host may not have GPU. Distill on CPU is ~5-10x slower (~3-5 hours instead of 30 min). Verify GPU available before launching, or budget the CPU path.
+- The worktree shares the conda env / installed packages with the master checkout. If the runtime env has drifted, this experiment doesn't isolate the *code* — it just confirms (or refutes) that the *combination* of old code + current env reproduces. That's still useful, but interpret accordingly.
 
 #### Lower-priority parked items
 
