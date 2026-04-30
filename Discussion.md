@@ -1204,6 +1204,26 @@ Three branches were exhausted (Move 3 distillation, PIMC v2 rejection-scoring, P
 
 **Open question.** Whether to use NN policy *log-prob* or the value-head's expected-tricks-style output. Default to log-prob since the value head is a per-deal scalar (less actionable per-card). The value head could become useful later as a node-evaluator inside a deeper search.
 
+**Result (April 2026): branch closed, gate missed.** Implemented as designed (`prior_weight`, `prior_temperature` on `PimcAgent`; `--pimc-prior-weight` flag; prior is `log_softmax(card_logits / 1.0)` over legal cards from the wrapped `NNAgent`'s model — independent of the action-sampling temperature 0.05).
+
+Coarse sweep, n=200, seed=42, Move 2 base, NN-only PIMC vs raw BEN (baseline +4.46 IMP at n=1000 from `eval_run19_move2_nn_plus_pimc_vs_pure_ben.log`):
+
+| prior_weight | IMP/deal     | 95% CI            |
+|--------------|--------------|--------------------|
+| 0.0          | +4.25        | [+3.41, +5.10]     |
+| 0.1          | +4.42        | [+3.58, +5.25]     |
+| 0.3          | +2.71        | [+1.92, +3.51]     |
+| 1.0          | -0.24        | [-1.06, +0.57]     |
+| 3.0          | -1.92        | [-2.69, -1.15]     |
+
+prior=0.1 is statistically tied with prior=0 (Δ=+0.17, well inside SE). prior≥0.3 monotonically degrades — the prior dominates DDS on close calls and overrules tricks-aware decisions on clear ones. No regime where the prior helps.
+
+B-full check at the only non-degraded weight (prior=0.1, n=200, both-side PIMC): **−1.47 IMP** [−2.17, −0.77] — a ~0.8 IMP regression vs the no-prior B-full baseline of −0.68 (CI does not include −0.68). The B-1k near-tie did not survive both-side PIMC.
+
+**Disposition.** Gate (B-full ≥ +0.5 IMP) missed at every prior_weight tested. The hypothesis that the discarded NN prior carries useful tie-breaking signal is not supported at this resolution. Code preserved behind opt-in flag (default 0.0 = unchanged behavior). Move on.
+
+**What this does *not* rule out.** A *softer* prior signal (e.g. only applied when DDS variance across worlds is high, or only on tricks where the DDS-mean gap is below a threshold) might still extract value. That's a more elaborate search-policy mechanism than the linear blend tested here, and not the highest-leverage next direction.
+
 #### Move 4b — Population-based opponent pool (~2–3 weeks)
 
 The Move 4 population-pool sub-piece (originally documented around line 1066) **stands as written**, with the PIMC v2 sub-piece removed (closed: see "PIMC v2" section above). Population pool requires PPO to be working; given PPO is currently bounded, this branch is **blocked behind a working PPO replication first** — see "Reproduce run 12 PPO baseline" below.

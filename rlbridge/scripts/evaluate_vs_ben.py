@@ -71,6 +71,12 @@ def parse_args():
                         help='Use bidding-consistent sampling on BEN side (PIMC v2).')
     parser.add_argument('--pimc-oversample', type=int, default=5,
                         help='Oversample factor for bidding-consistent sampling (default 5)')
+    parser.add_argument('--pimc-prior-weight', type=float, default=0.0,
+                        help='Weight on NN policy log-prob added to DDS mean tricks '
+                             '(our side only). 0.0 = pure DDS (current behavior).')
+    parser.add_argument('--pimc-prior-temperature', type=float, default=1.0,
+                        help='Softmax temperature for the NN prior (default 1.0; '
+                             'independent of --temperature used for action sampling).')
     return parser.parse_args()
 
 
@@ -170,6 +176,8 @@ def main():
             ben_models=ben_models if args.pimc_use_bidding else None,
             sample_helper=sample_helper if args.pimc_use_bidding else None,
             oversample=args.pimc_oversample,
+            prior_weight=args.pimc_prior_weight,
+            prior_temperature=args.pimc_prior_temperature,
         )
 
     def make_ben(deal, seat_salt: int):
