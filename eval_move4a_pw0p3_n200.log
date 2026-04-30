@@ -1,0 +1,119 @@
+===== Wed Apr 29 02:14:25 +08 2026 starting prior_weight=0.3 =====
+2026-04-29 02:14:27,220 INFO: Loading BEN models from /mnt/d/dev/Gigi/src/config/nn_only.conf
+2026-04-29 02:14:27.611583: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-04-29 02:14:30,406 INFO: Checking preferred drives for temporary storage: ['D', 'F', 'C']
+2026-04-29 02:14:30,406 INFO: Drive D: Not found.
+2026-04-29 02:14:30,406 INFO: Drive F: Not found.
+2026-04-29 02:14:30,407 INFO: Drive C: Not found.
+2026-04-29 02:14:30,407 ERROR: Could not find any suitable preferred drive. Will default to system temporary directory.
+2026-04-29 02:14:30,409 INFO: Copying 'GIB-BBO-8730_2025-04-19-E30.keras' to temporary location: /tmp/isolated_GIB_BBO_8730_2025_04_19_E30_keras_41419_rh603slw
+2026-04-29 02:14:30,450 INFO: Successfully created temporary copy: /tmp/isolated_GIB_BBO_8730_2025_04_19_E30_keras_41419_rh603slw/GIB-BBO-8730_2025-04-19-E30.keras
+2026-04-29 02:14:30.561208: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+2026-04-29 02:14:30,689 INFO: Copying 'GIB-BBO-8730_2025-04-19-E30.keras' to temporary location: /tmp/isolated_GIB_BBO_8730_2025_04_19_E30_keras_41419_2_51bsci
+2026-04-29 02:14:30,730 INFO: Successfully created temporary copy: /tmp/isolated_GIB_BBO_8730_2025_04_19_E30_keras_41419_2_51bsci/GIB-BBO-8730_2025-04-19-E30.keras
+2026-04-29 02:14:30,815 INFO: Copying 'Contract_2024-12-09-E50.keras' to temporary location: /tmp/isolated_Contract_2024_12_09_E50_keras_41419_a1zqizns
+2026-04-29 02:14:30,826 INFO: Successfully created temporary copy: /tmp/isolated_Contract_2024_12_09_E50_keras_41419_a1zqizns/Contract_2024-12-09-E50.keras
+2026-04-29 02:14:30,858 INFO: Copying 'Tricks_2024-12-09-E50.keras' to temporary location: /tmp/isolated_Tricks_2024_12_09_E50_keras_41419_8dm_hf97
+2026-04-29 02:14:30,868 INFO: Successfully created temporary copy: /tmp/isolated_Tricks_2024_12_09_E50_keras_41419_8dm_hf97/Tricks_2024-12-09-E50.keras
+2026-04-29 02:14:30,894 INFO: Copying 'GIB-BBOInfo-8730_2025-04-19-E30.keras' to temporary location: /tmp/isolated_GIB_BBOInfo_8730_2025_04_19_E30_keras_41419_hkj0ol2t
+2026-04-29 02:14:30,935 INFO: Successfully created temporary copy: /tmp/isolated_GIB_BBOInfo_8730_2025_04_19_E30_keras_41419_hkj0ol2t/GIB-BBOInfo-8730_2025-04-19-E30.keras
+2026-04-29 02:14:31,030 INFO: Copying 'Lead-Suit_2024-11-04-E200.keras' to temporary location: /tmp/isolated_Lead_Suit_2024_11_04_E200_keras_41419_spfblpx3
+2026-04-29 02:14:31,081 INFO: Successfully created temporary copy: /tmp/isolated_Lead_Suit_2024_11_04_E200_keras_41419_spfblpx3/Lead-Suit_2024-11-04-E200.keras
+2026-04-29 02:14:31,146 INFO: Copying 'Lead-NT_2024-11-04-E200.keras' to temporary location: /tmp/isolated_Lead_NT_2024_11_04_E200_keras_41419_wf_24370
+2026-04-29 02:14:31,199 INFO: Successfully created temporary copy: /tmp/isolated_Lead_NT_2024_11_04_E200_keras_41419_wf_24370/Lead-NT_2024-11-04-E200.keras
+2026-04-29 02:14:31,395 INFO: Copying 'RPDD_2024-07-08-E02.keras' to temporary location: /tmp/isolated_RPDD_2024_07_08_E02_keras_41419_9oru7_fs
+2026-04-29 02:14:31,516 INFO: Successfully created temporary copy: /tmp/isolated_RPDD_2024_07_08_E02_keras_41419_9oru7_fs/RPDD_2024-07-08-E02.keras
+2026-04-29 02:14:31,579 INFO: Copying 'RPDD_2024-07-08-E02.keras' to temporary location: /tmp/isolated_RPDD_2024_07_08_E02_keras_41419_kp34htwx
+2026-04-29 02:14:31,661 INFO: Successfully created temporary copy: /tmp/isolated_RPDD_2024_07_08_E02_keras_41419_kp34htwx/RPDD_2024-07-08-E02.keras
+2026-04-29 02:14:31,729 INFO: Copying 'lefty_nt_2024-07-08-E20.keras' to temporary location: /tmp/isolated_lefty_nt_2024_07_08_E20_keras_41419_k4qh6foe
+2026-04-29 02:14:31,791 INFO: Successfully created temporary copy: /tmp/isolated_lefty_nt_2024_07_08_E20_keras_41419_k4qh6foe/lefty_nt_2024-07-08-E20.keras
+2026-04-29 02:14:31,837 INFO: Copying 'dummy_nt_2024-07-08-E20.keras' to temporary location: /tmp/isolated_dummy_nt_2024_07_08_E20_keras_41419_hr48wdc0
+2026-04-29 02:14:31,898 INFO: Successfully created temporary copy: /tmp/isolated_dummy_nt_2024_07_08_E20_keras_41419_hr48wdc0/dummy_nt_2024-07-08-E20.keras
+2026-04-29 02:14:31,944 INFO: Copying 'righty_nt_2024-07-16-E20.keras' to temporary location: /tmp/isolated_righty_nt_2024_07_16_E20_keras_41419_3b3keneh
+2026-04-29 02:14:32,006 INFO: Successfully created temporary copy: /tmp/isolated_righty_nt_2024_07_16_E20_keras_41419_3b3keneh/righty_nt_2024-07-16-E20.keras
+2026-04-29 02:14:32,056 INFO: Copying 'decl_nt_2024-07-08-E20.keras' to temporary location: /tmp/isolated_decl_nt_2024_07_08_E20_keras_41419_qq15b6px
+2026-04-29 02:14:32,118 INFO: Successfully created temporary copy: /tmp/isolated_decl_nt_2024_07_08_E20_keras_41419_qq15b6px/decl_nt_2024-07-08-E20.keras
+2026-04-29 02:14:32,164 INFO: Copying 'lefty_suit_2024-07-08-E20.keras' to temporary location: /tmp/isolated_lefty_suit_2024_07_08_E20_keras_41419_wr0zegx_
+2026-04-29 02:14:32,225 INFO: Successfully created temporary copy: /tmp/isolated_lefty_suit_2024_07_08_E20_keras_41419_wr0zegx_/lefty_suit_2024-07-08-E20.keras
+2026-04-29 02:14:32,270 INFO: Copying 'dummy_suit_2024-07-08-E20.keras' to temporary location: /tmp/isolated_dummy_suit_2024_07_08_E20_keras_41419_458annj3
+2026-04-29 02:14:32,342 INFO: Successfully created temporary copy: /tmp/isolated_dummy_suit_2024_07_08_E20_keras_41419_458annj3/dummy_suit_2024-07-08-E20.keras
+2026-04-29 02:14:32,386 INFO: Copying 'righty_suit_2024-07-16-E20.keras' to temporary location: /tmp/isolated_righty_suit_2024_07_16_E20_keras_41419_g4q0znqk
+2026-04-29 02:14:32,449 INFO: Successfully created temporary copy: /tmp/isolated_righty_suit_2024_07_16_E20_keras_41419_g4q0znqk/righty_suit_2024-07-16-E20.keras
+2026-04-29 02:14:32,495 INFO: Copying 'decl_suit_2024-07-08-E20.keras' to temporary location: /tmp/isolated_decl_suit_2024_07_08_E20_keras_41419_lqntg17x
+2026-04-29 02:14:32,558 INFO: Successfully created temporary copy: /tmp/isolated_decl_suit_2024_07_08_E20_keras_41419_lqntg17x/decl_suit_2024-07-08-E20.keras
+2026-04-29 02:14:32,596 INFO: Loading our model from checkpoints_run19_move2/model_distill_complete.pt
+/home/shenting/.local/lib/python3.10/site-packages/torch/nn/modules/transformer.py:392: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(
+/home/shenting/.local/lib/python3.10/site-packages/torch/nn/functional.py:6041: UserWarning: Support for mismatched src_key_padding_mask and mask is deprecated. Use same type for both instead.
+  warnings.warn(
+2026-04-29 02:16:15,885 INFO: [10/200] 103s elapsed, 10.3s/deal
+2026-04-29 02:17:27,873 INFO: PimcAgent decision exceeded budget: 2.13s > 2.00s (n_worlds=20)
+2026-04-29 02:17:56,110 INFO: [20/200] 203s elapsed, 10.2s/deal
+2026-04-29 02:19:37,183 INFO: [30/200] 304s elapsed, 10.1s/deal
+2026-04-29 02:20:08,075 INFO: PimcAgent decision exceeded budget: 2.10s > 2.00s (n_worlds=20)
+2026-04-29 02:21:21,711 INFO: [40/200] 409s elapsed, 10.2s/deal
+2026-04-29 02:23:00,504 INFO: [50/200] 508s elapsed, 10.2s/deal
+2026-04-29 02:24:45,415 INFO: [60/200] 613s elapsed, 10.2s/deal
+2026-04-29 02:26:30,740 INFO: [70/200] 718s elapsed, 10.3s/deal
+2026-04-29 02:28:16,643 INFO: [80/200] 824s elapsed, 10.3s/deal
+2026-04-29 02:29:56,263 INFO: [90/200] 923s elapsed, 10.3s/deal
+2026-04-29 02:31:39,811 INFO: [100/200] 1027s elapsed, 10.3s/deal
+2026-04-29 02:33:26,044 INFO: [110/200] 1133s elapsed, 10.3s/deal
+2026-04-29 02:35:10,624 INFO: [120/200] 1238s elapsed, 10.3s/deal
+2026-04-29 02:36:55,136 INFO: [130/200] 1342s elapsed, 10.3s/deal
+2026-04-29 02:38:45,421 INFO: [140/200] 1453s elapsed, 10.4s/deal
+2026-04-29 02:39:43,545 INFO: PimcAgent decision exceeded budget: 2.05s > 2.00s (n_worlds=20)
+2026-04-29 02:40:14,991 INFO: [150/200] 1542s elapsed, 10.3s/deal
+2026-04-29 02:41:57,263 INFO: [160/200] 1644s elapsed, 10.3s/deal
+2026-04-29 02:43:40,086 INFO: [170/200] 1747s elapsed, 10.3s/deal
+2026-04-29 02:45:27,864 INFO: [180/200] 1855s elapsed, 10.3s/deal
+2026-04-29 02:47:11,461 INFO: [190/200] 1959s elapsed, 10.3s/deal
+2026-04-29 02:48:48,102 INFO: [200/200] 2055s elapsed, 10.3s/deal
+loaded bba_our_cc and bba_their_cc as  and 
+Loaded bidding models
+Loaded contract and bidding info models
+Loaded lead models
+Loaded single dummy models
+loaded 8 player models
+
+======================================================================
+  Evaluation: Our NN vs BEN  (200 deals, seed=42)
+======================================================================
+
+  Our NN as NS (BEN as EW):
+    Raw NS score: mean=      62  std=     396  (200 games)
+
+  BEN as NS (Our NN as EW):
+    Raw NS score: mean=     -58  std=     402  (200 games)
+
+  ** IMP Advantage (Our NN - BEN, paired): **
+    Mean: +2.71 IMP/deal
+    Std:  5.71
+    SE:   0.40
+    95%CI: [+1.92, +3.51]
+    (200 paired deals)
+
+  Total time: 2055s (10.3s/deal)
+======================================================================
+
+2026-04-29 02:48:48,110 INFO: Cleaning up 17 temporary directories...
+2026-04-29 02:48:48,112 INFO: Successfully removed temporary directory: /tmp/isolated_GIB_BBO_8730_2025_04_19_E30_keras_41419_rh603slw
+2026-04-29 02:48:48,114 INFO: Successfully removed temporary directory: /tmp/isolated_GIB_BBO_8730_2025_04_19_E30_keras_41419_2_51bsci
+2026-04-29 02:48:48,114 INFO: Successfully removed temporary directory: /tmp/isolated_Contract_2024_12_09_E50_keras_41419_a1zqizns
+2026-04-29 02:48:48,114 INFO: Successfully removed temporary directory: /tmp/isolated_Tricks_2024_12_09_E50_keras_41419_8dm_hf97
+2026-04-29 02:48:48,116 INFO: Successfully removed temporary directory: /tmp/isolated_GIB_BBOInfo_8730_2025_04_19_E30_keras_41419_hkj0ol2t
+2026-04-29 02:48:48,118 INFO: Successfully removed temporary directory: /tmp/isolated_Lead_Suit_2024_11_04_E200_keras_41419_spfblpx3
+2026-04-29 02:48:48,120 INFO: Successfully removed temporary directory: /tmp/isolated_Lead_NT_2024_11_04_E200_keras_41419_wf_24370
+2026-04-29 02:48:48,122 INFO: Successfully removed temporary directory: /tmp/isolated_RPDD_2024_07_08_E02_keras_41419_9oru7_fs
+2026-04-29 02:48:48,125 INFO: Successfully removed temporary directory: /tmp/isolated_RPDD_2024_07_08_E02_keras_41419_kp34htwx
+2026-04-29 02:48:48,127 INFO: Successfully removed temporary directory: /tmp/isolated_lefty_nt_2024_07_08_E20_keras_41419_k4qh6foe
+2026-04-29 02:48:48,129 INFO: Successfully removed temporary directory: /tmp/isolated_dummy_nt_2024_07_08_E20_keras_41419_hr48wdc0
+2026-04-29 02:48:48,131 INFO: Successfully removed temporary directory: /tmp/isolated_righty_nt_2024_07_16_E20_keras_41419_3b3keneh
+2026-04-29 02:48:48,134 INFO: Successfully removed temporary directory: /tmp/isolated_decl_nt_2024_07_08_E20_keras_41419_qq15b6px
+2026-04-29 02:48:48,136 INFO: Successfully removed temporary directory: /tmp/isolated_lefty_suit_2024_07_08_E20_keras_41419_wr0zegx_
+2026-04-29 02:48:48,138 INFO: Successfully removed temporary directory: /tmp/isolated_dummy_suit_2024_07_08_E20_keras_41419_458annj3
+2026-04-29 02:48:48,140 INFO: Successfully removed temporary directory: /tmp/isolated_righty_suit_2024_07_16_E20_keras_41419_g4q0znqk
+2026-04-29 02:48:48,142 INFO: Successfully removed temporary directory: /tmp/isolated_decl_suit_2024_07_08_E20_keras_41419_lqntg17x
+2026-04-29 02:48:48,142 INFO: Cleanup summary: 17 directories cleaned, 0 failed.
+===== Wed Apr 29 02:48:49 +08 2026 finished prior_weight=0.3 =====

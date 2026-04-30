@@ -38,6 +38,8 @@ class PimcAgent(Agent):
         ben_models=None,
         sample_helper=None,
         oversample: int = 5,
+        prior_weight: float = 0.0,
+        prior_temperature: float = 1.0,
     ):
         if sampler not in ('uniform', 'bidding_consistent'):
             raise ValueError(f"unknown sampler={sampler!r}")
@@ -54,6 +56,13 @@ class PimcAgent(Agent):
         self.ben_models = ben_models
         self.sample_helper = sample_helper
         self.oversample = oversample
+        self.prior_weight = float(prior_weight)
+        self.prior_temperature = float(prior_temperature)
+        if self.prior_weight != 0.0 and not hasattr(bid_agent, 'model'):
+            raise ValueError(
+                "prior_weight!=0 requires bid_agent to expose a torch model "
+                "(e.g. NNAgent); got %r" % type(bid_agent).__name__
+            )
         # Cache (player, auction_tuple) -> (c_hcp, c_shp). The Info-model
         # output is constant across card play within a single deal, so we
         # query it at most once per (player, auction).
@@ -68,6 +77,26 @@ class PimcAgent(Agent):
 
     def get_action_info(self) -> dict:
         return self._last_info
+
+    def _card_log_probs(self, observation: dict, cards: list) -> dict:
+        """Return {card52: log_pi(card)} from the wrapped NN agent's policy.
+
+        Uses temperature ``self.prior_temperature`` (default 1.0 = trained
+        distribution), independent of the action-sampling temperature on the
+        bid_agent. Distribution is renormalised over legal cards.
+        """
+        import torch  # local to avoid mandatory torch dep at import time
+        from rlbridge.model.encoder import encode_observation, collate_observations
+
+        nn = self.bid_agent
+        encoded = encode_observation(observation, nn.config)
+        batch = collate_observations([encoded], nn.config)
+        batch = {k: v.to(nn.device) for k, v in batch.items()}
+        with torch.no_grad():
+            _, card_logits, _ = nn.model.forward(batch)
+        logits = card_logits[0] / self.prior_temperature
+        log_pi = torch.log_softmax(logits, dim=-1).cpu().numpy()
+        return {int(c): float(log_pi[c]) for c in cards}
 
     def _pimc_act(self, observation: dict, legal_actions: list) -> int:
         if not legal_actions:
@@ -120,7 +149,15 @@ class PimcAgent(Agent):
             self._last_scores = None
             return legal_actions[0]
 
-        best = max(scores, key=scores.get)
+        if self.prior_weight != 0.0:
+            log_pi = self._card_log_probs(observation, list(scores.keys()))
+            combined = {
+                c: scores[c] + self.prior_weight * log_pi.get(c, float('-inf'))
+                for c in scores
+            }
+            best = max(combined, key=combined.get)
+        else:
+            best = max(scores, key=scores.get)
         self._last_scores = scores
 
         elapsed = time.time() - t0
