@@ -1298,7 +1298,35 @@ This is *not* a production direction — it's the prerequisite for treating PPO 
 - **Full-strength BEN measurement**: BBA is Windows-only; would establish the *true* deployment ceiling. Out-of-scope on this Linux platform without dual-boot or VM work.
 - **Stronger PIMC sampler**: BEN's full `sample_cards_auction` (not the rejection-scoring variant we tried in PIMC v2) might recover the 0.1-0.5 IMP originally hoped for. ~2-3 days. Lower priority than 4a because the rejection-scoring evidence suggests the bidding-info mechanism is weak. **Plan below.**
 
-#### Move 4d — Stronger PIMC sampler (plan, conditional on pre-flight) — **NEXT CANDIDATE**
+#### Move 4d — Stronger PIMC sampler — **CLOSED 2026-05-02: Phase 0.3 fired kill criterion**
+
+**Outcome.** Pre-flight Phase 0.1 (feasibility) and Phase 0.3 (sampler-quality diagnostic) ran cleanly; Phase 0.3 produced a strong-enough negative signal to close the branch before building the Phase 1 wrapper. Plan preserved below for the record.
+
+**Phase 0.1 (feasibility).** `Sample.sample_cards_auction(...)` is a public method on the `Sample` class; `sample_helper = Sample.from_conf(conf)` is already constructed in `evaluate_vs_ben.py:160`. Today's `bidding_sampler.bidding_consistent_sample_worlds` already calls `sample_helper.get_bidding_info` (stage 1 of the full sampler). The "extra" `sample_cards_auction` does is `process_bidding` — bidder-NN replay validation — entirely internal to `Sample`. **Sampler is injectable; no fork-and-modify needed.**
+
+**Phase 0.1 architectural mismatch noted.** Plan said "replace BEN's full `sample_cards_auction` inside `BenAgent`," but `BenAgent` is pure-NN softmax — no PIMC pipeline at all. Today's `--ben-pimc` wraps `BenAgent` in *our* `PimcAgent` with *our* sampler. The closest realisation of the plan's intent would have been `PimcAgent(BenAgent, sampler='ben_full')` vs `PimcAgent(BenAgent, sampler='uniform')`, both n=200 seed=42; that's what Phase 1+2 would have built. Phase 0.2 as written ("2-8 hour A/B inside BEN") was effectively impossible without first building the wrapper, i.e. Phase 0.2 ≈ Phase 1 in cost. Decided to run Phase 0.3 first since it requires no wrapper.
+
+**Phase 0.3 results (n=20 BEN-vs-BEN deals, captured at declarer's first decision in trick 4, n_worlds=200).** Per-seat HCP / shape MAE vs auction-time ground truth (40 hidden-seat samples, 2 hidden seats per deal):
+
+| sampler | HCP MAE | shape MAE (per-suit) | Pearson r vs gt (HCP) |
+|---|---|---|---|
+| uniform | **1.99** | **0.83** | **+0.83** |
+| bidding_consistent (PIMC v2) | 2.39 | 0.86 | +0.79 |
+| Info-model raw prediction | 3.72 | 1.10 | +0.25 |
+
+bc loses to uniform on both HCP and shape MAE; bc beats uniform on only 9/20 deals. Per-deal sum-of-2-hidden-seats HCP from the Info-model is biased low by **−1.88 ± 5.16**. Examples where Info-model commits hard to the wrong asymmetry: `gt=[6,6] pred=[2.8, 11.6]`, `gt=[1,5] pred=[13.0, 4.5]`, `gt=[7,0] pred=[14.4, 8.4]`.
+
+**Disposition per Phase 0.3 kill criterion** (line 1326): "PIMC-v2 sampling is already within ε of ground-truth on HCP/shape: weak signal, deprioritise." The actual finding is *stronger* than the plan anticipated — PIMC-v2 sampling is **further from ground truth than uniform**, which means the auction-derived signal in the Info-model is being chased into worse predictions than the symmetric prior gives for free. Move 4d closed.
+
+**Why the bidder-NN replay (the Phase 1 thing we did not build) is unlikely to rescue this.** `sample_cards_auction` seeds candidates from the same Info-model HCP/shape and then filters by running the bidder-NN forward against the actual auction. The Info-model and bidder-NN share training data; if the Info-model is biased (r=0.25 with truth), the bidder-NN's bid-replay scoring is unlikely to be a fully independent signal. To beat uniform's r=0.83, ben_full would need bidder-NN replay to add substantially more auction signal than the Info-model alone — possible but unsupported by the prior or this diagnostic.
+
+**Side finding (independent bug, fixed in this commit).** `bidding_sampler.py:164-169` scored *current-time* world HCP (post-3-tricks) against the *auction-time* Info-model prediction — an offset confound. The Info-model returns predictions for the auction-time 13-card hands; the candidate scorer was computing 7–10-card-remaining HCP and comparing to a 13-card target, biasing scoring decisions by ~1.5–2 HCP per seat. Doesn't change Phase 0.3 MAE numbers (constant-offset-invariant) but corrupted candidate ranking inside the live PIMC v2 path. Fix: augment `world[seat]` with `played[seat]` before computing HCP/shape — i.e. score auction-time-against-auction-time. Fix lands separately from Move 4d closure since it's a correctness issue regardless of whether bc is the recommended sampler.
+
+**Artifacts.** `rlbridge/scripts/sampler_quality_diagnostic.py`, `sampler_quality_diag_n20_v2.npz`, `sampler_quality_diag_n20_v2.log`. Branch `move-4d-stronger-pimc`.
+
+---
+
+##### Move 4d — original plan (preserved for reference)
 
 **Baseline-to-beat (chosen explicitly).** `PimcAgent(NNAgent(run12), sampler='uniform', n_worlds=20)` vs `PimcAgent(BenAgent)`, B-full n=1000, seed=42 → **−0.17 IMP/deal, 95% CI [−0.54, +0.20], SE 0.18.** This is the strongest current deployment and was re-confirmed under today's evaluator on 2026-04-19. The 8-head Move 2 deployment at −0.68 is a parallel branch and not the ceiling.
 

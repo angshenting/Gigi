@@ -156,12 +156,16 @@ def bidding_consistent_sample_worlds(
     hidden_seats = info['hidden_seats']
     # Slots we will score (skip the dummy slot when dummy is visible).
     scored_slots = [(seat, seat_to_slot[seat]) for seat in hidden_seats]
+    # c_hcp / c_shp predict the auction-time (full 13-card) hand. world[seat]
+    # is the *remaining* cards after some have been played, so we augment with
+    # each seat's already-played cards before scoring against the prediction.
+    played = info['played']
 
     distances = np.zeros(len(candidates), dtype=np.float32)
     for i, world in enumerate(candidates):
         d = 0.0
         for seat, slot in scored_slots:
-            cards = world[seat]
+            cards = set(world[seat]) | played[seat]
             actual_hcp = _hand_hcp(cards)
             d += hcp_weight * abs(actual_hcp - float(c_hcp[slot]))
             actual_shp = _hand_shape(cards)

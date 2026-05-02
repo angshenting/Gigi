@@ -1,0 +1,50 @@
+--- CURRENT-TIME (post-3-tricks) comparison: sampler-mean vs remaining-gt ---
+HCP per hidden seat:
+  uniform            mean-vs-gt MAE = 1.988   spread (std) = 2.520
+  bidding_consistent mean-vs-gt MAE = 2.385   spread (std) = 1.486
+  HCP MAE reduction (u -> bc):       -0.398
+Suit lengths per hidden seat:
+  uniform            shape MAE     = 0.834   spread (std) = 0.910
+  bidding_consistent shape MAE     = 0.863   spread (std) = 0.544
+  shape MAE reduction (u -> bc):     -0.029
+
+--- AUCTION-TIME comparison: (sampled-world | played) vs original-13-card-gt ---
+  This is the apples-to-apples comparison vs the Info-model prediction,
+  bypassing the bidding_sampler.py:164 offset bug.
+HCP per hidden seat:
+  uniform-augmented      vs auc-gt MAE = 1.988
+  bidding_consistent-aug vs auc-gt MAE = 2.385
+  Info-model raw pred    vs auc-gt MAE = 3.721
+  HCP MAE reduction (u-aug -> bc-aug):  -0.398
+Suit lengths per hidden seat:
+  uniform-augmented      vs auc-gt MAE = 0.834
+  bidding_consistent-aug vs auc-gt MAE = 0.863
+  Info-model raw pred    vs auc-gt MAE = 1.102
+  shape MAE reduction (u-aug -> bc-aug):-0.029
+
+Interpretation:
+  - Large reduction (u->bc) AND small bc residual: bidding_consistent already
+    extracts most signal; ben_full has small headroom -> deprioritise.
+  - Modest reduction AND large bc residual: real headroom for a stronger sampler.
+  - Tiny reduction: bidding info is weak in HCP/shape space; sampler unlikely to help.
+
+2026-05-02 18:53:38,477 INFO: saved per-deal arrays to sampler_quality_diag_n20_v2.npz
+2026-05-02 18:53:38,481 INFO: Cleaning up 17 temporary directories...
+2026-05-02 18:53:38,483 INFO: Successfully removed temporary directory: /tmp/isolated_GIB_BBO_8730_2025_04_19_E30_keras_45720_uwzr5s_t
+2026-05-02 18:53:38,485 INFO: Successfully removed temporary directory: /tmp/isolated_GIB_BBO_8730_2025_04_19_E30_keras_45720_1328vd6t
+2026-05-02 18:53:38,485 INFO: Successfully removed temporary directory: /tmp/isolated_Contract_2024_12_09_E50_keras_45720_3lf_rvv9
+2026-05-02 18:53:38,485 INFO: Successfully removed temporary directory: /tmp/isolated_Tricks_2024_12_09_E50_keras_45720_vlbsvapa
+2026-05-02 18:53:38,487 INFO: Successfully removed temporary directory: /tmp/isolated_GIB_BBOInfo_8730_2025_04_19_E30_keras_45720_7555afu6
+2026-05-02 18:53:38,489 INFO: Successfully removed temporary directory: /tmp/isolated_Lead_Suit_2024_11_04_E200_keras_45720_j15t295l
+2026-05-02 18:53:38,491 INFO: Successfully removed temporary directory: /tmp/isolated_Lead_NT_2024_11_04_E200_keras_45720_sek1zfqh
+2026-05-02 18:53:38,494 INFO: Successfully removed temporary directory: /tmp/isolated_RPDD_2024_07_08_E02_keras_45720_hk6iy8rc
+2026-05-02 18:53:38,497 INFO: Successfully removed temporary directory: /tmp/isolated_RPDD_2024_07_08_E02_keras_45720_z6pwiknt
+2026-05-02 18:53:38,499 INFO: Successfully removed temporary directory: /tmp/isolated_lefty_nt_2024_07_08_E20_keras_45720_tkr27yup
+2026-05-02 18:53:38,502 INFO: Successfully removed temporary directory: /tmp/isolated_dummy_nt_2024_07_08_E20_keras_45720_ltqkjsu2
+2026-05-02 18:53:38,504 INFO: Successfully removed temporary directory: /tmp/isolated_righty_nt_2024_07_16_E20_keras_45720_t4zg4dir
+2026-05-02 18:53:38,507 INFO: Successfully removed temporary directory: /tmp/isolated_decl_nt_2024_07_08_E20_keras_45720_hx8_sz9m
+2026-05-02 18:53:38,509 INFO: Successfully removed temporary directory: /tmp/isolated_lefty_suit_2024_07_08_E20_keras_45720_q82wjzx5
+2026-05-02 18:53:38,512 INFO: Successfully removed temporary directory: /tmp/isolated_dummy_suit_2024_07_08_E20_keras_45720_wsds18me
+2026-05-02 18:53:38,514 INFO: Successfully removed temporary directory: /tmp/isolated_righty_suit_2024_07_16_E20_keras_45720_5feqwmj3
+2026-05-02 18:53:38,517 INFO: Successfully removed temporary directory: /tmp/isolated_decl_suit_2024_07_08_E20_keras_45720_48ohcp65
+2026-05-02 18:53:38,517 INFO: Cleanup summary: 17 directories cleaned, 0 failed.
