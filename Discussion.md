@@ -1295,7 +1295,7 @@ This is *not* a production direction — it's the prerequisite for treating PPO 
 #### Lower-priority parked items
 
 - ~~**PPO drift bisect**~~: closed by Move 4c — drift is environmental, not code-bisectable.
-- **Full-strength BEN measurement**: BBA is Windows-only; would establish the *true* deployment ceiling. Out-of-scope on this Linux platform without dual-boot or VM work.
+- ~~**Full-strength BEN measurement**~~: now active — see "Unblock measurement: Windows-native BBA" below. The Linux-only constraint is solved by switching workflow to native Windows for evaluation runs.
 - **Stronger PIMC sampler**: BEN's full `sample_cards_auction` (not the rejection-scoring variant we tried in PIMC v2) might recover the 0.1-0.5 IMP originally hoped for. ~2-3 days. Lower priority than 4a because the rejection-scoring evidence suggests the bidding-info mechanism is weak. **Plan below.**
 
 #### Move 4d — Stronger PIMC sampler — **CLOSED 2026-05-02: Phase 0.3 fired kill criterion**
@@ -1323,6 +1323,39 @@ bc loses to uniform on both HCP and shape MAE; bc beats uniform on only 9/20 dea
 **Side finding (independent bug, fixed in this commit).** `bidding_sampler.py:164-169` scored *current-time* world HCP (post-3-tricks) against the *auction-time* Info-model prediction — an offset confound. The Info-model returns predictions for the auction-time 13-card hands; the candidate scorer was computing 7–10-card-remaining HCP and comparing to a 13-card target, biasing scoring decisions by ~1.5–2 HCP per seat. Doesn't change Phase 0.3 MAE numbers (constant-offset-invariant) but corrupted candidate ranking inside the live PIMC v2 path. Fix: augment `world[seat]` with `played[seat]` before computing HCP/shape — i.e. score auction-time-against-auction-time. Fix lands separately from Move 4d closure since it's a correctness issue regardless of whether bc is the recommended sampler.
 
 **Artifacts.** `rlbridge/scripts/sampler_quality_diagnostic.py`, `sampler_quality_diag_n20_v2.npz`, `sampler_quality_diag_n20_v2.log`. Branch `move-4d-stronger-pimc`.
+
+---
+
+#### Unblock measurement: Windows-native BBA — **NEXT WORK** (2026-05-02)
+
+**Why now.** Move 4 is exhausted on the obvious-strength axis: 4a closed (no value-aware lever), 4b blocked behind PPO, 4c failed (environmental drift, PPO not recoverable in-place), 4d closed (Info-model HCP signal weaker than uniform). The compounding-ceiling problem from the 4d plan is now load-bearing: the player is at statistical parity (−0.17 IMP) vs *pure-NN BEN*, but pure-NN is not the deployment opponent. Without a measurement against **full-strength BEN** (BBA bidding rollout + BEN-internal PIMC), every future strength experiment is undetectable inside SE 0.18 at n=1000. We've been measuring against the wrong yardstick for six months because the right yardstick was Linux-blocked. That's now the highest-leverage thing to fix.
+
+**What BBA actually is.** `EPBot64.dll` — a Windows .NET Framework assembly at `bin/EPBot64.dll`, loaded via `pythonnet` (`src/bba/BBA.py:36-44` hard-codes `EPBot_LIB = 'N/A'` on non-win32; this is not a soft dependency, no Linux build exists). Wine/Mono for pythonnet+.NET Framework is historically flaky. `dds.dll` is also already shipped, and `src/ddsolver/dds.py:49` already has a Windows branch — so DDS is not a porting issue. BBA convention cards live at `BBA/CC/*.bbsa`.
+
+**Path: native Windows.** WSL2 cannot load Windows DLLs into Linux Python. Switch the eval workflow to native Windows; Linux remains primary for training and editing.
+
+**Plan (1-2 working days; runbook at `windows_bba_runbook.md`).**
+
+- **Phase 0 — Environment (4-6h).** Native Windows boot; miniconda; Python 3.10 env; install `pythonnet=3.0.5` (conda-forge), `numpy<2`, `torch==2.1` CPU, `tensorflow==2.15`; unblock DLLs (`Get-ChildItem .\bin\*.dll | Unblock-File`). Most of the time here is install pain, not real work.
+
+- **Phase 1 — Smoke tests (30 min).** `python -m rlbridge.scripts.scout_bba` exercises pythonnet → EPBot version → BBABotBid produces a real bid → DDS solver instantiates → `BEN-21GF-ACE.conf` models load → BotBid with a real `Sample` returns an opening bid. Each step has explicit OK/FAIL output. Any FAIL stops the run.
+
+- **Phase 2 — Apples-to-apples baseline replay (~1h).** Re-run the existing `nn_only` n=200 eval on Windows. Acceptance: 95% CI overlaps the Linux baseline of `−0.17 [−0.54, +0.20]` (~`[−0.97, +0.63]` at n=200's wider SE). Catches cross-platform RNG drift before it confounds the BBA delta.
+
+- **Phase 3 — Full-strength BEN measurement (~2h).** Run B-full at n=200 with `--ben-conf src/config/BEN-21GF-ACE.conf` (BBA bidding rollout + BEN-internal PIMC declaring/defending). Sanity-check: gap should be more negative than nn_only (BBA is stronger); if it's *less* negative or equal, BBA isn't being invoked and the `_MockSampler` short-circuit in `rlbridge/engine/ben_agent.py:404-415` is suspect. Then n=1000 for the headline number.
+
+**Critical risk: `_MockSampler` short-circuit.** `BenAgent._make_bot_bid` constructs `BotBid` with `_MockSampler()`. With `BEN-21GF-ACE.conf` the relevant flags (`use_bba_rollout`, `pimc_use_declaring`, `pimc_use_defending`) want a real `Sample` helper. If BotBid silently degrades to NN-only when given a mock sampler, we'd think we're measuring full-strength BEN but actually still measuring pure-NN — a silent confound that invalidates the whole exercise. Phase 3 step 9 in the runbook explicitly verifies EPBot version printout in a single-deal log before starting the n=200/n=1000 runs.
+
+**Decision gate (number from Phase 3 n=1000).**
+- **−0.17 ± 0.30 IMP** (CI overlaps `nn_only` baseline): BBA rollout doesn't add measurable strength to BEN at this resolution. Surprising; means our existing baseline already approximates deployment strength. Compounding-ceiling problem partially relaxed; future levers can be measured against `nn_only`.
+- **−0.5 to −1.5 IMP**: BBA adds the expected ~0.5-1 IMP. This is the *real* deployment delta; future strength work is now measurable against this target with SE ~0.18 at n=1000. Move 4 reopens with a calibrated yardstick.
+- **More negative than −2.0 IMP**: BBA dominates; recovery requires more than any single near-term lever. Pivot decision: invest in environment rollback to unblock PPO (Move 4c follow-up), or accept and document the absolute deployment ceiling.
+
+**What this delivers regardless of outcome.** A single number that closes the open question raised by Move 4d's compounding ceiling. Either the existing baseline IS approximately the right yardstick (best case — much of the parked work could resume), or there's a quantified gap that lets us judge future levers honestly. Either way, the next strategy call comes from data instead of inference.
+
+**Artifacts to land.** `rlbridge/scripts/scout_bba.py` (smoke tests), `windows_bba_runbook.md` (step-by-step), and after Phase 3: `eval_run12_iter49_bfull_n1000_bba.log` plus a results block in this file.
+
+**What this deliberately doesn't do.** Doesn't move the *training* loop to Windows — only evaluation. Doesn't attempt Wine/Mono ports of EPBot. Doesn't redesign `BenAgent` to be Windows-only; the existing `_MockSampler` path stays as-is for non-BBA configs. Doesn't fix `_MockSampler` proactively — only if Phase 3 step 9 reveals it's actually short-circuiting.
 
 ---
 
