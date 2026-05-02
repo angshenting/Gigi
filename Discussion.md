@@ -1296,7 +1296,37 @@ This is *not* a production direction — it's the prerequisite for treating PPO 
 
 - ~~**PPO drift bisect**~~: closed by Move 4c — drift is environmental, not code-bisectable.
 - **Full-strength BEN measurement**: BBA is Windows-only; would establish the *true* deployment ceiling. Out-of-scope on this Linux platform without dual-boot or VM work.
-- **Stronger PIMC sampler**: BEN's full `sample_cards_auction` (not the rejection-scoring variant we tried in PIMC v2) might recover the 0.1-0.5 IMP originally hoped for. ~2-3 days. Lower priority than 4a because the rejection-scoring evidence suggests the bidding-info mechanism is weak.
+- **Stronger PIMC sampler**: BEN's full `sample_cards_auction` (not the rejection-scoring variant we tried in PIMC v2) might recover the 0.1-0.5 IMP originally hoped for. ~2-3 days. Lower priority than 4a because the rejection-scoring evidence suggests the bidding-info mechanism is weak. **Plan below.**
+
+#### Move 4d — Stronger PIMC sampler (plan, conditional on pre-flight) — **NEXT CANDIDATE**
+
+**Baseline-to-beat (chosen explicitly).** `PimcAgent(NNAgent(run12), sampler='uniform', n_worlds=20)` vs `PimcAgent(BenAgent)`, B-full n=1000, seed=42 → **−0.17 IMP/deal, 95% CI [−0.54, +0.20], SE 0.18.** This is the strongest current deployment and was re-confirmed under today's evaluator on 2026-04-19. The 8-head Move 2 deployment at −0.68 is a parallel branch and not the ceiling.
+
+**Central uncertainty.** PIMC v2 measured the first-order mechanism (HCP/shape from `Sample.get_bidding_info`) at ~0 IMP, SE 0.17. BEN's full `sample_cards_auction` is a *refinement* of that same Info-model output — it adds bidder-NN replay validation on top of HCP/shape priors. The hypothesis "first-order is null but the bidder-NN refinement recovers 0.1-0.5 IMP" asks the refinement to do most of the work. Possible (the refinement catches specific shape/distribution patterns that aggregate HCP misses) but a stretch on the prior.
+
+**Compounding ceiling problem.** The baseline is already at statistical parity vs pure-NN BEN. Any improvement here is only meaningful against full-strength BEN, which is BBA/Windows-blocked. Even if the sampler delivers +0.4 IMP, we cannot detect it without a Linux path to BBA — so the lever's payoff is gated by the BBA measurement problem regardless.
+
+**Phase 0 — Pre-flight (1-2 days, conditional gate).**
+1. **(15 min) Feasibility scout.** Read `src/botcardplayer.py` to find where BEN's PIMC pipeline calls the sampler. Confirm whether sampler choice is injectable or hard-coded. If hard-coded, Phase 0.2 below becomes a ~1-day fork-and-modify rather than a 2-hour A/B.
+2. **(2-8 hours) Upper-bound A/B inside BEN.** Replace BEN's full `sample_cards_auction` with a uniform sampler (or rejection-on-HCP-only) inside `BenAgent` for the EW seat, run B-full n=200 vs full-sampler-BEN, same seeds. The IMP gap measures the absolute upper bound of "full sampler vs simpler sampler" *with everything else held equal*. If gap < +0.3 IMP — kill the build; the lever cannot deliver detectable signal at n=1000/SE 0.18. If gap is ≥ +0.5 IMP — full build is justified.
+3. **(2 hours) Sampler-quality diagnostic.** For 20 sample auctions, compute per-seat HCP/shape distribution of (a) uniform-sampled worlds, (b) PIMC-v2 rejection-scored worlds, (c) ground-truth seat. If (b) is already close to (c), bidder-NN replay has marginal headroom. This isolates *whether* HCP/shape are already fully extracted, separately from *whether* it matters for IMP.
+
+**Phase 1 — Port (1 day, only if Phase 0 gate passes).** Build a thin wrapper that calls BEN's `Sample.sample_cards_auction` directly via the existing TF model loader rather than re-implementing. Required: `card52 ↔ card32` conversion utilities (validate against existing BEN usage in the repo), an adapter that translates `(remaining_cards, played_cards, public_state)` into BEN's expected `(auction, hand_str, vuln, n_samples)` interface, and bookkeeping to handle BEN's `extend_samples` retry loop.
+
+**Phase 2 — Wire (½ day).** Add `sampler='ben_full'` to `PimcAgent`. Add `--pimc-use-ben-sampler` flag in `evaluate_vs_ben.py`. Smoke-test on 50 deals — verify the sampler returns valid worlds (every seat's cards summing to 13, disjoint from played and from each other, consistent with the auction by construction).
+
+**Phase 3 — Eval (1 hour wall-clock + 50 min compute).** B-full at n=1000, seed=42, vs `PimcAgent(BenAgent)` (BEN unchanged — still using its own full sampler). Decision gate:
+- **Lands at −0.17 ± 0.20 with non-overlapping CI in our favor**: stronger sampler is a real lever. Document and deploy.
+- **Within ±0.20 of baseline**: bounded; matches the PIMC-v2 prior. Close branch, document the negative result.
+- **Below baseline by > 0.30**: integration bug — debug before declaring negative.
+
+**Kill criteria (cumulative).**
+- Phase 0.1 reveals BEN's PIMC sampler is deeply entangled and the port costs ≥ 4 days: defer indefinitely.
+- Phase 0.2 upper-bound A/B yields < +0.3 IMP: close branch immediately, do not proceed to Phase 1.
+- Phase 0.3 diagnostic shows PIMC-v2 sampling is already within ε of ground-truth on HCP/shape: weak signal, deprioritise.
+- Phase 1 smoke test reveals 32↔52 encoding bugs that cost > 1 extra day: kill.
+
+**Why the pre-flight matters.** The 2-3 day build estimate is dominated by the 32↔52 encoding plumbing and BEN-internal coupling. Phase 0 spends ~1 day to establish whether the destination is worth the trip, given that the prior negative result (PIMC v2 ~0 IMP) is stronger evidence against than the original "0.1-0.5 IMP" estimate is for.
 
 ### What stops first
 
