@@ -1228,7 +1228,26 @@ B-full check at the only non-degraded weight (prior=0.1, n=200, both-side PIMC):
 
 The Move 4 population-pool sub-piece (originally documented around line 1066) **stands as written**, with the PIMC v2 sub-piece removed (closed: see "PIMC v2" section above). Population pool requires PPO to be working; given PPO is currently bounded, this branch is **blocked behind a working PPO replication first** — see "Reproduce run 12 PPO baseline" below.
 
-#### Move 4c — Reproduce run 12 PPO as a fixed point (~1 day) — **NEXT**
+#### Move 4c — Reproduce run 12 PPO as a fixed point — **DONE: gate failed, environmental drift confirmed**
+
+**Outcome (2026-05-02).** Worktree at `ef9192a`, run-12 launch config (d_model=384/n_heads=12/d_ff=1536, lr=1e-4, target_kl=0.02, games_per_iter=64, temperature=1.0, entropy_coef=0.01, distill `ben_distill_10k.pkl` 5 epochs, then 49 PPO iters on the same hardware/CUDA but today's pytorch+numpy stack). Checkpoint copied out and evaluated under master HEAD with `--pimc --ben-pimc --seed 42`, n=1000.
+
+**B-full result: −0.83 IMP/deal, 95% CI [−1.19, −0.48], SE 0.18.** Decision band was [−0.40, +0.10]; result is outside by 0.43 IMP. CIs do not overlap with the original run-12 iter-49 measurement of −0.17 [−0.54, +0.20]. The 0.66 IMP gap is ~3× within-config variance (0.23 IMP) and far beyond what the off-by-one PPO step (49 vs 50 — see caveat) could explain.
+
+**Diagnostic decomposition — drift localizes to PPO loop, not distill or evaluator:**
+- *Distill reproduces to within 0.0004 accuracy at every epoch.* Run 12: 0.6151/0.6722/0.6991/0.7180/0.7331. Run 22 repro: 0.6146/0.6705/0.6982/0.7179/0.7335. Supervised path is intact.
+- *Evaluator path is clean.* The original `checkpoints_run12/model_iter_000049.pt` re-evaluated under today's evaluator on 2026-04-19 (`eval_run12_iter49_both_pimc.log`) returned −0.17 IMP/deal, 95% CI [−0.54, +0.20] — perfect reproduction of the run-12-era B-full. `migrate_state_dict` + DDS + BEN integration are all sound.
+- *Drift sits in the PPO/self-play trajectory.* Identical code (ef9192a) + identical CLI + identical hardware + identical distill data → checkpoint that's 0.66 IMP worse at iter 49. The only remaining variables are pytorch (run-12 era unknown vs today's 2.8.0+cu128), numpy, CUDA driver/runtime, or DDS library — i.e. environment, not code.
+
+**Caveat: off-by-one PPO step.** ef9192a's trainer saves at `(iter+1) % checkpoint_interval == 0`; with `--checkpoint-interval 49`, the saved checkpoint is `model_iter_000048.pt` (49 PPO steps) vs run 12's `model_iter_000049.pt` (50 PPO steps, saved with default interval=100). One step ≪ 0.23 IMP within-config variance ≪ 0.66 IMP observed gap; verdict unaffected. The ef9192a `--resume` path overwrites `self.iteration` in the loop, so cleanly producing a 50-step checkpoint would require a 35-min full re-train — not justified given the gap magnitude.
+
+**Verdict per the decision gate** (discussion.md line 1267): "Outside that band: drift is environmental … PPO is closed for the foreseeable future on this codebase; Move 4b stays blocked." Move 4b (population pool) **stays blocked**. The PPO drift bisect across code commits is **not justified** — drift is environmental, code-bisecting won't find it. Restoring PPO would require rolling the whole environment (pytorch/numpy/CUDA) back, which is out-of-scope.
+
+Artifacts: `checkpoints_run22_repro_run12/model_iter_000048.pt`, `training_run22_repro.log`, `eval_run22_repro_iter49_bfull.log`. Worktree `/mnt/d/dev/Gigi-ef9192a` retained for now.
+
+---
+
+#### Move 4c — Original plan (preserved for reference)
 
 Before any further PPO experimentation, get one repeatable iter-49 → B-full = −0.17 measurement on today's evaluator from a checkpoint trained under the **run-12-era** training loop. The April PPO failure (run 21d at lr=1e-4 lost 0.58 IMP at B-full vs run-12's +0.93 — a *sign flip*, not just a magnitude drop) means the lever isn't recoverable by knob tuning; we need a known-good fixed point or we admit defeat on PPO.
 
@@ -1275,7 +1294,7 @@ This is *not* a production direction — it's the prerequisite for treating PPO 
 
 #### Lower-priority parked items
 
-- **PPO drift bisect** (~half day): only worth doing if Move 4c reproduces -0.17. Otherwise the drift is environmental and bisecting code commits won't find it.
+- ~~**PPO drift bisect**~~: closed by Move 4c — drift is environmental, not code-bisectable.
 - **Full-strength BEN measurement**: BBA is Windows-only; would establish the *true* deployment ceiling. Out-of-scope on this Linux platform without dual-boot or VM work.
 - **Stronger PIMC sampler**: BEN's full `sample_cards_auction` (not the rejection-scoring variant we tried in PIMC v2) might recover the 0.1-0.5 IMP originally hoped for. ~2-3 days. Lower priority than 4a because the rejection-scoring evidence suggests the bidding-info mechanism is weak.
 
