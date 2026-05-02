@@ -18,29 +18,39 @@ deployment opponent and whether any future strength work is detectable.
    (or wherever the repo is) from a regular `cmd.exe` / `powershell`,
    not from WSL.
 
-2. **Install miniconda for Windows** if you don't already have it:
-   <https://docs.conda.io/en/latest/miniconda.html> — pick the 64-bit
-   Python 3.11 installer; we'll create the project env with 3.10 below.
+2. **Install uv** if you don't already have it. From PowerShell:
+   ```powershell
+   winget install --id=astral-sh.uv -e
+   ```
+   Or, if winget isn't available:
+   ```powershell
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   ```
+   Verify: `uv --version` (should be 0.4 or newer). uv handles Python
+   version installs itself — no separate Python install needed.
 
-3. **Create a Python 3.10 env.** pythonnet has been most reliable on
-   3.10; later versions work but produce occasional DLL-load surprises
-   on Windows. From an Anaconda Prompt in the repo root:
-   ```cmd
-   conda create -n bridge-win python=3.10 -y
-   conda activate bridge-win
+3. **Sync the project env.** The existing `pyproject.toml` already
+   declares `pythonnet>=3.0.5`, `tensorflow-intel==2.18.0` (the
+   Windows-specific TF wheel), `numpy==1.26.4`, and pins Python to 3.12.
+   From the repo root:
+   ```powershell
+   uv sync
+   ```
+   uv downloads CPython 3.12 itself if not already on the box, creates
+   `.venv\`, and installs every dep listed in `pyproject.toml`. Activate
+   it for subsequent steps:
+   ```powershell
+   .\.venv\Scripts\activate
    ```
 
-4. **Install Python deps.** Order matters — install `pythonnet` from
-   conda-forge first (avoids the pip-build path that needs MSBuild):
-   ```cmd
-   conda install -c conda-forge pythonnet=3.0.5 -y
-   pip install numpy==1.26.* scipy
-   pip install torch==2.1.* --index-url https://download.pytorch.org/whl/cpu
-   pip install tensorflow==2.15.*
-   pip install colorama
-   pip install -r requirements.txt
+4. **Install torch (not in pyproject).** Eval scripts load checkpoints
+   with PyTorch; CPU build is fine for evaluation:
+   ```powershell
+   uv pip install torch --index-url https://download.pytorch.org/whl/cpu
    ```
-   *(Pin `numpy<2` until BEN's TF stack is verified against numpy 2.x.)*
+   *(If `import torch` later complains about a CUDA/cuDNN mismatch with
+   TensorFlow, this CPU-only torch is the right pin — TF 2.18 + torch
+   GPU on Windows can fight over CUDA versions.)*
 
 5. **Unblock the EPBot DLL.** Windows quarantines DLLs downloaded from
    the internet. In an admin PowerShell:
