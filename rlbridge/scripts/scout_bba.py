@@ -132,7 +132,7 @@ def step_botbid_real_sample(models, sample_helper):
         from botbidder import BotBid
         bot = BotBid(
             vuln=[False, False],
-            hand_str='AKQJ.AKQJ.AKQ.AKQ',
+            hand_str='AKQJ.AKQ.AKQ.AKQ',
             models=models,
             sampler=sample_helper,
             seat=0,
