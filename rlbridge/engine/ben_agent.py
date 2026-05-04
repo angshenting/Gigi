@@ -87,11 +87,17 @@ class BenAgent(Agent):
     Args:
         models: BEN ``Models`` object (from ``Models.from_conf()``)
         deal: Our ``Deal`` object (needed for dummy-hand access during play)
+        sample_helper: optional ``sample.Sample`` (from ``Sample.from_conf(conf)``).
+            Required when the conf enables BBA rollout / sampling — e.g.
+            BEN-21GF-ACE.conf — otherwise the mock stub silently zeros
+            sampling and the BBA-rollout path no-ops. Default ``None`` is
+            safe for nn_only-style configs and PPO self-play.
     """
 
-    def __init__(self, models, deal):
+    def __init__(self, models, deal, sample_helper=None):
         self.models = models
         self.deal = deal
+        self.sample_helper = sample_helper
 
         # Bidding state (lazy-init per seat on first bid call)
         self._bot_bid = None      # BotBid instance
@@ -132,7 +138,8 @@ class BenAgent(Agent):
             hand_str = hand52_to_pbn(observation['hand'])
             vuln = [observation['vuln_ns'], observation['vuln_ew']]
             self._bot_bid = _make_bot_bid(
-                self.models, vuln, hand_str, seat, observation['dealer']
+                self.models, vuln, hand_str, seat, observation['dealer'],
+                sample_helper=self.sample_helper,
             )
             self._bid_seat = seat
 
@@ -399,14 +406,22 @@ class BenAgent(Agent):
                 x[0, slot, 256 + c32] = 1.0
 
 
-def _make_bot_bid(models, vuln, hand_str, seat, dealer):
-    """Create a BotBid instance configured for pure-NN bidding."""
+def _make_bot_bid(models, vuln, hand_str, seat, dealer, sample_helper=None):
+    """Create a BotBid instance.
+
+    ``sample_helper``: a real ``sample.Sample`` from ``Sample.from_conf(conf)``.
+    Required when the conf enables BBA rollout / sampling (e.g.
+    BEN-21GF-ACE.conf with ``use_bba_rollout=True`` and a non-zero
+    ``sample_boards_for_auction``); a mock stub silently zeros out
+    sampling and lets the BBA-rollout path no-op. Falls back to the mock
+    for pure-NN configs (e.g. nn_only.conf) that don't generate samples.
+    """
     from botbidder import BotBid
     return BotBid(
         vuln=vuln,
         hand_str=hand_str,
         models=models,
-        sampler=_MockSampler(),
+        sampler=sample_helper if sample_helper is not None else _MockSampler(),
         seat=seat,
         dealer=dealer,
         ddsolver=None,

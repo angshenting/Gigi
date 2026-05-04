@@ -152,12 +152,15 @@ def main():
     nn_ns_contracts = []
     nn_ew_contracts = []
 
-    sample_helper = None
-    if args.pimc_use_bidding or args.ben_pimc_use_bidding:
-        from sample import Sample
-        _conf = ConfigParser()
-        _conf.read(conf_path)
-        sample_helper = Sample.from_conf(_conf, verbose=False)
+    # Always build a real Sample helper from the conf. BenAgent uses it
+    # whenever the conf enables BBA rollout / sampling (e.g. BEN-21GF-ACE.conf
+    # with sample_boards_for_auction>0). For nn_only-style confs the helper
+    # ends up reading sample_boards_for_auction=0 and behaves identically to
+    # the mock — no behavior change for the nn_only baseline.
+    from sample import Sample
+    _conf = ConfigParser()
+    _conf.read(conf_path)
+    sample_helper = Sample.from_conf(_conf, verbose=False)
 
     us_sampler = 'bidding_consistent' if args.pimc_use_bidding else 'uniform'
     ben_sampler = 'bidding_consistent' if args.ben_pimc_use_bidding else 'uniform'
@@ -181,7 +184,7 @@ def main():
         )
 
     def make_ben(deal, seat_salt: int):
-        ben = BenAgent(ben_models, deal)
+        ben = BenAgent(ben_models, deal, sample_helper=sample_helper)
         if not args.ben_pimc:
             return ben
         from rlbridge.search.pimc import PimcAgent
