@@ -92,12 +92,19 @@ class BenAgent(Agent):
             BEN-21GF-ACE.conf — otherwise the mock stub silently zeros
             sampling and the BBA-rollout path no-ops. Default ``None`` is
             safe for nn_only-style configs and PPO self-play.
+        ddsolver: optional DDS solver (e.g. from
+            ``rlbridge.engine.dds.get_solver()``). Required when sampling
+            is active because BotBid's expected-score evaluator calls
+            ``ddsolver.solve(...)`` on every sampled hand
+            (``src/botbidder.py:1330``). Pass ``None`` for nn_only-style
+            configs where no samples are generated.
     """
 
-    def __init__(self, models, deal, sample_helper=None):
+    def __init__(self, models, deal, sample_helper=None, ddsolver=None):
         self.models = models
         self.deal = deal
         self.sample_helper = sample_helper
+        self.ddsolver = ddsolver
 
         # Bidding state (lazy-init per seat on first bid call)
         self._bot_bid = None      # BotBid instance
@@ -140,6 +147,7 @@ class BenAgent(Agent):
             self._bot_bid = _make_bot_bid(
                 self.models, vuln, hand_str, seat, observation['dealer'],
                 sample_helper=self.sample_helper,
+                ddsolver=self.ddsolver,
             )
             self._bid_seat = seat
 
@@ -406,7 +414,8 @@ class BenAgent(Agent):
                 x[0, slot, 256 + c32] = 1.0
 
 
-def _make_bot_bid(models, vuln, hand_str, seat, dealer, sample_helper=None):
+def _make_bot_bid(models, vuln, hand_str, seat, dealer,
+                  sample_helper=None, ddsolver=None):
     """Create a BotBid instance.
 
     ``sample_helper``: a real ``sample.Sample`` from ``Sample.from_conf(conf)``.
@@ -415,6 +424,10 @@ def _make_bot_bid(models, vuln, hand_str, seat, dealer, sample_helper=None):
     ``sample_boards_for_auction``); a mock stub silently zeros out
     sampling and lets the BBA-rollout path no-op. Falls back to the mock
     for pure-NN configs (e.g. nn_only.conf) that don't generate samples.
+
+    ``ddsolver``: required whenever ``sample_helper`` actually generates
+    hands. BotBid's expected-score path calls ``ddsolver.solve(...)`` on
+    every sampled hand (``src/botbidder.py:1330``).
     """
     from botbidder import BotBid
     return BotBid(
@@ -424,7 +437,7 @@ def _make_bot_bid(models, vuln, hand_str, seat, dealer, sample_helper=None):
         sampler=sample_helper if sample_helper is not None else _MockSampler(),
         seat=seat,
         dealer=dealer,
-        ddsolver=None,
+        ddsolver=ddsolver,
         bba_is_controlling=False,
         verbose=False,
     )

@@ -183,8 +183,12 @@ def main():
             prior_temperature=args.pimc_prior_temperature,
         )
 
+    from rlbridge.engine.dds import get_solver as _get_dds_solver
+    ben_dds = _get_dds_solver()
+
     def make_ben(deal, seat_salt: int):
-        ben = BenAgent(ben_models, deal, sample_helper=sample_helper)
+        ben = BenAgent(ben_models, deal,
+                       sample_helper=sample_helper, ddsolver=ben_dds)
         if not args.ben_pimc:
             return ben
         from rlbridge.search.pimc import PimcAgent
