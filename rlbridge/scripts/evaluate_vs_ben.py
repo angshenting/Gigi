@@ -77,6 +77,10 @@ def parse_args():
     parser.add_argument('--pimc-prior-temperature', type=float, default=1.0,
                         help='Softmax temperature for the NN prior (default 1.0; '
                              'independent of --temperature used for action sampling).')
+    parser.add_argument('--dump-per-deal', type=str, default=None,
+                        help='If set, write per-deal CSV (deal_idx, our_ns_contract, '
+                             'our_ns_score, ben_ns_contract, ben_ns_score, imp_paired, '
+                             'par_score) to this path after the eval loop.')
     return parser.parse_args()
 
 
@@ -144,13 +148,15 @@ def main():
         logger.info("Computing PAR scores...")
         par_scores = compute_pars_batch(deals)
 
-    # Results storage
-    nn_ns_scores = []     # our NN as NS, BEN as EW
-    nn_ew_scores = []     # BEN as NS, our NN as EW (store NS scores)
-    ben_vs_rand = []      # BEN as NS, Random as EW
-    nn_vs_rand = []       # our NN as NS, Random as EW
-    nn_ns_contracts = []
-    nn_ew_contracts = []
+    # Results storage — per-deal records keyed by deal_idx.
+    # Each entry has the four (score, contract) outcomes from the two-table match.
+    # Missing keys mean that table failed (logged as a warning in play_game).
+    per_deal = [
+        {'deal_idx': i,
+         'our_ns_score': None, 'our_ns_contract': None,
+         'ben_ns_score': None, 'ben_ns_contract': None}
+        for i in range(args.games)
+    ]
 
     # Always build a real Sample helper from the conf. BenAgent uses it
     # whenever the conf enables BBA rollout / sampling (e.g. BEN-21GF-ACE.conf
@@ -214,8 +220,8 @@ def main():
         ]
         r1 = play_game(agents_nn_ns, deal)
         if r1 is not None:
-            nn_ns_scores.append(r1[0])
-            nn_ns_contracts.append(r1[1])
+            per_deal[i]['our_ns_score'] = r1[0]
+            per_deal[i]['our_ns_contract'] = r1[1]
 
         # --- Match 2: BEN as NS, Our NN as EW ---
         agents_ben_ns = [
@@ -226,8 +232,8 @@ def main():
         ]
         r2 = play_game(agents_ben_ns, deal)
         if r2 is not None:
-            nn_ew_scores.append(r2[0])
-            nn_ew_contracts.append(r2[1])
+            per_deal[i]['ben_ns_score'] = r2[0]
+            per_deal[i]['ben_ns_contract'] = r2[1]
 
         if (i + 1) % 10 == 0:
             elapsed = time.time() - t_start
@@ -239,34 +245,57 @@ def main():
             )
 
     # ------------------------------------------------------------------
-    # Compute IMP scores per deal (paired comparison)
+    # Compute per-deal IMP and PAR-vs-actual deltas, aligned by deal_idx.
     # ------------------------------------------------------------------
-    # For each deal played both ways, the IMP advantage for our NN is:
-    #   IMP(nn_as_ns_score vs ben_as_ns_score)
-    # This is a standard "two-table" IMP comparison.
-
     from compare import get_imps
 
-    imp_advantages = []
-    n_paired = min(len(nn_ns_scores), len(nn_ew_scores))
-    for j in range(n_paired):
-        # nn_ns_scores[j] = NS score when our NN plays NS
-        # nn_ew_scores[j] = NS score when BEN plays NS
-        # Our NN's "total" is nn_ns_scores[j] - nn_ew_scores[j]
-        imp = get_imps(nn_ns_scores[j], nn_ew_scores[j])
-        imp_advantages.append(imp)
+    nn_ns_scores = [d['our_ns_score'] for d in per_deal if d['our_ns_score'] is not None]
+    nn_ew_scores = [d['ben_ns_score'] for d in per_deal if d['ben_ns_score'] is not None]
 
-    # PAR-based IMPs
+    imp_advantages = []
     imp_vs_par_nn = []
     imp_vs_par_ben = []
-    if par_scores is not None:
-        for j in range(min(len(nn_ns_scores), len(par_scores))):
-            imp_nn, _ = compute_reward(nn_ns_scores[j], par_scores[j])
-            imp_vs_par_nn.append(imp_nn)
-        for j in range(min(len(nn_ew_scores), len(par_scores))):
-            # nn_ew_scores[j] is NS score when BEN plays NS
-            imp_ben, _ = compute_reward(nn_ew_scores[j], par_scores[j])
-            imp_vs_par_ben.append(imp_ben)
+    for d in per_deal:
+        idx = d['deal_idx']
+        if d['our_ns_score'] is not None and d['ben_ns_score'] is not None:
+            d['imp_paired'] = get_imps(d['our_ns_score'], d['ben_ns_score'])
+            imp_advantages.append(d['imp_paired'])
+        else:
+            d['imp_paired'] = None
+        if par_scores is not None:
+            d['par_score'] = par_scores[idx]
+            if d['our_ns_score'] is not None:
+                imp_nn, _ = compute_reward(d['our_ns_score'], par_scores[idx])
+                imp_vs_par_nn.append(imp_nn)
+            if d['ben_ns_score'] is not None:
+                imp_ben, _ = compute_reward(d['ben_ns_score'], par_scores[idx])
+                imp_vs_par_ben.append(imp_ben)
+        else:
+            d['par_score'] = None
+
+    n_paired = len(imp_advantages)
+
+    # ------------------------------------------------------------------
+    # Optional per-deal CSV dump
+    # ------------------------------------------------------------------
+    if args.dump_per_deal:
+        import csv
+        with open(args.dump_per_deal, 'w', newline='') as f:
+            writer = csv.writer(f)
+            writer.writerow([
+                'deal_idx',
+                'our_ns_contract', 'our_ns_score',
+                'ben_ns_contract', 'ben_ns_score',
+                'imp_paired', 'par_score',
+            ])
+            for d in per_deal:
+                writer.writerow([
+                    d['deal_idx'],
+                    d['our_ns_contract'], d['our_ns_score'],
+                    d['ben_ns_contract'], d['ben_ns_score'],
+                    d['imp_paired'], d['par_score'],
+                ])
+        logger.info(f"Wrote per-deal dump to {args.dump_per_deal} ({len(per_deal)} rows)")
 
     # ------------------------------------------------------------------
     # Report
