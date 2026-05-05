@@ -1295,7 +1295,7 @@ This is *not* a production direction — it's the prerequisite for treating PPO 
 #### Lower-priority parked items
 
 - ~~**PPO drift bisect**~~: closed by Move 4c — drift is environmental, not code-bisectable.
-- ~~**Full-strength BEN measurement**~~: now active — see "Unblock measurement: Windows-native BBA" below. The Linux-only constraint is solved by switching workflow to native Windows for evaluation runs.
+- ~~**Full-strength BEN measurement**~~: closed 2026-05-05 — B-full vs `BEN-21GF-ACE.conf` at n=1000 = **−0.83 IMP/deal, 95% CI [−1.24, −0.42], SE 0.21**. BBA bidding-rollout adds ~0.66 IMP over the prior nn_only baseline. See "Unblock measurement: Windows-native BBA" below for the full outcome and the two silent confounds the runbook surfaced.
 - **Stronger PIMC sampler**: BEN's full `sample_cards_auction` (not the rejection-scoring variant we tried in PIMC v2) might recover the 0.1-0.5 IMP originally hoped for. ~2-3 days. Lower priority than 4a because the rejection-scoring evidence suggests the bidding-info mechanism is weak. **Plan below.**
 
 #### Move 4d — Stronger PIMC sampler — **CLOSED 2026-05-02: Phase 0.3 fired kill criterion**
@@ -1326,7 +1326,30 @@ bc loses to uniform on both HCP and shape MAE; bc beats uniform on only 9/20 dea
 
 ---
 
-#### Unblock measurement: Windows-native BBA — **NEXT WORK** (2026-05-02)
+#### Unblock measurement: Windows-native BBA — **DONE 2026-05-05: B-full vs deployment opponent = −0.83 IMP**
+
+**Outcome (2026-05-05).** `PimcAgent(NNAgent(run12)) vs BenAgent(BEN-21GF-ACE.conf)` at n=1000, seed=42, native Windows: **−0.83 IMP/deal, 95% CI [−1.24, −0.42], SE 0.21.** 0 game failures across 1000 deals; 13.9s/deal wall-clock (~3h52min total). Lands cleanly in the runbook's middle decision band (−0.5 to −1.5 IMP); BBA bidding-rollout adds **~0.66 IMP** of strength to BEN over the prior nn_only baseline (−0.17 IMP at n=1000 on Linux; −0.61 IMP at n=200 on Windows after platform-parity check). The deployment-opponent gap is real, the compounding-ceiling worry from Move 4d's plan was warranted, and future strength work is now measurable against this target with detectable resolution of ~0.4 IMP at n=1000.
+
+**Two silent confounds found and fixed in the codebase.** The pre-flight `_MockSampler` worry from the runbook turned out to be only half the problem:
+
+- **`_MockSampler` short-circuit (predicted by the runbook).** `BenAgent._make_bot_bid` was passing a `_MockSampler()` stub with `sample_boards_for_auction = 0` to `BotBid`. With `BEN-21GF-ACE.conf`'s `use_bba_rollout=True` and `sample_boards_for_auction=20000`, the rollout path *appeared* active (config flags loaded, BBA invoked for `consult_bba`) but the sampler was being asked for *0 hands* per auction; BBA's bidder never ran against a sampled hand. Fix: thread a real `Sample.from_conf(conf)` helper from `evaluate_vs_ben.py` through `BenAgent.sample_helper` → `_make_bot_bid` → `BotBid`. Verified by 1-deal log diff: "trying to find 0" (mock) → "trying to find 20000" (real). nn_only baseline at n=200 drifted −0.71 → −0.61 after the fix, well inside SE noise. Commit `b264cce`.
+
+- **`ddsolver=None` in BotBid (revealed by the first fix).** Once the real Sample helper actually generated hands, `BotBid`'s expected-score path called `self.ddsolver.solve(...)` (`src/botbidder.py:1330`) on every sampled hand and threw `'NoneType' object has no attribute 'solve'` on 198/200 deals. The 2 deals that survived produced a plausible-looking-but-wrong −3.50 IMP with 95% CI [−18.05, +11.05] from outliers — exactly the kind of silent garbage the runbook was designed to prevent. Fix: mirror the sample-helper plumbing for the DDS singleton via `rlbridge.engine.dds.get_solver()`. Commit `10d2eba`.
+
+**Diagnostic decomposition.**
+- nn_only baseline replay (Phase 2, n=200, Windows): −0.71 [−1.53, +0.11] → −0.61 [−1.43, +0.21] after the sampler/DDS fix (re-run). Inside the platform-parity band [−0.97, +0.63]; cross-platform RNG drift not a confound.
+- BBA-on smoke (Phase 3 step 10, n=200): −1.29 [−2.15, −0.43], SE 0.44, 14.1s/deal, 0 game failures. CI does not overlap nn_only — BBA delta is real even at n=200.
+- BBA-on headline (Phase 3 step 11, n=1000): −0.83 [−1.24, −0.42], SE 0.21, 13.9s/deal, 0 game failures. Final.
+
+**EPBot bug worth filing upstream.** `bin/EPBot64.dll` (BBA 8738) `Class_Initialize_Renamed` throws `System.OverflowException` when Windows uptime exceeds ~24.85 days (2^31 ms) because legacy VB code calls `CInt(GetTickCount())` and the UInt32 tick value overflows Int32. Workaround: reboot. Real fix: upstream switch to `Environment.TickCount64` or `IntPtr` for the relevant numeric. Cost us one reboot to diagnose; not load-bearing for the measurement, but worth a heads-up to lorserker/ben — anyone running BBA on a long-uptime Windows box will hit this.
+
+**What this changes for next work.** Move 4 doesn't reopen on its own — 4a/4b/4c/4d remain in their closed/blocked states for their own reasons. What changes is *measurement honesty*: any future strength lever can now be evaluated against the real deployment opponent at SE 0.21 instead of inferred against pure-NN BEN at SE 0.18. The bar to deploy a new lever is "−0.83 IMP narrows", not "−0.17 IMP narrows". This is what unblocks the next strategy call from data instead of inference, regardless of which lever (sampler, architecture, environment rollback) gets picked up next.
+
+**Artifacts.** `eval_run12_iter49_bfull_n200_windows.log` (Phase 2 baseline), `eval_run12_iter49_bfull_n200_windows_v2.log` (Phase 2 re-run after sampler fix), `eval_run12_iter49_bfull_n200_bba.log` (Phase 3 smoke), `eval_run12_iter49_bfull_n1000_bba.log` (Phase 3 headline). Branch `move-4d-stronger-pimc`, commits `ab7ff57` (scout fixture), `b264cce` (sampler wiring), `10d2eba` (DDS wiring).
+
+---
+
+#### Unblock measurement: Windows-native BBA — Original plan (preserved for reference)
 
 **Why now.** Move 4 is exhausted on the obvious-strength axis: 4a closed (no value-aware lever), 4b blocked behind PPO, 4c failed (environmental drift, PPO not recoverable in-place), 4d closed (Info-model HCP signal weaker than uniform). The compounding-ceiling problem from the 4d plan is now load-bearing: the player is at statistical parity (−0.17 IMP) vs *pure-NN BEN*, but pure-NN is not the deployment opponent. Without a measurement against **full-strength BEN** (BBA bidding rollout + BEN-internal PIMC), every future strength experiment is undetectable inside SE 0.18 at n=1000. We've been measuring against the wrong yardstick for six months because the right yardstick was Linux-blocked. That's now the highest-leverage thing to fix.
 
