@@ -1297,6 +1297,7 @@ This is *not* a production direction — it's the prerequisite for treating PPO 
 - ~~**PPO drift bisect**~~: closed by Move 4c — drift is environmental, not code-bisectable.
 - ~~**Full-strength BEN measurement**~~: closed 2026-05-05 — B-full vs `BEN-21GF-ACE.conf` at n=1000 = **−0.83 IMP/deal, 95% CI [−1.24, −0.42], SE 0.21**. BBA bidding-rollout adds ~0.66 IMP over the prior nn_only baseline. See "Unblock measurement: Windows-native BBA" below for the full outcome and the two silent confounds the runbook surfaced.
 - **Stronger PIMC sampler**: BEN's full `sample_cards_auction` (not the rejection-scoring variant we tried in PIMC v2) might recover the 0.1-0.5 IMP originally hoped for. ~2-3 days. Lower priority than 4a because the rejection-scoring evidence suggests the bidding-info mechanism is weak. **Plan below.**
+- **IMP attribution diagnostic**: localize the −0.83 IMP gap into bidding vs declarer-play vs defense vs opening-lead so the next lever decision (env rollback for PPO, deeper search, accept ceiling, …) is data-driven, not guessed. ~1 day before any new strength work. **Plan below — "IMP attribution: localizing the −0.83 IMP gap".**
 
 #### Move 4d — Stronger PIMC sampler — **CLOSED 2026-05-02: Phase 0.3 fired kill criterion**
 
@@ -1411,6 +1412,81 @@ bc loses to uniform on both HCP and shape MAE; bc beats uniform on only 9/20 dea
 - Phase 1 smoke test reveals 32↔52 encoding bugs that cost > 1 extra day: kill.
 
 **Why the pre-flight matters.** The 2-3 day build estimate is dominated by the 32↔52 encoding plumbing and BEN-internal coupling. Phase 0 spends ~1 day to establish whether the destination is worth the trip, given that the prior negative result (PIMC v2 ~0 IMP) is stronger evidence against than the original "0.1-0.5 IMP" estimate is for.
+
+---
+
+#### IMP attribution: localizing the −0.83 IMP gap — **NEXT WORK** (2026-05-05)
+
+**Why now.** The Windows-BBA measurement landed at −0.83 IMP/deal vs full-strength BEN with SE 0.21, in the runbook's middle decision band. The deployment-opponent gap is real, but every closed Move (4a/4b/4c/4d) was closed on its own evidence — none of them produced a verdict on *where the residual loss comes from*. Without that, the next lever decision (env rollback for PPO, deeper card-play search, iterative distill, accept the ceiling, or something else) is guessing. This diagnostic doesn't add strength; it tells us which lever is worth picking up. ~1 day; no new compute beyond a single re-run of the n=1000 eval with per-deal logging.
+
+**The question.** Of the −0.83 IMP/deal we lose to BEN+BBA, how much localizes to:
+- **Bidding** — different contracts reached, controlling for play quality.
+- **Declarer play** — matched contracts, our declarer takes fewer tricks than BEN's declarer.
+- **Defense** — matched contracts, our defenders give up more tricks than BEN's defenders.
+- **Opening lead** — declarer takes more/fewer tricks based on lead choice (subset of declarer/defense, separable only with deeper instrumentation).
+
+If 50%+ concentrates in one cell, the next lever is determined by data. If it spreads evenly, the gap is structural at 10.8M params and the deployment ceiling is real.
+
+**Phase 0 — Pre-flight (1-2h).** Today's `evaluate_vs_ben.py` keeps `nn_ns_scores`, `nn_ns_contracts`, `nn_ew_scores`, `nn_ew_contracts` in memory but writes only the summary to the log (verified at `evaluate_vs_ben.py:207-289`). Per-deal data needed for Phase 1 must be persisted.
+
+Concrete steps:
+1. *(30 min)* Add a `--dump-per-deal PATH.csv` flag to `evaluate_vs_ben.py`. After the eval loop, write one row per deal: `deal_idx, our_ns_contract, our_ns_score, ben_ns_contract, ben_ns_score, imp_paired, par_score (if computed)`. Trick counts are derivable from `(contract, score)` offline via the standard scoring inversion — defer that into the analysis script in Phase 1, not the dump.
+2. *(15 min)* Smoke at `--games 10 --pimc --ben-pimc --seed 42 --ben-conf src/config/BEN-21GF-ACE.conf --dump-per-deal smoke.csv`. Verify 10 rows; spot-check that `imp_paired` derived from the CSV matches the log's mean within rounding.
+3. *(~4h, can be overnight)* Re-run n=1000 with the dump and `--compute-par` enabled. Same seed/conf/checkpoint as the headline run; the IMP mean should reproduce −0.83 ± stochastic noise (~0.05 IMP deal-order-dependent if any non-determinism leaked in, but seed=42 + my recent commits give deterministic re-play).
+
+Decision: only proceed to Phase 1 once the per-deal CSV is in hand.
+
+**Phase 1 — Contract-level attribution (2-3h).** Decompose the −0.83 IMP into matched-contract play and mismatched-contract bid+play.
+
+Build `rlbridge/scripts/imp_attribution.py` that loads the CSV and computes, per deal:
+- `match_contract` = `our_ns_contract == ben_ns_contract` (the deal-pair "reaches the same final contract on the side that opens the bidding").
+- `imp_paired` = (already in CSV)
+- `imp_vs_par_us` = us total − par; `imp_vs_par_ben` = ben total − par. Useful as objective anchor that's neither us nor BEN.
+
+Aggregate:
+- Mean IMP on `match_contract == True` deals: pure-play attribution (declarer + defense at fixed contract).
+- Mean IMP on `match_contract == False` deals: bid+play attribution.
+- Cross-check: weighted sum of the two sub-means equals −0.83 within sample noise.
+
+Subsidiary cuts (each is a small grouped-mean):
+- By contract level (partscore / game / slam): does the gap concentrate at specific stakes?
+- By strain (NT / major / minor): does our card-play break down in particular trump suits?
+- By who declared at each table (we-decl-both / ben-decl-both / mixed): isolates declarer-side vs defense-side weakness.
+
+Output: a single decision-relevant table — `(cell, n_deals, mean_imp, fraction_of_total)` — answering "where does the gap concentrate".
+
+**Phase 2 — Phase-level decomposition (1 day, conditional).** Only run if Phase 1 doesn't decisively localize (no cell holds >40% of the gap).
+
+Add per-trick capture to `Game.play()` so we record `(trick_idx, leader, cards_played, tricks_won_so_far)` per deal. This is a small `Game.play` change plus an artifact dump; ~3-4h to land. Re-run n=1000 (~4h overnight). On matched-contract deals we then compute:
+- Trick differential at trick 1 (opening-lead quality, if leader is the same side at both tables).
+- Cumulative trick differential at trick 5 / trick 9 / trick 13 (declarer play vs defense quality through the hand).
+
+This is only worth the cost if Phase 1 leaves the next lever ambiguous.
+
+**Phase 3 — Manual outlier inspection (half-day, conditional).** Pick the 20 deals with the most negative paired IMP from Phase 1's CSV. Walk through each: auction, opening lead, key declarer/defense decisions. Look for a recurring pattern (e.g. "we mis-double weak twos", "we under-bid 5-card majors after interference", "we don't lead trumps against doubled contracts"). Patterns at this granularity become specific levers without needing a full classifier.
+
+**Decision gate (after Phase 1).**
+- **>50% bidding** (mismatched-contract sub-sample dominates): bidding-side lever. Options: env rollback for PPO (Move 4c follow-up — PPO mostly moves bidding); copy BBA-style rollouts into our bidder; fine-tune the bidder NN on BBA-bidder traces.
+- **>50% declarer play** (matched-contract sub-sample, we-decl-both cell): card-play lever. Options: more PIMC worlds (cheap to test first), deeper rollouts, alpha-zero-style search.
+- **>50% defense** (matched-contract sub-sample, ben-decl-both cell): defense-specific lever. Less explored than declarer; needs signal-discovery work before any concrete lever exists.
+- **>50% opening lead** (only resolvable in Phase 2 since the lead is the first card of declarer-side play): lead-selection lever, often improvable with focused training on the lead model.
+- **Evenly spread (no cell >35%)**: structural at this model size. Document the deployment ceiling. Gap closes only with substantially more model capacity or BEN-internal-style search applied across all phases.
+
+**Kill criteria.**
+- Phase 0 reveals the dump requires a `Game.play()` refactor: defer; build a coarser proxy from the existing log (par-vs-actual deltas only) instead.
+- Phase 1 yields no cell >25% (more uniform than Phase 1's expected resolution): conclude structural, skip Phases 2 and 3.
+- Phase 2 instrumentation needs >2 days: stop, settle for Phase 1 + Phase 3 outlier inspection.
+
+**Risks / known unknowns.**
+- *Bidding vs play is partially confounded.* When contracts differ across tables, the play-quality difference within each contract still affects IMP. Phase 1 attributes it to "bid" because separating cleanly would require simulating "BEN's bidding, our play" or vice versa — out of scope for this diagnostic, but worth flagging in the writeup.
+- *Sampling noise at n=1000 SE=0.21* means cells representing <0.15 IMP of the gap can't be statistically distinguished. With ~10 cells, multiple-testing inflates this further; we report bands not point estimates for small cells.
+- *The 0.66 IMP delta (BBA − nn_only)* is what we know BBA contributes. The residual 0.17 IMP (vs the original Linux nn_only baseline of −0.17) might be play-side, but small enough to be noise — interpret cautiously.
+
+**What this delivers.** A single decision-relevant table that says either "the next strength lever should target X" or "there is no next lever at this model size." Either outcome closes the open question raised by the BBA measurement and lets the next strategy call come from the data.
+
+**Artifacts to land.** `rlbridge/scripts/imp_attribution.py` (analysis), `eval_run12_iter49_bfull_n1000_bba_perdeal.csv` (per-deal dump), evaluator change adding `--dump-per-deal`, and a results block in this file with the decomposition table.
+
+**What this deliberately doesn't do.** Doesn't run new strength experiments. Doesn't change the model or training loop. Doesn't try to build attribution at the per-card level (Phase 2's per-trick is the deepest grain we go, and only conditionally).
 
 ### What stops first
 
