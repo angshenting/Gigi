@@ -227,6 +227,7 @@ def main():
         # Use simple integer-IMP-vs-par via the same compare.get_imps semantics
         # used in evaluate_vs_ben.py (compute_reward returns the IMP value).
         try:
+            sys.path.insert(0, '.')
             sys.path.insert(0, 'src')
             from rlbridge.training.reward import compute_reward
             us_par_imps = [compute_reward(r['our_ns_score'], r['par_score'])[0]

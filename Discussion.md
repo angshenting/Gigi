@@ -1415,7 +1415,68 @@ bc loses to uniform on both HCP and shape MAE; bc beats uniform on only 9/20 dea
 
 ---
 
-#### IMP attribution: localizing the −0.83 IMP gap — **NEXT WORK** (2026-05-05)
+#### IMP attribution: localizing the −0.83 IMP gap — **DONE 2026-05-05: 99.6% of gap is bidding (mismatched contracts), card-play is statistical zero**
+
+**Outcome (2026-05-05).** Re-ran the same n=1000 B-full eval (run12 iter49 vs `BEN-21GF-ACE.conf`, seed=42, `--pimc --ben-pimc`) with `--dump-per-deal` and `--compute-par`: **−0.82 IMP/deal, 95% CI [−1.22, −0.41], SE 0.21**, reproducing the prior headline of −0.83 within stochastic noise. PAR anchor: us **−0.70** vs par, BEN **−0.02** vs par — BEN essentially plays par bridge; the gap is us underperforming par, not BEN exceeding it.
+
+**The decomposition.** Of the −0.82 IMP/deal gap, **99.6% concentrates in the mismatched-contract cell**. Pure card-play (matched-contract sub-sample) is statistical zero.
+
+| cell                  | n    | mean IMP | SE    | fraction of total |
+|---|---|---|---|---|
+| **match contract**    | 284  | **−0.01** | 0.20  | **0.4%**          |
+| **mismatch contract** | 716  | **−1.14** | 0.28  | **99.6%**         |
+
+When we and BEN+BBA reach the same final contract, our card-play (declarer + defense + opening lead, all four phases combined) is indistinguishable from BEN+BBA's at 95% confidence. Cross-check: weighted sum of the two sub-means reconstructs −0.817 = overall −0.817 exactly.
+
+**By contract level (full sample, our-table contract).** Concentrated at high-stakes contracts where bidding mistakes are amplified.
+
+| level     | n   | mean IMP | SE    | fraction |
+|---|---|---|---|---|
+| partscore | 416 | −0.03 | 0.31 | 1.5%   |
+| game      | 543 | −1.08 | 0.28 | 72.0%  |
+| slam      |  40 | −5.50 | 1.44 | 26.9%  |
+
+Slam-level deals are 4% of the sample but carry 27% of the gap.
+
+**By strain (full sample).** Roughly even across major and minor; NT is mildly cleaner.
+
+| strain | n   | mean IMP | SE    | fraction |
+|---|---|---|---|---|
+| NT     | 303 | −0.35 | 0.34 | 13.0%  |
+| major  | 538 | −0.99 | 0.29 | 65.2%  |
+| minor  | 158 | −1.15 | 0.61 | 22.2%  |
+
+**By declarer match (full sample).** For matched contracts the same side declares at both tables by definition, so all 284 matched-contract deals fall into "mixed"; the we-decl-both / ben-decl-both cells are subsets of the mismatched pool.
+
+| cell           | n   | mean IMP | SE    | fraction |
+|---|---|---|---|---|
+| we-decl-both   |  85 | −6.26 | 0.92 | 65.1%  |
+| ben-decl-both  |  98 | +4.79 | 0.86 | −57.4% |
+| mixed          | 816 | −0.93 | 0.19 | 92.7%  |
+
+When we declare at both tables (offensive position both ways but different contracts) we lose massively (−6.26 IMP); when BEN declares at both tables we win +4.79. These cells are sign-opposed and partially cancel — the mixed cell holds 93% of the residual signed gap. The we-decl-both finding hints that when both bidders independently choose to put our side declaring, we end up over- or under-bidding relative to par.
+
+**Decision gate verdict.** The plan's >50% threshold for "the next lever should target X" is exceeded by **>99% bidding**. Card-play (declarer + defense + lead) is statistical zero in the matched-contract sub-sample. **The next strength lever should be on the bidding side.** Concrete options carried forward from the plan:
+
+- environment rollback to unblock PPO (Move 4c follow-up — PPO mostly perturbs bidding policy)
+- copy BBA-style rollouts into our bidder
+- fine-tune the bidder NN on BBA-bidder traces
+
+Phase 2 (per-trick instrumentation) is **not run** — the plan gates Phase 2 on "Phase 1 doesn't decisively localize," and 99.6% in one cell is decisive. Phase 3 (manual outlier inspection) is also unnecessary for the next-lever decision; it could still add color (which sub-aspect of bidding: slam invitation, competitive, doubling, opening?) but is no longer load-bearing.
+
+**Caveats.**
+- "Bidding" is a coarse cell. It bundles opening choice, suit agreement, game-vs-slam invitation, doubling, and competitive auctions. The 99.6% number says the lever is bidding, not which sub-aspect of bidding.
+- The match-contract sub-sample has SE 0.20 — at this resolution we can rule out a card-play gap larger than ~±0.4 IMP. A small play-side gap below that threshold is consistent with the data.
+- The we-decl-both cell (n=85, SE 0.92) is small. The −6.26 mean is clearly negative but the bands are wide; interpret directionally, not point-precise.
+- The headline run reproduced −0.82 vs the prior −0.83. The 0.01 IMP drift is within the per-deal RNG variability of the BEN/BBA stack (different model temp-dir IDs across runs); seed reproducibility on our side is exact.
+
+**What this changes for next work.** The next strategy call now has a directed answer: pursue a bidding-side lever. The two most concrete options are (a) environment rollback for PPO if recoverable, since PPO mostly perturbs bidding, and (b) fine-tuning the bidder NN against BBA-bidder traces — bringing our bidding distribution closer to BBA's at low cost. Either should be evaluated against the same B-full n=1000 yardstick with the −0.82 IMP target.
+
+**Artifacts.** `eval_run12_iter49_bfull_n1000_bba_perdeal.log` (full eval output), `eval_run12_iter49_bfull_n1000_bba_perdeal.csv` (1000 per-deal rows), `imp_attribution_n1000.log` (full decomposition output), `rlbridge/scripts/imp_attribution.py` (analyzer), commit `fc15883`. Branch `move-4d-stronger-pimc`.
+
+---
+
+#### IMP attribution: localizing the −0.83 IMP gap — Original plan (preserved for reference)
 
 **Why now.** The Windows-BBA measurement landed at −0.83 IMP/deal vs full-strength BEN with SE 0.21, in the runbook's middle decision band. The deployment-opponent gap is real, but every closed Move (4a/4b/4c/4d) was closed on its own evidence — none of them produced a verdict on *where the residual loss comes from*. Without that, the next lever decision (env rollback for PPO, deeper card-play search, iterative distill, accept the ceiling, or something else) is guessing. This diagnostic doesn't add strength; it tells us which lever is worth picking up. ~1 day; no new compute beyond a single re-run of the n=1000 eval with per-deal logging.
 
