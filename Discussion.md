@@ -1476,6 +1476,25 @@ Phase 2 (per-trick instrumentation) is **not run** — the plan gates Phase 2 on
 
 ---
 
+#### Next-lever platform decision: WSL for work, Windows only for final eval (2026-05-05)
+
+The IMP-attribution verdict points at a bidding-side lever (PPO env-rollback, BBA-style rollouts in our bidder, or fine-tune bidder NN on BBA-bidder traces). Almost all of that work is Linux/WSL-friendly; Windows is only required at the bookend.
+
+**WSL is fine for:**
+- All three lever options' training and code work — PPO env-rollback exploration, fine-tuning the bidder NN, prototyping rollout logic in Python.
+- Re-running `imp_attribution.py` or any per-deal CSV exploration — pure Python, no DLL deps.
+- Any eval against `nn_only.conf` (no BBA = no Windows requirement).
+
+**Windows is only required for:**
+- The **final B-full eval** of any new lever against the −0.82 IMP yardstick (BBA = `EPBot64.dll`, Windows-only — see `windows_bba_runbook.md`).
+- **Generating BBA-bidder traces** if the chosen lever is "fine-tune bidder NN on BBA traces" — running BBA inference to produce the dataset is one-shot on Windows; the resulting traces are static files, training on them is Linux-fine.
+
+**Workflow.** Pick the lever and do the work in WSL → bundle artifacts (new checkpoint or trace dataset) → boot Windows for the final B-full n=1000 eval against the −0.82 IMP target. PPO env-rollback is the most clearly-WSL-friendly entry point since it doesn't touch BBA at any stage until the final eval.
+
+**Known gotcha.** Commit `b264cce` made `evaluate_vs_ben.py` import `from rlbridge.engine.dds import get_solver` unconditionally at module load. DDS itself runs on Linux (`src/ddsolver/dds.py:49` has the platform branch and `dds.so`/`libdds.so` is shipped), so this should be transparent on WSL — but if you hit an import-side issue, that's the first place to look.
+
+---
+
 #### IMP attribution: localizing the −0.83 IMP gap — Original plan (preserved for reference)
 
 **Why now.** The Windows-BBA measurement landed at −0.83 IMP/deal vs full-strength BEN with SE 0.21, in the runbook's middle decision band. The deployment-opponent gap is real, but every closed Move (4a/4b/4c/4d) was closed on its own evidence — none of them produced a verdict on *where the residual loss comes from*. Without that, the next lever decision (env rollback for PPO, deeper card-play search, iterative distill, accept the ceiling, or something else) is guessing. This diagnostic doesn't add strength; it tells us which lever is worth picking up. ~1 day; no new compute beyond a single re-run of the n=1000 eval with per-deal logging.
