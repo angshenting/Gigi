@@ -87,6 +87,16 @@ deployment opponent and whether any future strength work is detectable.
    underlying exception. Don't proceed past a `FAIL` until it's green —
    each later step compounds on the earlier ones.
 
+   **Known gotcha — EPBot + Windows uptime ≥ 25 days.** If
+   `EPBot DLL loaded; version=...` instead throws
+   `System.OverflowException ... at EPBot64.EPBot.Class_Initialize_Renamed()`,
+   the cause is *Windows uptime*, not the DLL or the install. EPBot64
+   (BBA 8738) calls `CInt(GetTickCount())` during init; `GetTickCount()`
+   returns a `UInt32` that overflows `Int32` after ~24.85 days
+   (2^31 ms). **Fix: reboot Windows.** EPBot then works for the next
+   ~24 days. Worth filing upstream (lorserker/ben) — real fix is
+   `Environment.TickCount64`.
+
 ## Phase 2 — Apples-to-apples baseline (~1h)
 
 This guards against silently measuring on Windows what Linux measured
