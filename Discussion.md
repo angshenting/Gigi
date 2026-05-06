@@ -1495,6 +1495,66 @@ The IMP-attribution verdict points at a bidding-side lever (PPO env-rollback, BB
 
 ---
 
+#### Move 5 — BBA-style bidding rollouts in our bidder — **IN PROGRESS (2026-05-06)**
+
+**Motivation.** IMP attribution (2026-05-05) placed 99.6% of the −0.82 IMP gap in bidding (mismatched contracts). The chosen next lever is Option B: BBA-style rollouts in our bidder — evaluate top candidate bids by simulating the remaining auction on sampled deals and scoring via DDS, without touching BBA (EPBot64.dll) or requiring Windows.
+
+**Design.** `BiddingRolloutAgent` in `rlbridge/search/bidding_rollout.py` wraps NNAgent:
+1. Get top-K candidates from NNAgent softmax.
+2. If top bid ≥ `insta_threshold` (default 0.9), return directly — no rollout.
+3. Sample N=20 random complete deals (our 13-card hand fixed, 39 others uniform).
+4. For each candidate bid × each world: roll auction to completion using BEN's `bidder_model` / `opponent_model` (mirrors `botbidder.py:bidding_rollout`, `use_bba_rollout=False` branch).
+5. Score each world's contract via DDS (double-dummy tricks → IMP-point score from our side's perspective).
+6. Return candidate with highest mean expected score.
+
+**Key design choice**: BEN's NNs roll forward (not ours), so rollout contracts are drawn from a distribution close to what full-strength BEN reaches — the DDS signal points "toward BEN" rather than "toward self-consistency". Uniform world sampling (not Info-model): Info-model was worse than uniform (Move 4d), and bidding rollouts need correct ranking, not realistic hands.
+
+**Eval flags added to `evaluate_vs_ben.py`:**
+- `--bid-rollout`: enable rollout wrapper on our bidder
+- `--bid-rollout-worlds N` (default 20): worlds per rollout
+- `--bid-rollout-candidates K` (default 2): top-K bids to evaluate
+- `--bid-rollout-threshold T` (default 0.9): skip rollout if top bid softmax ≥ T
+
+**Smoke test (10 deals, 5 worlds, threshold=0.9, pimc):** 2.3s/deal, ran without errors.
+
+**Phase 1 — n=200 Linux validation (vs `nn_only.conf`): DONE 2026-05-06**
+
+Two bugs found and fixed before Phase 1 produced a valid result:
+1. All rollouts failed silently — exception caught but message empty. Added traceback logging to surface root cause.
+2. **Root bug:** `binary.get_auction_binary_sampling` requires hand in BEN's bidding format (`n_cards_bidding=24` for 21GF configs), not card32 (32 slots). Initial code used `hand52_to_hand32` → assertion error. Fix: `_cards52_to_bid_hand(cards, n_cards_bidding)` using `deck52.card32to24` for 24-card encoding.
+3. Fallback logic bug: when all rollouts fail, second candidate was incorrectly set as best_action. Fix: use `continue` in exception handler, keep `candidates[0][0]` as default.
+
+After fix: 59 rollouts across 20 deals, **50.8% flip rate** — rollout is genuinely changing bid decisions.
+
+**Phase 1 results (n=200, seed=42, `--pimc --bid-rollout`, vs `nn_only.conf`):**
+- With rollout: **+5.12 IMP/deal** [+4.28, +5.96], SE=0.43, 7.0s/deal
+- Pimc-only baseline (same seed, no rollout): +4.75 [+3.96, +5.55], SE=0.40
+- Delta: **+0.37 IMP/deal**, CIs overlap — directionally positive, not conclusive at n=200
+- Timing overhead: 2.6 s/deal (no rollout) → 7.0 s/deal (with rollout), 2.7× slower
+
+**Verdict:** Direction positive; rollout demonstrably changes decisions. Proceed to Phase 2 per the plan's "directional improvement" gate. The real signal comes from B-full vs BEN+BBA where bidding differences are amplified by stronger card-play on BEN's side.
+
+**Phase 2 — Final B-full eval (Windows, vs `BEN-21GF-ACE.conf`):** **PENDING — next Windows session.**
+```
+python -m rlbridge.scripts.evaluate_vs_ben \
+    --checkpoint checkpoints_run12/model_iter_000049.pt \
+    --games 1000 --pimc --bid-rollout --bid-rollout-worlds 20 \
+    --bid-rollout-candidates 2 --bid-rollout-threshold 0.9 \
+    --ben-conf src/config/BEN-21GF-ACE.conf --ben-pimc \
+    --seed 42 > eval_run12_iter49_bid_rollout_bfull_n1000.log 2>&1
+```
+Expected wall-clock: ~2-3h (7s/deal × 1000 × 2 tables). Target: beat −0.82 IMP/deal (the B-full baseline). Detection at SE≈0.21: any improvement ≥ 0.4 IMP will be visible.
+
+**Kill criteria:**
+- Phase 1 ≥ 0 IMP: ✓ met (+0.37 directional), proceed to Phase 2.
+- Phase 2 better than −0.82 IMP by ≥ 1 SE (i.e. ≤ −0.61): real deployment improvement, document and deploy.
+- Phase 2 within noise of −0.82 IMP: rollout not adding value in the full-strength regime despite changing bids. Close branch, document.
+- Phase 2 more negative than −1.0 IMP: rollout is hurting against BEN+BBA; investigate whether rollout bids systematically differ from BBA bids in a detrimental direction.
+
+**Artifacts.** `rlbridge/search/bidding_rollout.py` (BiddingRolloutAgent). `eval_run12_iter49_bid_rollout_n200_v2.log` (Phase 1). Commit `98759b2`.
+
+---
+
 #### IMP attribution: localizing the −0.83 IMP gap — Original plan (preserved for reference)
 
 **Why now.** The Windows-BBA measurement landed at −0.83 IMP/deal vs full-strength BEN with SE 0.21, in the runbook's middle decision band. The deployment-opponent gap is real, but every closed Move (4a/4b/4c/4d) was closed on its own evidence — none of them produced a verdict on *where the residual loss comes from*. Without that, the next lever decision (env rollback for PPO, deeper card-play search, iterative distill, accept the ceiling, or something else) is guessing. This diagnostic doesn't add strength; it tells us which lever is worth picking up. ~1 day; no new compute beyond a single re-run of the n=1000 eval with per-deal logging.
