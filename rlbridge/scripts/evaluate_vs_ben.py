@@ -81,6 +81,16 @@ def parse_args():
                         help='If set, write per-deal CSV (deal_idx, our_ns_contract, '
                              'our_ns_score, ben_ns_contract, ben_ns_score, imp_paired, '
                              'par_score) to this path after the eval loop.')
+    parser.add_argument('--bid-rollout', action='store_true',
+                        help='Wrap our NNAgent with BiddingRolloutAgent: for each bid '
+                             'decision evaluate top candidates via BEN-NN rollout + DDS '
+                             'scoring (BBA-style rollouts in our bidder, Linux-safe).')
+    parser.add_argument('--bid-rollout-worlds', type=int, default=20,
+                        help='Number of random deal samples per bidding rollout (default 20).')
+    parser.add_argument('--bid-rollout-candidates', type=int, default=2,
+                        help='Top-K candidate bids to evaluate per rollout (default 2).')
+    parser.add_argument('--bid-rollout-threshold', type=float, default=0.9,
+                        help='Skip rollout when top bid softmax >= this value (default 0.9).')
     return parser.parse_args()
 
 
@@ -171,14 +181,29 @@ def main():
     us_sampler = 'bidding_consistent' if args.pimc_use_bidding else 'uniform'
     ben_sampler = 'bidding_consistent' if args.ben_pimc_use_bidding else 'uniform'
 
+    from rlbridge.engine.dds import get_solver as _get_dds_solver
+    ben_dds = _get_dds_solver()
+
     def make_us(seat_salt: int):
         nn = NNAgent(our_model, our_config, temperature=args.temperature,
                      device=args.device)
+        bid_agent = nn
+        if args.bid_rollout:
+            from rlbridge.search.bidding_rollout import BiddingRolloutAgent
+            bid_agent = BiddingRolloutAgent(
+                bid_agent=nn,
+                ben_models=ben_models,
+                ddsolver=ben_dds,
+                n_worlds=args.bid_rollout_worlds,
+                n_candidates=args.bid_rollout_candidates,
+                insta_threshold=args.bid_rollout_threshold,
+                rng=np.random.RandomState(args.seed + 3000 + seat_salt),
+            )
         if not args.pimc:
-            return nn
+            return bid_agent
         from rlbridge.search.pimc import PimcAgent
         return PimcAgent(
-            bid_agent=nn,
+            bid_agent=bid_agent,
             n_worlds=args.pimc_worlds,
             rng=np.random.RandomState(args.seed + 1000 + seat_salt),
             sampler=us_sampler,
@@ -188,9 +213,6 @@ def main():
             prior_weight=args.pimc_prior_weight,
             prior_temperature=args.pimc_prior_temperature,
         )
-
-    from rlbridge.engine.dds import get_solver as _get_dds_solver
-    ben_dds = _get_dds_solver()
 
     def make_ben(deal, seat_salt: int):
         ben = BenAgent(ben_models, deal,
