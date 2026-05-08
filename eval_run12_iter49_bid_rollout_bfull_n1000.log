@@ -1,0 +1,1277 @@
+2026-05-07 23:33:04,360 INFO: Loading BEN models from src/config/BEN-21GF-ACE.conf
+2026-05-07 23:33:08.766132: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-07 23:33:16.403626: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-07 23:33:31,306 INFO: Checking preferred drives for temporary storage: ['D', 'F', 'C']
+2026-05-07 23:33:31,306 INFO: Drive D: Found. Free space: 753.47 GB
+2026-05-07 23:33:31,306 INFO: Drive F: Not found.
+2026-05-07 23:33:31,306 INFO: Drive C: Found. Free space: 485.47 GB
+2026-05-07 23:33:31,306 INFO: Selected Drive D: as the base for temporary files (753.47 GB free). Path: D:\BEN_model_temp_storage
+2026-05-07 23:33:31,307 INFO: Copying 'BEN-21GF-8730_2025-04-18-E30.keras' to temporary location: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_41384_d0ujeo5g
+2026-05-07 23:33:31,360 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_41384_d0ujeo5g\BEN-21GF-8730_2025-04-18-E30.keras
+2026-05-07 23:33:31.542243: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-05-07 23:33:32,604 INFO: Copying 'BEN-21GF-8730_2025-04-18-E30.keras' to temporary location: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_41384_ane2kgyn
+2026-05-07 23:33:32,606 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_41384_ane2kgyn\BEN-21GF-8730_2025-04-18-E30.keras
+2026-05-07 23:33:32,695 INFO: Copying 'Contract_2024-12-09-E50.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Contract_2024_12_09_E50_keras_41384_be82vz_n
+2026-05-07 23:33:32,712 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Contract_2024_12_09_E50_keras_41384_be82vz_n\Contract_2024-12-09-E50.keras
+2026-05-07 23:33:32,743 INFO: Copying 'Tricks_2024-12-09-E50.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Tricks_2024_12_09_E50_keras_41384_67r9dbgb
+2026-05-07 23:33:32,754 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Tricks_2024_12_09_E50_keras_41384_67r9dbgb\Tricks_2024-12-09-E50.keras
+2026-05-07 23:33:32,782 INFO: Copying 'BEN-21GF-Info-8730_2025-04-18-E30.keras' to temporary location: D:\BEN_model_temp_storage\isolated_BEN_21GF_Info_8730_2025_04_18_E30_keras_41384_8183dnr7
+2026-05-07 23:33:32,822 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_BEN_21GF_Info_8730_2025_04_18_E30_keras_41384_8183dnr7\BEN-21GF-Info-8730_2025-04-18-E30.keras
+2026-05-07 23:33:32,899 INFO: Copying 'Lead-Suit_2024-11-04-E200.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Lead_Suit_2024_11_04_E200_keras_41384_s8ty3gb_
+2026-05-07 23:33:32,946 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Lead_Suit_2024_11_04_E200_keras_41384_s8ty3gb_\Lead-Suit_2024-11-04-E200.keras
+2026-05-07 23:33:32,996 INFO: Copying 'Lead-NT_2024-11-04-E200.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Lead_NT_2024_11_04_E200_keras_41384_zp7085qr
+2026-05-07 23:33:33,045 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Lead_NT_2024_11_04_E200_keras_41384_zp7085qr\Lead-NT_2024-11-04-E200.keras
+2026-05-07 23:33:33,090 INFO: Copying 'SD_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_SD_2024_07_08_E20_keras_41384_c2tklnzf
+2026-05-07 23:33:33,156 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_SD_2024_07_08_E20_keras_41384_c2tklnzf\SD_2024-07-08-E20.keras
+2026-05-07 23:33:33,208 INFO: Copying 'RPDD_2024-07-08-E02.keras' to temporary location: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_41384_yaq7b4qc
+2026-05-07 23:33:33,270 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_41384_yaq7b4qc\RPDD_2024-07-08-E02.keras
+2026-05-07 23:33:33,317 INFO: Copying 'lefty_nt_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_lefty_nt_2024_07_08_E20_keras_41384_166jlw7f
+2026-05-07 23:33:33,374 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_lefty_nt_2024_07_08_E20_keras_41384_166jlw7f\lefty_nt_2024-07-08-E20.keras
+2026-05-07 23:33:33,419 INFO: Copying 'dummy_nt_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_dummy_nt_2024_07_08_E20_keras_41384_867_0l03
+2026-05-07 23:33:33,475 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_dummy_nt_2024_07_08_E20_keras_41384_867_0l03\dummy_nt_2024-07-08-E20.keras
+2026-05-07 23:33:33,530 INFO: Copying 'righty_nt_2024-07-16-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_righty_nt_2024_07_16_E20_keras_41384_jsfr9iqp
+2026-05-07 23:33:33,587 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_righty_nt_2024_07_16_E20_keras_41384_jsfr9iqp\righty_nt_2024-07-16-E20.keras
+2026-05-07 23:33:33,627 INFO: Copying 'decl_nt_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_decl_nt_2024_07_08_E20_keras_41384_q2io9kvn
+2026-05-07 23:33:33,680 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_decl_nt_2024_07_08_E20_keras_41384_q2io9kvn\decl_nt_2024-07-08-E20.keras
+2026-05-07 23:33:33,720 INFO: Copying 'lefty_suit_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_lefty_suit_2024_07_08_E20_keras_41384_3qiubcrt
+2026-05-07 23:33:33,779 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_lefty_suit_2024_07_08_E20_keras_41384_3qiubcrt\lefty_suit_2024-07-08-E20.keras
+2026-05-07 23:33:33,838 INFO: Copying 'dummy_suit_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_dummy_suit_2024_07_08_E20_keras_41384_atbag6sj
+2026-05-07 23:33:33,896 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_dummy_suit_2024_07_08_E20_keras_41384_atbag6sj\dummy_suit_2024-07-08-E20.keras
+2026-05-07 23:33:33,936 INFO: Copying 'righty_suit_2024-07-16-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_righty_suit_2024_07_16_E20_keras_41384_gjjkuuhn
+2026-05-07 23:33:33,993 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_righty_suit_2024_07_16_E20_keras_41384_gjjkuuhn\righty_suit_2024-07-16-E20.keras
+2026-05-07 23:33:34,036 INFO: Copying 'decl_suit_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_decl_suit_2024_07_08_E20_keras_41384_db6mzvf6
+2026-05-07 23:33:34,097 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_decl_suit_2024_07_08_E20_keras_41384_db6mzvf6\decl_suit_2024-07-08-E20.keras
+2026-05-07 23:33:34,138 INFO: Loading our model from checkpoints_run12/model_iter_000049.pt
+D:\dev\gigi\rlbridge\model\network.py:48: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer = nn.TransformerEncoder(
+2026-05-07 23:33:35,332 INFO: Migration: card_head \u2192 card_out
+2026-05-07 23:33:35,332 INFO: Migration: broadcasting card_out to 8 card_heads
+D:\dev\gigi\.venv\Lib\site-packages\torch\nn\modules\transformer.py:431: UserWarning: Support for mismatched src_key_padding_mask and mask is deprecated. Use same type for both instead.
+  src_key_padding_mask = F._canonical_mask(
+2026-05-07 23:33:37.325181: E tensorflow/core/util/util.cc:131] oneDNN supports DT_HALF only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+Quality 0.07 to low for auction ['PASS', 'PASS', 'PASS', '1N', '2S', 'X', 'PASS', '3C', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', 'PASS', 'PASS', '1N', '2S', 'X', 'PASS', '3C', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S']
+Quality 0.05 to low for auction ['PASS', 'PASS', 'PASS', '1N', '2S', 'X', 'PASS', '3C', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', 'PASS', 'PASS', '1N', '2S', 'X', 'PASS', '3C', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS']
+Quality 0.38 to low for auction ['PASS', 'PASS', 'PASS', '1N', '2S', 'X', 'PASS', '3C', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 20000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', 'PASS', 'PASS', '1N', '2S', 'X', 'PASS', '3C', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H']
+Quality 0.31 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', '1S', '2D', 'PASS', '3D', '3H', 'PASS', '3S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H'] - Samplings: 20000 max 20000
+Quality 0.32 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality 0.16 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality 0.38 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C'] - Samplings: 32000 max 30000
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H', 'PASS', '5S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H', 'PASS', '5S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H', 'PASS', '5S', 'PASS', '6N'] - Samplings: 50000 max 45000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H', 'PASS', '5S', 'PASS', '6N'] - Samplings: 50000 max 45000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H', 'PASS', '5S', 'PASS', '6N', 'PASS', 'PASS'] - Samplings: 50000 max 45000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H', 'PASS', '5S', 'PASS', '6N', 'PASS', 'PASS'] - Samplings: 50000 max 45000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H', 'PASS', '5S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C', 'PASS', '5H', 'PASS', '5S'] - Samplings: 32000 max 30000
+Quality 0.29 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5C'] - Samplings: 32000 max 30000
+Quality 0.07 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 26000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+2026-05-07 23:37:59,573 INFO: [10/1000] 264s elapsed, 26.4s/deal
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality 0.39 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', 'PASS', 'X', '1H', 'X', 'PASS', '2S', 'PASS'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', 'PASS', 'X', '1H', 'X', 'PASS', '2S', 'PASS']
+2026-05-07 23:40:46,367 INFO: [20/1000] 431s elapsed, 21.5s/deal
+2026-05-07 23:43:29,424 INFO: [30/1000] 594s elapsed, 19.8s/deal
+Quality 0.32 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1S', '1N', '2C', 'PASS', '2S', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality 0.39 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', '1S', 'X', 'XX', '2H', '2S', 'PASS', '3S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', '1S', 'X', 'XX', '2H', '2S', 'PASS', '3S', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.20 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N'] - Samplings: 20000 max 20000
+2026-05-07 23:46:07,926 INFO: [40/1000] 752s elapsed, 18.8s/deal
+No samples found for auction ['1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+2026-05-07 23:49:29,869 INFO: [50/1000] 954s elapsed, 19.1s/deal
+Quality 0.30 to low for auction ['PAD_START', 'PASS', 'PASS', '1D', 'X', '1H', 'X', '2H', 'X', 'PASS', '2S', '3H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1D', 'X', '1H', 'X', '2H', 'X', 'PASS', '2S', '3H', 'PASS']
+Quality 0.36 to low for auction ['PAD_START', 'PASS', 'PASS', '1D', 'X', '1H', 'X', '2H', 'X', 'PASS', '2S', '3H', 'PASS', '4H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1D', 'X', '1H', 'X', '2H', 'X', 'PASS', '2S', '3H', 'PASS', '4H', 'PASS']
+Quality 0.13 to low for auction ['PAD_START', 'PASS', '1S', 'X', 'XX', '2H', 'PASS', '3D', 'PASS'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1S', 'X', 'XX', '2H', 'PASS', '3D', 'PASS']
+2026-05-07 23:52:58,322 INFO: [60/1000] 1163s elapsed, 19.4s/deal
+Quality 0.38 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2D', 'PASS', '2H', 'PASS', '2S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+2026-05-07 23:56:32,082 INFO: [70/1000] 1376s elapsed, 19.7s/deal
+Quality 0.39 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', '1N', 'PASS', '2D', '2S', '3H', '3S', 'PASS', 'PASS', '4H', 'PASS', 'PASS', '4S', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.30 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '2S', 'X', '4D', '4H', '4S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', '1D', 'PASS', '1S', 'PASS', '2S', 'X', '4D', '4H', '4S']
+Quality 0.21 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '2S', 'X', '4D', '4H', '4S', '5H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', '1D', 'PASS', '1S', 'PASS', '2S', 'X', '4D', '4H', '4S', '5H', 'PASS']
+Quality 0.27 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '2S', 'X', '4D', '4H', '4S', '5H', 'PASS', 'PASS', 'X'] - Samplings: 32000 max 30000
+Skipping their doubles
+Quality 0.18 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '2S', 'X', '4D', '4H', '4S', '5H', 'PASS', 'PASS', 'X', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+2026-05-08 00:00:57,558 INFO: [80/1000] 1642s elapsed, 20.5s/deal
+Quality 0.21 to low for auction ['PASS', '1H', '2C', '2N', 'PASS', '3H', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality 0.17 to low for auction ['PASS', '1H', '2C', '2N', 'PASS', '3H', 'PASS', 'PASS', '4C', 'PASS'] - Samplings: 20000 max 20000
+Quality 0.31 to low for auction ['PAD_START', 'PASS', '1C', 'PASS', '1H', 'PASS', '1S', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality 0.25 to low for auction ['PAD_START', 'PASS', '1C', 'PASS', '1H', 'PASS', '1S', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality 0.23 to low for auction ['PAD_START', 'PASS', '1C', 'PASS', '1H', 'PASS', '1S', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+2026-05-08 00:04:32,455 INFO: [90/1000] 1857s elapsed, 20.6s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D', 'PASS', '5H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D', 'PASS', '5H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S'] - Samplings: 20000 max 20000
+Quality 0.21 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1D', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 00:08:26,622 INFO: [100/1000] 2091s elapsed, 20.9s/deal
+Quality 0.35 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1C', 'PASS', '1D', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'PASS', '2N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2C', 'PASS', '2D', 'PASS', '3D', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '6N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2C', 'PASS', '2D', 'PASS', '3D', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '6N'] - Samplings: 32000 max 30000
+2026-05-08 00:12:04,529 INFO: [110/1000] 2309s elapsed, 21.0s/deal
+Quality 0.31 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1D', 'PASS', '1S', 'PASS', '2C', 'X', '2H'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1D', 'PASS', '1S', 'PASS', '2C', 'X', '2H']
+Quality 0.22 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1D', 'PASS', '1S', 'PASS', '2C', 'X', '2H', 'PASS', '2S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1D', 'PASS', '1S', 'PASS', '2C', 'X', '2H', 'PASS', '2S', 'PASS', 'PASS']
+Quality 0.08 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1D', 'PASS', '1S', 'PASS', '2C', 'X', '2H', 'PASS', '2S', 'PASS', 'PASS', '3H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1D', 'PASS', '1S', 'PASS', '2C', 'X', '2H', 'PASS', '2S', 'PASS', 'PASS', '3H', 'PASS']
+Quality 0.36 to low for auction ['PAD_START', '1H', 'PASS', '2H', '2S', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality 0.34 to low for auction ['PAD_START', '1H', 'PASS', '1N', '2H', '4H', '4S', '4N', 'PASS', '5H'] - Samplings: 32000 max 30000
+Quality 0.32 to low for auction ['PAD_START', '1H', 'PASS', '1N', '2H', '4H', '4S', '4N', 'PASS', '5H', 'PASS', '6H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.27 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', '1D', 'X', 'PASS', '2C', '2D', '3C', 'PASS', '4C', 'PASS', '4S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', '1D', 'X', 'PASS', '2C', '2D', '3C', 'PASS', '4C', 'PASS', '4S']
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', '1D', 'X', 'PASS', '2C', '2D', '3C', 'PASS', '4C', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', '1D', 'X', 'PASS', '2C', '2D', '3C', 'PASS', '4C', 'PASS', '4S', 'PASS', 'PASS']
+2026-05-08 00:15:59,982 INFO: [120/1000] 2544s elapsed, 21.2s/deal
+Quality 0.22 to low for auction ['PAD_START', 'PASS', 'PASS', '1D', '1S', 'PASS', 'PASS', 'X', 'XX', '2C', 'X', 'PASS', 'PASS', '2S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1D', '1S', 'PASS', 'PASS', 'X', 'XX', '2C', 'X', 'PASS', 'PASS', '2S']
+Quality 0.25 to low for auction ['PAD_START', 'PASS', 'PASS', '1D', '1S', 'PASS', 'PASS', 'X', 'XX', '2C', 'X', 'PASS', 'PASS', '2S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1D', '1S', 'PASS', 'PASS', 'X', 'XX', '2C', 'X', 'PASS', 'PASS', '2S', 'PASS', 'PASS']
+Quality 0.09 to low for auction ['PAD_START', 'PASS', 'PASS', '1D', '1S', 'PASS', 'PASS', 'X', 'XX', '2C', 'X', 'PASS', 'PASS', '2S', 'PASS', 'PASS', '2N', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1D', '1S', 'PASS', 'PASS', 'X', 'XX', '2C', 'X', 'PASS', 'PASS', '2S', 'PASS', 'PASS', '2N', 'PASS']
+Quality 0.23 to low for auction ['PAD_START', 'PASS', 'PASS', '1D', '1S', 'PASS', 'PASS', 'X', 'XX', '2C', 'X', 'PASS', 'PASS', '2S', 'PASS', 'PASS', '2N', 'PASS', '3S', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1D', '1S', 'PASS', 'PASS', 'X', 'XX', '2C', 'X', 'PASS', 'PASS', '2S', 'PASS', 'PASS', '2N', 'PASS', '3S', 'PASS']
+2026-05-08 00:19:53,461 INFO: [130/1000] 2778s elapsed, 21.4s/deal
+Quality 0.37 to low for auction ['1C', '1S', '2C', '3C', 'X', 'PASS', '3H', '3S', '4C'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1C', '1S', '2C', '3C', 'X', 'PASS', '3H', '3S', '4C']
+Quality 0.28 to low for auction ['1C', '1S', '2C', '3C', 'X', 'PASS', '3H', '3S', '4C', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1C', '1S', '2C', '3C', 'X', 'PASS', '3H', '3S', '4C', 'PASS', 'PASS']
+2026-05-08 00:23:20,916 INFO: [140/1000] 2985s elapsed, 21.3s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1C', '4S', 'X', '5D'] - Samplings: 20000 max 20000
+Quality 0.32 to low for auction ['1C', '1D', '1H', 'PASS', '1S', '2D', 'X', 'PASS', '2S', 'PASS', '3C', '3D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1C', '1D', '1H', 'PASS', '1S', '2D', 'X', 'PASS', '2S', 'PASS', '3C', '3D', 'PASS']
+2026-05-08 00:26:11,606 INFO: [150/1000] 3156s elapsed, 21.0s/deal
+Quality 0.14 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+Quality 0.29 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H'] - Samplings: 20000 max 20000
+No samples found for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+Quality 0.33 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H'] - Samplings: 20000 max 20000
+No samples found for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S', 'PASS', 'PASS', 'X', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S', 'PASS', 'PASS', 'X', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+No samples found for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality 0.20 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+2026-05-08 00:29:25,418 INFO: [160/1000] 3350s elapsed, 20.9s/deal
+Quality 0.28 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '2D', 'PASS', 'PASS', '2S', '3D', '4C', '4D'] - Samplings: 32000 max 30000
+Quality 0.36 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '2D', 'PASS', 'PASS', '2S', '3D', '4C', '4D', '5C', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 00:32:57,615 INFO: [170/1000] 3562s elapsed, 21.0s/deal
+Quality 0.32 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'X', 'XX', '1S', '2C', 'PASS', '3C', '3S', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'X', 'XX', '1S', '2C', 'PASS', '3C', '3S', 'PASS']
+Quality 0.36 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', '1D', '1S', '2H', 'X', 'PASS', '2S', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', '1D', '1S', '2H', 'X', 'PASS', '2S', 'PASS', '3N', 'PASS', 'PASS']
+Quality 0.35 to low for auction ['1D', 'PASS', '1S', 'PASS', '2S', 'PASS', '2N', 'PASS', '3D', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 00:36:33,687 INFO: [180/1000] 3778s elapsed, 21.0s/deal
+Quality 0.27 to low for auction ['PAD_START', '1D', '1S', 'PASS', '1N', '2D', 'X', '3D', '3S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', '1D', '1S', 'PASS', '1N', '2D', 'X', '3D', '3S']
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1S', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+Quality 0.16 to low for auction ['PASS', '1H', 'X', '2H', 'PASS', 'PASS', 'X', 'PASS', '2S', 'PASS', '3S', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', '1H', 'X', '2H', 'PASS', 'PASS', 'X', 'PASS', '2S', 'PASS', '3S', 'PASS']
+2026-05-08 00:39:10,253 INFO: [190/1000] 3935s elapsed, 20.7s/deal
+Quality 0.15 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2N', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', 'PASS', '1H', 'PASS', '1N', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', 'PASS', '1H', 'PASS', '1N', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+2026-05-08 00:41:53,729 INFO: [200/1000] 4098s elapsed, 20.5s/deal
+Quality 0.24 to low for auction ['1D', '1S', '2D', 'X', 'PASS', '2H', '4D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1D', '1S', '2D', 'X', 'PASS', '2H', '4D', 'PASS']
+Quality 0.35 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1H', '1N', 'X', '3S', '4H', '4S', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1H', '1N', 'X', '3S', '4H', '4S', 'PASS']
+2026-05-08 00:44:48,394 INFO: [210/1000] 4273s elapsed, 20.3s/deal
+Quality 0.36 to low for auction ['PASS', 'PASS', 'PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2D', 'PASS', '2S', 'PASS', '3S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.38 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1H', 'PASS', '1S', 'PASS', '2H', 'PASS', '2S', 'PASS', '3D'] - Samplings: 20000 max 20000
+2026-05-08 00:47:27,003 INFO: [220/1000] 4431s elapsed, 20.1s/deal
+Quality 0.38 to low for auction ['1C', '1N', 'X', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1C', '1N', 'X', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS']
+No samples found for auction ['PASS', '1D', 'X', '1S', 'X', 'XX', '2H', 'PASS', 'PASS', 'X', 'PASS', '3D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1D', 'X', '1S', 'X', 'XX', '2H', 'PASS', 'PASS', 'X', 'PASS', '3D'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', '1D', 'X', '1S', 'X', 'XX', '2H', 'PASS', 'PASS', 'X', 'PASS', '3D']
+Quality 0.05 to low for auction ['PASS', '1D', 'X', '1S', 'X', 'XX', '2H', 'PASS', 'PASS', 'X', 'PASS', '3D', '3H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', '1D', 'X', '1S', 'X', 'XX', '2H', 'PASS', 'PASS', 'X', 'PASS', '3D', '3H', 'PASS']
+No samples found for auction ['PAD_START', '1C', 'X', '1D', 'X', '1H', '1S', 'PASS', '1N', 'PASS', '2C'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1C', 'X', '1D', 'X', '1H', '1S', 'PASS', '1N', 'PASS', '2C'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', '1C', 'X', '1D', 'X', '1H', '1S', 'PASS', '1N', 'PASS', '2C']
+Quality 0.12 to low for auction ['PAD_START', '1C', 'X', '1D', 'X', '1H', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', '1C', 'X', '1D', 'X', '1H', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S']
+No samples found for auction ['PAD_START', '1C', 'X', '1D', 'X', '1H', '1S', 'PASS', '1N', 'PASS', '2C'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1C', 'X', '1D', 'X', '1H', '1S', 'PASS', '1N', 'PASS', '2C'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', '1C', 'X', '1D', 'X', '1H', '1S', 'PASS', '1N', 'PASS', '2C']
+Quality 0.15 to low for auction ['PAD_START', '1C', 'X', 'XX', '1S', '2H', 'PASS', '3C', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', '1C', 'X', 'XX', '1S', '2H', 'PASS', '3C', 'PASS', '3N', 'PASS', 'PASS']
+2026-05-08 00:50:30,411 INFO: [230/1000] 4615s elapsed, 20.1s/deal
+Quality 0.37 to low for auction ['1H', 'PASS', '1S', '1N', '2D', 'PASS', '2H', 'PASS', '3D'] - Samplings: 32000 max 30000
+Quality 0.33 to low for auction ['1H', 'PASS', '1S', '1N', '2D', 'PASS', '2H', 'PASS', '3D', 'PASS', '3S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality 0.34 to low for auction ['1H', 'PASS', '1S', '1N', '2D', 'PASS', '2H', 'PASS', '3D', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality 0.32 to low for auction ['PASS', '1D', 'PASS', '1H', 'PASS', '1S', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 00:53:37,050 INFO: [240/1000] 4801s elapsed, 20.0s/deal
+Quality 0.20 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', '1S', 'PASS', '1N', '2H', '2S', 'PASS', 'PASS', '3D', '4S', 'PASS', 'PASS', '5D', 'X'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', '1S', 'PASS', '1N', '2H', '2S', 'PASS', 'PASS', '3D', '4S', 'PASS', 'PASS', '5D', 'PASS']
+Quality 0.19 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', '1S', 'PASS', '1N', '2H', '2S', 'PASS', 'PASS', '3D', '4S', 'PASS', 'PASS', '5D', 'PASS'] - Samplings: 20000 max 30000
+2026-05-08 00:56:48,451 INFO: [250/1000] 4993s elapsed, 20.0s/deal
+Quality 0.39 to low for auction ['PASS', '1C', 'PASS', '1D', 'PASS', '1S', '2C', 'X', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', '1C', 'PASS', '1D', 'PASS', '1S', '2C', 'X', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', 'PASS']
+2026-05-08 01:00:00,069 INFO: [260/1000] 5184s elapsed, 19.9s/deal
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality 0.04 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+No samples found for auction ['PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '5D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '5D'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '5D', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '5D', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1S', 'PASS', '2D', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', '1S', 'PASS', '2D', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 20000 max 20000
+Quality 0.27 to low for auction ['PAD_START', '1S', 'PASS', '2D', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1S', 'PASS', '2D', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1S', 'PASS', '2D', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1S', 'PASS', '2D', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', '1S', 'PASS', '2D', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 20000 max 20000
+Quality 0.35 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1H', '2D', 'X', '3D', '3S', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1H', '2D', 'X', '3D', '3S', 'PASS', 'PASS']
+Quality 0.34 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1H', '2D', 'X', '3D', '3S', 'PASS', 'PASS', '4D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1H', '2D', 'X', '3D', '3S', 'PASS', 'PASS', '4D', 'PASS']
+2026-05-08 01:03:40,728 INFO: [270/1000] 5405s elapsed, 20.0s/deal
+Quality 0.38 to low for auction ['PAD_START', '1S', '2H', '4H', 'PASS', '5H', 'PASS', '6C', 'PASS', '6S', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.33 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '2D', 'PASS', 'PASS', 'X', 'PASS', '3C', '3D', 'PASS', 'PASS', '4C', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '2D', 'PASS', 'PASS', 'X', 'PASS', '3C', '3D', 'PASS', 'PASS', '4C', 'PASS', 'PASS']
+Quality 0.23 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '1N', 'X', 'PASS', '2D', 'PASS', '2S', '3C', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '1N', 'X', 'PASS', '2D', 'PASS', '2S', '3C', 'PASS']
+Quality 0.24 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '1N', 'X', 'PASS', '2D', 'PASS', '2S', '3C', 'PASS', '3D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '1N', 'X', 'PASS', '2D', 'PASS', '2S', '3C', 'PASS', '3D', 'PASS']
+Quality 0.21 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '1N', 'X', 'PASS', '2D', 'PASS', '2S', '3C', 'PASS', '3D', 'PASS', '3S', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '1N', 'X', 'PASS', '2D', 'PASS', '2S', '3C', 'PASS', '3D', 'PASS', '3S', 'PASS']
+Quality 0.25 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '1N', 'X', 'PASS', '2D', 'PASS', '2S', '3C', 'PASS', '3D', 'PASS', '3S', 'PASS', '3N', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '1N', 'X', 'PASS', '2D', 'PASS', '2S', '3C', 'PASS', '3D', 'PASS', '3S', 'PASS', '3N', 'PASS']
+2026-05-08 01:07:35,125 INFO: [280/1000] 5640s elapsed, 20.1s/deal
+2026-05-08 01:09:37,613 INFO: [290/1000] 5762s elapsed, 19.9s/deal
+Quality 0.22 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', '3H', '4C', '4H', '5C', 'PASS', '6C', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.31 to low for auction ['1C', '1S', '2D', 'PASS', '2H', 'PASS', '3D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H', 'PASS', '6D'] - Samplings: 32000 max 30000
+Quality 0.09 to low for auction ['1C', '1S', '2D', 'PASS', '2H', 'PASS', '3D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H', 'PASS', '6D', 'X', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['1C', '1S', '2D', 'PASS', '2H', 'PASS', '3D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H', 'PASS', '6D', 'PASS', 'PASS']
+2026-05-08 01:13:19,684 INFO: [300/1000] 5984s elapsed, 19.9s/deal
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H', 'PASS', '5S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H', 'PASS', '5S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H', 'PASS', '5S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H', 'PASS', '5S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H'] - Samplings: 20000 max 20000
+Quality 0.16 to low for auction ['PAD_START', 'PASS', '1C', '1S', 'X', '2H', '3H', 'PASS', 'PASS', '3S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1S', 'X', '2H', '3H', 'PASS', 'PASS', '3S']
+Quality 0.27 to low for auction ['PAD_START', 'PASS', '1C', '1S', 'X', '2H', '3H', 'PASS', 'PASS', '3S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1S', 'X', '2H', '3H', 'PASS', 'PASS', '3S', 'PASS', 'PASS']
+Quality 0.10 to low for auction ['PAD_START', 'PASS', '1C', '1S', 'X', '2H', '3H', 'PASS', 'PASS', '3S', 'PASS', 'PASS', '4D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1S', 'X', '2H', '3H', 'PASS', 'PASS', '3S', 'PASS', 'PASS', '4D', 'PASS']
+Quality 0.18 to low for auction ['PAD_START', 'PASS', '1C', '1S', 'X', '2H', '3H', 'PASS', 'PASS', '3S', 'PASS', 'PASS', '4D', 'PASS', '4H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1S', 'X', '2H', '3H', 'PASS', 'PASS', '3S', 'PASS', 'PASS', '4D', 'PASS', '4H', 'PASS']
+2026-05-08 01:17:07,009 INFO: [310/1000] 6211s elapsed, 20.0s/deal
+Quality 0.21 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', '2C', '2D', 'X', '3D', 'PASS', 'PASS', 'X', 'PASS', '3H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', '2C', '2D', 'X', '3D', 'PASS', 'PASS', 'X', 'PASS', '3H']
+Quality 0.16 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', '2C', '2D', 'X', '3D', 'PASS', 'PASS', 'X', 'PASS', '3H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', '2C', '2D', 'X', '3D', 'PASS', 'PASS', 'X', 'PASS', '3H', 'PASS', 'PASS']
+Quality 0.16 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', '2C', '2D', 'X', '3D', 'PASS', 'PASS', 'X', 'PASS', '3H', 'PASS', 'PASS', '4D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', '2C', '2D', 'X', '3D', 'PASS', 'PASS', 'X', 'PASS', '3H', 'PASS', 'PASS', '4D', 'PASS']
+Quality 0.33 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1C', 'PASS', '1D', '2N', '3D', '3H', 'PASS', 'PASS', 'X'] - Samplings: 32000 max 30000
+Skipping their doubles
+Quality 0.17 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1C', 'PASS', '1D', '2N', '3D', '3H', 'PASS', 'PASS', 'X', 'PASS', '4D', 'PASS', '4S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1C', 'PASS', '1D', '2N', '3D', '3H', 'PASS', 'PASS', 'X', 'PASS', '4D', 'PASS', '4S']
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1C', 'PASS', '1D', '2N', '3D', '3H', 'PASS', 'PASS', 'X', 'PASS', '4D', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1C', 'PASS', '1D', '2N', '3D', '3H', 'PASS', 'PASS', 'X', 'PASS', '4D', 'PASS', '4S', 'PASS', 'PASS']
+2026-05-08 01:20:05,574 INFO: [320/1000] 6390s elapsed, 20.0s/deal
+Quality 0.19 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', '1H', '1S', '3H', '3S', 'PASS', '4D', 'PASS', '4S', 'PASS', '5D', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C'] - Samplings: 20000 max 20000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C'] - Samplings: 20000 max 20000
+Quality 0.34 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C'] - Samplings: 20000 max 20000
+Quality 0.19 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality 0.27 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality 0.22 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N'] - Samplings: 26000 max 30000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '4N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '4N'] - Samplings: 32000 max 30000
+Quality 0.04 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C'] - Samplings: 20000 max 20000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '4N', 'PASS', '5H'] - Samplings: 50000 max 45000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '4N', 'PASS', '5H'] - Samplings: 50000 max 45000
+Quality 0.38 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '4N', 'PASS', '5H', 'PASS', 'PASS'] - Samplings: 50000 max 45000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '4N', 'PASS', '5H', 'PASS', 'PASS'] - Samplings: 50000 max 45000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C'] - Samplings: 20000 max 20000
+2026-05-08 01:24:25,863 INFO: [330/1000] 6650s elapsed, 20.2s/deal
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1C', 'X', 'XX', '1D', '1N', 'PASS', '2S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', '1C', 'X', 'XX', '1D', '1N', 'PASS', '2S']
+Quality 0.18 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1C', 'X', 'XX', '1D', '1N', 'PASS', '2S', '3D', '3S', 'PASS', '4S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', '1C', 'X', 'XX', '1D', '1N', 'PASS', '2S', '3D', '3S', 'PASS', '4S']
+Quality 0.12 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'X', 'PASS', '2D', 'X', 'PASS', 'PASS', '3D'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'X', 'PASS', '2D', 'X', 'PASS', 'PASS', '3D']
+Quality 0.34 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'X', 'PASS', 'PASS', '1N', 'PASS', 'PASS', '2D', 'PASS'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'X', 'PASS', 'PASS', '1N', 'PASS', 'PASS', '2D', 'PASS']
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'X', 'PASS', 'PASS', '1N', 'PASS', 'PASS', '2D', 'PASS', '2H', 'PASS'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'X', 'PASS', 'PASS', '1N', 'PASS', 'PASS', '2D', 'PASS', '2H', 'PASS']
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'X', 'PASS', 'PASS', '1N', 'PASS', 'PASS', '2D', 'PASS', '2H', 'PASS', '2N', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'X', 'PASS', 'PASS', '1N', 'PASS', 'PASS', '2D', 'PASS', '2H', 'PASS', '2N', 'PASS']
+2026-05-08 01:26:58,649 INFO: [340/1000] 6803s elapsed, 20.0s/deal
+2026-05-08 01:29:28,854 INFO: [350/1000] 6953s elapsed, 19.9s/deal
+Quality 0.38 to low for auction ['PAD_START', '1H', '1S', '2D', '2S', 'PASS', 'PASS', '3H', '3S', 'PASS', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality 0.35 to low for auction ['PAD_START', '1H', '1S', '2D', '2S', 'PASS', 'PASS', '3H', '3S', 'PASS', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.38 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1C', '1D', '1S', 'PASS', '2C', 'X', 'PASS', '2S', '3C', '3D', 'PASS', '3S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', '1C', '1D', '1S', 'PASS', '2C', 'X', 'PASS', '2S', '3C', '3D', 'PASS', '3S', 'PASS', 'PASS']
+Quality 0.33 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1C', 'X', '1H', 'PASS', '2C', '2D', '2S', '3D', '3S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', '1C', 'X', '1H', 'PASS', '2C', '2D', '2S', '3D', '3S', 'PASS', 'PASS']
+Quality 0.38 to low for auction ['PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3C', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3C', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D', 'PASS', '5S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3C', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D', 'PASS', '5S'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3C', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3C', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3C'] - Samplings: 20000 max 20000
+2026-05-08 01:32:59,263 INFO: [360/1000] 7164s elapsed, 19.9s/deal
+Quality 0.28 to low for auction ['PAD_START', '2D', 'PASS', 'PASS', '2H', 'PASS', '2N', '3S', 'PASS'] - Samplings: 20000 max 20000
+2026-05-08 01:35:27,292 INFO: [370/1000] 7312s elapsed, 19.8s/deal
+Quality 0.08 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', '1N', '2S', 'PASS', 'PASS', 'X', 'XX', 'PASS'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', '1N', '2S', 'PASS', 'PASS', 'X', 'XX', 'PASS']
+No samples found for auction ['PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality 0.19 to low for auction ['PAD_START', 'PASS', '1C', '1S', 'X', 'PASS', '1N', '2S', 'X', 'PASS', '3D', 'PASS', 'PASS', '3S', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1S', 'X', 'PASS', '1N', '2S', 'X', 'PASS', '3D', 'PASS', 'PASS', '3S', 'PASS']
+2026-05-08 01:38:51,442 INFO: [380/1000] 7516s elapsed, 19.8s/deal
+Quality 0.16 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1S', 'X', 'XX', '2C', 'X'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1S', 'X', 'XX', '2C', 'PASS']
+Quality 0.35 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1S', 'X', 'XX', '2C', 'PASS'] - Samplings: 20000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1S', 'X', 'XX', '2C', 'PASS']
+Quality 0.17 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1S', 'X', 'XX', '2C', 'X', 'PASS', '2S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1S', 'X', 'XX', '2C', 'X', 'PASS', '2S']
+Quality 0.17 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1S', 'X', 'XX', '2C', 'X', 'PASS', '2S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1S', 'X', 'XX', '2C', 'X', 'PASS', '2S', 'PASS', 'PASS']
+Quality 0.05 to low for auction ['PAD_START', 'PAD_START', '1S', '1N', 'PASS', '2C', '2H', 'X', '2S', '3C', '3H', '3N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1S', '1N', 'PASS', '2C', '2H', 'X', '2S', '3C', '3H', '3N']
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N']
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H']
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1N', 'PASS', '2D', 'X', '2N', 'PASS', '3H', 'PASS', '3N']
+2026-05-08 01:42:12,784 INFO: [390/1000] 7717s elapsed, 19.8s/deal
+No samples found for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+2026-05-08 01:45:26,419 INFO: [400/1000] 7911s elapsed, 19.8s/deal
+Quality 0.31 to low for auction ['1H', 'X', '1S', 'PASS', '2D', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4H', 'PASS', '4S', 'PASS', '5D'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1H', 'X', '1S', 'PASS', '2D', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4H', 'PASS', '4S', 'PASS', '5D']
+Quality 0.28 to low for auction ['1H', 'X', '1S', 'PASS', '2D', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4H', 'PASS', '4S', 'PASS', '5D', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1H', 'X', '1S', 'PASS', '2D', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4H', 'PASS', '4S', 'PASS', '5D', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality 0.29 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality 0.27 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.23 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality 0.27 to low for auction ['PAD_START', '1D', '2N', '3D', '3S', 'PASS', '4H', '5D', 'X'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['PAD_START', '1D', '2N', '3D', '3S', 'PASS', '4H', '5D', 'PASS']
+Quality 0.27 to low for auction ['PAD_START', '1D', '2N', '3D', '3S', 'PASS', '4H', '5D', 'PASS'] - Samplings: 20000 max 30000
+2026-05-08 01:48:31,763 INFO: [410/1000] 8096s elapsed, 19.7s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2N', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2N', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2N', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2N', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', '1H', 'PASS', '1S', '2S', '3C', '3N', 'PASS', '4D', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1H', 'PASS', '1S', '2S', '3C', '3N', 'PASS', '4D', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.33 to low for auction ['PAD_START', '1H', 'PASS', '1S', '2S', '3C', '3N', 'PASS', '4D', 'PASS', '4S', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 01:51:11,606 INFO: [420/1000] 8256s elapsed, 19.7s/deal
+Quality 0.31 to low for auction ['1C', '1D', '1H', '1S', '2C', '2S', '3H', '3S', 'PASS', 'PASS', 'X', 'PASS', '4C'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1C', '1D', '1H', '1S', '2C', '2S', '3H', '3S', 'PASS', 'PASS', 'X', 'PASS', '4C']
+Quality 0.31 to low for auction ['1C', '1D', '1H', '1S', '2C', '2S', '3H', '3S', 'PASS', 'PASS', 'X', 'PASS', '4C', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1C', '1D', '1H', '1S', '2C', '2S', '3H', '3S', 'PASS', 'PASS', 'X', 'PASS', '4C', 'PASS', '4H', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+2026-05-08 01:53:55,503 INFO: [430/1000] 8420s elapsed, 19.6s/deal
+Quality 0.37 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1H', 'PASS', '2H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality 0.29 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1H', 'PASS', '2H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N', 'PASS', '5H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1H', 'PASS', '2H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N', 'PASS', '5H', 'PASS', '5S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1H', 'PASS', '2H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N', 'PASS', '5H', 'PASS', '5S'] - Samplings: 32000 max 30000
+Quality 0.38 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1H', 'PASS', '2H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N', 'PASS', '5H', 'PASS', '5S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.37 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1D', 'PASS', '1H', 'PASS', '2H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N', 'PASS', '5H'] - Samplings: 26000 max 30000
+2026-05-08 01:57:51,277 INFO: [440/1000] 8656s elapsed, 19.7s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 20000 max 20000
+2026-05-08 02:01:21,478 INFO: [450/1000] 8866s elapsed, 19.7s/deal
+Quality 0.18 to low for auction ['PAD_START', 'PAD_START', '1D', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'X', '2H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1D', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'X', '2H']
+Quality 0.24 to low for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N']
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H']
+Quality 0.02 to low for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S']
+Quality 0.26 to low for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N'] - Samplings: 20000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N']
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'X', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'X', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H']
+No samples found for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1N', 'X', 'XX', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H']
+Quality 0.37 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', 'PASS', '2D', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality 0.35 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', 'PASS', '2D', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality 0.40 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', 'PASS', '2D', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D', 'PASS', '5H', 'PASS', '5S'] - Samplings: 50000 max 45000
+2026-05-08 02:04:43,225 INFO: [460/1000] 9068s elapsed, 19.7s/deal
+2026-05-08 02:07:55,545 INFO: [470/1000] 9260s elapsed, 19.7s/deal
+Quality 0.39 to low for auction ['1C', 'PASS', '1D', 'X', 'XX', '1S', 'PASS', 'PASS', 'X'] - Samplings: 32000 max 30000
+Skipping their doubles
+Quality 0.38 to low for auction ['1C', 'PASS', '1D', 'X', 'XX', '1S', 'PASS', 'PASS', 'X', '2S', 'PASS', 'PASS', 'X', 'PASS', '3D', 'PASS', '3N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1C', 'PASS', '1D', 'X', 'XX', '1S', 'PASS', 'PASS', 'X', '2S', 'PASS', 'PASS', 'X', 'PASS', '3D', 'PASS', '3N']
+Quality 0.33 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality 0.21 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D', 'PASS', '5H', 'PASS', 'PASS'] - Samplings: 50000 max 45000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D', 'PASS', '5H', 'PASS', 'PASS'] - Samplings: 50000 max 45000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+Quality 0.31 to low for auction ['PAD_START', 'PASS', '1C', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality 0.39 to low for auction ['PAD_START', 'PASS', '1C', 'PASS', '1H', 'PASS', '1N', 'PASS', '2C', 'PASS', '3C', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 02:12:24,117 INFO: [480/1000] 9529s elapsed, 19.9s/deal
+Quality 0.36 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', '2C', 'X', 'PASS', '2D', 'PASS', '2S'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', '2C', 'X', 'PASS', '2D', 'PASS', '2S']
+Quality 0.18 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', '2C', 'X', 'PASS', '2D', 'PASS', '2S', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', '2C', 'X', 'PASS', '2D', 'PASS', '2S', 'PASS', '3N', 'PASS', 'PASS']
+Quality 0.19 to low for auction ['PASS', '1S', 'X', 'XX', '2C', '2D', 'PASS', '2S', '3C', 'PASS', 'PASS', '3S', 'PASS', '4S', 'PASS', 'PASS', '5C', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', '1S', 'X', 'XX', '2C', '2D', 'PASS', '2S', '3C', 'PASS', 'PASS', '3S', 'PASS', '4S', 'PASS', 'PASS', '5C', 'PASS']
+No samples found for auction ['PAD_START', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+2026-05-08 02:15:17,421 INFO: [490/1000] 9702s elapsed, 19.8s/deal
+Quality 0.37 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'PASS', '2D', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H'] - Samplings: 32000 max 30000
+Quality 0.40 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'PASS', '2D', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H', 'PASS', '6D', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', '2D', '2S'] - Samplings: 32000 max 30000
+Quality 0.32 to low for auction ['PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', '2D', '2S', '3D', '3S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.34 to low for auction ['PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', '2D', '2S', '3D', '3S', 'PASS', 'PASS', '4D', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 02:18:47,148 INFO: [500/1000] 9912s elapsed, 19.8s/deal
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'X', '2S', '3C', '4S', '5C', 'PASS', '6C', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'X', '2S', '3C', '4S', '5C', 'PASS', '6C', 'PASS']
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', '1S', '2H', 'PASS', '3C', '4S', 'X', 'XX', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', '1S', '2H', 'PASS', '3C', '4S', 'X', 'XX', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', '1S', '2H', 'PASS', '3C', '4S', 'X', 'XX', 'PASS']
+2026-05-08 02:21:35,346 INFO: [510/1000] 10080s elapsed, 19.8s/deal
+Quality 0.39 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1C', 'PASS', '1D', 'PASS', '1S', 'PASS', '2D', 'PASS', '2H', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', 'PASS', '1D', '2D', 'PASS', '3H', 'PASS', '3S', 'PASS'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', 'PASS', '1D', '2D', 'PASS', '3H', 'PASS', '3S', 'PASS'] - Samplings: 20000 max 20000
+Quality 0.27 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1H', 'PASS', '3D', 'PASS', '3N', 'PASS', '4C', 'PASS', '4N', 'PASS', '5H', 'PASS', '5S'] - Samplings: 32000 max 30000
+Quality 0.23 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1D', '1H', 'X', 'XX', '1N', 'PASS'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1D', '1H', 'X', 'XX', '1N', 'PASS']
+Quality 0.38 to low for auction ['PAD_START', 'PASS', 'PASS', '1D', 'X', '1H', 'X', 'PASS', '1S', 'PASS', '2D'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1D', 'X', '1H', 'X', 'PASS', '1S', 'PASS', '2D']
+Quality 0.21 to low for auction ['PAD_START', 'PASS', 'PASS', '1D', 'X', '1H', 'X', 'PASS', '1S', 'PASS', '2D', 'PASS', '2S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1D', 'X', '1H', 'X', 'PASS', '1S', 'PASS', '2D', 'PASS', '2S', 'PASS', 'PASS']
+2026-05-08 02:26:29,389 INFO: [520/1000] 10374s elapsed, 19.9s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality 0.39 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1D', '2C', 'X', '3C', '3S', 'PASS', 'PASS', '4C', 'X'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['PAD_START', 'PAD_START', 'PASS', '1D', '2C', 'X', '3C', '3S', 'PASS', 'PASS', '4C', 'PASS']
+Quality 0.14 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1D', '2C', 'X', '3C', '3S', 'PASS', 'PASS', '4C', 'X', 'PASS', '4H', '5C', 'X'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['PAD_START', 'PAD_START', 'PASS', '1D', '2C', 'X', '3C', '3S', 'PASS', 'PASS', '4C', 'X', 'PASS', '4H', '5C', 'PASS']
+Quality 0.16 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1D', '2C', 'X', '3C', '3S', 'PASS', 'PASS', '4C', 'X', 'PASS', '4H', '5C', 'PASS'] - Samplings: 20000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', '1D', '2C', 'X', '3C', '3S', 'PASS', 'PASS', '4C', 'X', 'PASS', '4H', '5C', 'PASS']
+2026-05-08 02:29:59,956 INFO: [530/1000] 10584s elapsed, 20.0s/deal
+Quality 0.21 to low for auction ['PAD_START', '2S', 'PASS', 'PASS', '2N', 'PASS', '3C', '3S', '4C', 'PASS', 'PASS', '4S', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.24 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '2D', '2H', 'PASS', '3C', '3N', 'PASS'] - Samplings: 20000 max 20000
+2026-05-08 02:32:39,597 INFO: [540/1000] 10744s elapsed, 19.9s/deal
+Quality 0.34 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', '1N', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3N'] - Samplings: 32000 max 30000
+2026-05-08 02:35:54,963 INFO: [550/1000] 10939s elapsed, 19.9s/deal
+No samples found for auction ['PAD_START', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+Quality 0.02 to low for auction ['PAD_START', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'X', '4S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'X', '4S']
+No samples found for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+Quality 0.13 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', '1S', '2D', '2S', '3H', '3S', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 02:39:08,964 INFO: [560/1000] 11133s elapsed, 19.9s/deal
+Quality 0.17 to low for auction ['PAD_START', 'PAD_START', '1C', 'PASS', '1H', 'PASS', '2H', 'PASS', '2N', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality 0.37 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', '1S', 'PASS', 'PASS', '2D', 'PASS', '2H', '2S', '3D', '3S', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 02:41:34,314 INFO: [570/1000] 11279s elapsed, 19.8s/deal
+Quality 0.17 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1H', 'PASS', '2C', '2H', '3C', '4S', 'X', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Quality 0.39 to low for auction ['1C', 'X', 'XX', '2S', '3C', 'PASS', 'PASS', '3D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1C', 'X', 'XX', '2S', '3C', 'PASS', 'PASS', '3D', 'PASS']
+2026-05-08 02:44:48,897 INFO: [580/1000] 11473s elapsed, 19.8s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', '1N', 'X', '2D', 'PASS', '2H'] - Samplings: 20000 max 20000
+Quality 0.28 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', '1N', 'X', '2D', 'PASS', '2H', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', '1N', 'X', '2D', 'PASS', '2H', 'PASS', 'PASS']
+Quality 0.10 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', '1N', 'X', '2D', 'PASS', '2H', 'PASS', 'PASS', '3C', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', '1N', 'X', '2D', 'PASS', '2H', 'PASS', 'PASS', '3C', 'PASS']
+Quality 0.23 to low for auction ['PAD_START', 'PAD_START', '1D', 'X', '1H', 'PASS', '1S', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1D', 'X', '1H', 'PASS', '1S', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N']
+Quality 0.33 to low for auction ['PAD_START', 'PAD_START', '1D', 'X', '1H', 'PASS', '1S', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1D', 'X', '1H', 'PASS', '1S', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', 'PASS']
+Quality 0.39 to low for auction ['PAD_START', 'PAD_START', '1D', 'X', '1H', 'PASS', '1S', 'PASS', '2N', 'PASS', '3H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', '1D', 'X', '1H', 'PASS', '1S', 'PASS', '2N', 'PASS', '3H']
+Quality 0.23 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1C', '1H', '2D', '2H', 'X', 'PASS', '3D', '3H', 'PASS', '4H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', '1C', '1H', '2D', '2H', 'X', 'PASS', '3D', '3H', 'PASS', '4H', 'PASS']
+2026-05-08 02:48:09,504 INFO: [590/1000] 11674s elapsed, 19.8s/deal
+2026-05-08 02:50:52,833 INFO: [600/1000] 11837s elapsed, 19.7s/deal
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality 0.27 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality 0.06 to low for auction ['1H', 'PASS', '2D', 'PASS', '2N', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+2026-05-08 02:53:43,171 INFO: [610/1000] 12008s elapsed, 19.7s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '3N'] - Samplings: 20000 max 20000
+2026-05-08 02:56:35,043 INFO: [620/1000] 12179s elapsed, 19.6s/deal
+Quality 0.32 to low for auction ['1D', 'PASS', '1S', '2C', 'X', '3C', 'PASS', 'PASS', '3N', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1D', 'PASS', '1S', '2C', 'X', '3C', 'PASS', 'PASS', '3N', 'PASS']
+Quality 0.09 to low for auction ['1H', '1N', 'X', '2H', 'PASS', '2S', 'PASS', '3D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1H', '1N', 'X', '2H', 'PASS', '2S', 'PASS', '3D', 'PASS']
+2026-05-08 02:59:59,619 INFO: [630/1000] 12384s elapsed, 19.7s/deal
+No samples found for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+No samples found for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+No samples found for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4C'] - Samplings: 20000 max 20000
+2026-05-08 03:03:46,761 INFO: [640/1000] 12611s elapsed, 19.7s/deal
+Quality 0.27 to low for auction ['PAD_START', 'PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '5D', 'PASS', '6S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.14 to low for auction ['PAD_START', 'PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS', '5D'] - Samplings: 32000 max 30000
+Quality 0.28 to low for auction ['PAD_START', 'PAD_START', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '4D', 'PASS', '4H'] - Samplings: 20000 max 30000
+Quality 0.36 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1H', '1N', 'PASS', '2C', 'PASS', '2D'] - Samplings: 20000 max 20000
+Quality 0.26 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1H', '1N', 'PASS', '2C', 'PASS', '2D', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+2026-05-08 03:08:27,343 INFO: [650/1000] 12892s elapsed, 19.8s/deal
+Quality 0.35 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1N', '2H', 'X', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1N', '2H', 'X', 'PASS', '2S', 'PASS', '2N', 'PASS', '3N', 'PASS', 'PASS']
+Quality 0.38 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2D', 'PASS', '2H', 'PASS', '2N', 'PASS', '3N', 'PASS', '4N', 'PASS', '5D'] - Samplings: 32000 max 30000
+Quality 0.32 to low for auction ['PAD_START', 'PASS', '1C', '2C', 'X', '2H', 'PASS', '2S', 'X'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['PAD_START', 'PASS', '1C', '2C', 'X', '2H', 'PASS', '2S', 'PASS']
+Quality 0.35 to low for auction ['PAD_START', 'PASS', '1C', '2C', 'X', '2H', 'PASS', '2S', 'X', 'PASS', '3H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '2C', 'X', '2H', 'PASS', '2S', 'X', 'PASS', '3H']
+Quality 0.16 to low for auction ['PAD_START', 'PASS', '1C', '2C', 'X', '2H', 'PASS', '2S', 'X', 'PASS', '3H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '2C', 'X', '2H', 'PASS', '2S', 'X', 'PASS', '3H', 'PASS', '3N']
+Quality 0.32 to low for auction ['PAD_START', 'PASS', '1C', '2C', 'X', '2H', 'PASS', '2S', 'X', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '2C', 'X', '2H', 'PASS', '2S', 'X', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C']
+Quality 0.14 to low for auction ['PAD_START', 'PASS', '1C', '2C', 'X', '2H', 'PASS', '2S', 'X', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '2C', 'X', '2H', 'PASS', '2S', 'X', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', 'PASS']
+Quality 0.21 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', '1D', 'X', 'PASS', '1S', '3D', 'X', 'PASS', '3H', '4D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', '1D', 'X', 'PASS', '1S', '3D', 'X', 'PASS', '3H', '4D', 'PASS']
+2026-05-08 03:12:39,440 INFO: [660/1000] 13144s elapsed, 19.9s/deal
+Quality 0.24 to low for auction ['PAD_START', 'PASS', 'PASS', 'PASS', '1C', '1S', '2D', 'X', '3D', 'PASS'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', 'PASS', '1C', '1S', '2D', 'X', '3D', 'PASS']
+Quality 0.16 to low for auction ['PAD_START', '1C', 'PASS', '1S', '2D', 'PASS', '3D', '3S', 'PASS', 'PASS', 'X', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Quality 0.26 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'PASS', '1H', 'X', 'PASS', '2C', 'X', 'XX', 'PASS', '2D'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'PASS', '1H', 'X', 'PASS', '2C', 'X', 'XX', 'PASS', '2D']
+Quality 0.03 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'PASS', '1H', 'X', 'PASS', '2C', 'X', 'XX', 'PASS', '2D', 'PASS', '2N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'PASS', '1H', 'X', 'PASS', '2C', 'X', 'XX', 'PASS', '2D', 'PASS', '2N']
+Quality 0.24 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'PASS', '1H', 'X', 'PASS', '2C', 'X', 'XX', 'PASS', '2D', 'PASS', '2N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', '1D', 'PASS', '1H', 'X', 'PASS', '2C', 'X', 'XX', 'PASS', '2D', 'PASS', '2N', 'PASS', 'PASS']
+2026-05-08 03:16:03,507 INFO: [670/1000] 13348s elapsed, 19.9s/deal
+Quality 0.12 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', 'PASS', '1H', 'PASS', '2D', '2S', '3D'] - Samplings: 20000 max 20000
+Quality 0.28 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', 'PASS', '1H', 'PASS', '2D', '2S', '3D', '3S', '3N'] - Samplings: 32000 max 30000
+Quality 0.04 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', 'PASS', '1H', 'PASS', '2D', '2S', '3D', '3S', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality 0.22 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', 'PASS', '1H', 'PASS', '2D', '2S', '3D', '3S', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality 0.03 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', 'PASS', '1H', 'PASS', '2D', '2S', '3D', '3S', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 03:19:22,445 INFO: [680/1000] 13547s elapsed, 19.9s/deal
+Quality 0.33 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1H', 'X', '2H', 'X', 'PASS', '2S', '3H', 'PASS', 'PASS', '3S', '4H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1H', 'X', '2H', 'X', 'PASS', '2S', '3H', 'PASS', 'PASS', '3S', '4H', 'PASS']
+Quality 0.25 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2D', 'PASS', '2S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 03:23:14,199 INFO: [690/1000] 13779s elapsed, 20.0s/deal
+2026-05-08 03:26:09,438 INFO: [700/1000] 13954s elapsed, 19.9s/deal
+Quality 0.40 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '2H', 'X', '3H', 'X', 'PASS', '4H', 'PASS', '5C', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '2H', 'X', '3H', 'X', 'PASS', '4H', 'PASS', '5C', 'PASS']
+Quality 0.18 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1S', '1N', '2D', '3H', '3S', 'PASS', '3N', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality 0.39 to low for auction ['PAD_START', '2H', 'PASS', '2N', '3S', 'PASS', 'PASS', '4D', 'PASS', '4H', '4S', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 03:29:39,501 INFO: [710/1000] 14164s elapsed, 19.9s/deal
+Quality 0.38 to low for auction ['PASS', 'PASS', '1H', '2D', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality 0.37 to low for auction ['PASS', 'PASS', '1H', '2D', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', '1N', 'X', 'PASS', 'PASS', 'XX', 'PASS', '2D', '2H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', '1N', 'X', 'PASS', 'PASS', 'XX', 'PASS', '2D', '2H', 'PASS']
+2026-05-08 03:33:02,018 INFO: [720/1000] 14366s elapsed, 20.0s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+2026-05-08 03:35:27,459 INFO: [730/1000] 14512s elapsed, 19.9s/deal
+Quality 0.36 to low for auction ['PAD_START', '1D', 'X', 'XX', '1S', '1N', 'PASS', '2C', 'PASS', '3N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', '1D', 'X', 'XX', '1S', '1N', 'PASS', '2C', 'PASS', '3N']
+No samples found for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H'] - Samplings: 20000 max 20000
+Quality 0.20 to low for auction ['PASS', 'PASS', '1S', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3H', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+2026-05-08 03:38:12,117 INFO: [740/1000] 14677s elapsed, 19.8s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3N', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3N', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3N', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3N', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2H', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality 0.17 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '2S', 'PASS', 'PASS', 'X', 'PASS', '3D', '3S', 'PASS', 'PASS', 'X', 'PASS', '4H', 'PASS', 'PASS', 'X', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+2026-05-08 03:42:12,133 INFO: [750/1000] 14917s elapsed, 19.9s/deal
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', '2C', 'PASS', '2S', 'PASS', '3H'] - Samplings: 20000 max 20000
+Quality 0.34 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', '2C', 'PASS', '2S', 'PASS', '3H', 'PASS', '3S', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 03:44:50,193 INFO: [760/1000] 15075s elapsed, 19.8s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3C', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality 0.30 to low for auction ['PAD_START', 'PASS', 'PASS', '1N', 'X', '2D', 'X', 'XX', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1N', 'X', '2D', 'X', 'XX', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H']
+Quality 0.35 to low for auction ['PAD_START', 'PASS', 'PASS', '1N', 'X', '2D', 'X', 'XX', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1N', 'X', '2D', 'X', 'XX', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N']
+Quality 0.28 to low for auction ['PAD_START', 'PASS', 'PASS', '1N', 'X', '2D', 'X', 'XX', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1N', 'X', '2D', 'X', 'XX', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H']
+Quality 0.36 to low for auction ['PAD_START', 'PASS', 'PASS', '1N', 'X', '2D', 'X', 'XX', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', 'PASS', '1N', 'X', '2D', 'X', 'XX', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS']
+Quality 0.12 to low for auction ['PAD_START', 'PASS', 'PASS', '1N', 'X', '2D', 'X', 'XX', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS', 'X', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '2N', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H', 'PASS', '5S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '2N', 'PASS', '4H', 'PASS', '4N', 'PASS', '5H', 'PASS', '5S'] - Samplings: 32000 max 30000
+2026-05-08 03:47:47,608 INFO: [770/1000] 15252s elapsed, 19.8s/deal
+Quality 0.36 to low for auction ['PASS', 'PASS', '1C', '1S', '2C', '2S', 'PASS', 'PASS', '3C', '3S', 'PASS', '4S', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 03:52:23,692 INFO: [780/1000] 15528s elapsed, 19.9s/deal
+Quality 0.17 to low for auction ['1D', 'X', '1H', '2S', 'PASS', 'PASS', '2N', 'PASS', '3N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1D', 'X', '1H', '2S', 'PASS', 'PASS', '2N', 'PASS', '3N']
+Quality 0.30 to low for auction ['1D', 'X', '1H', '2S', 'PASS', 'PASS', '2N', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1D', 'X', '1H', '2S', 'PASS', 'PASS', '2N', 'PASS', '3N', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D', 'PASS', '5H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D', 'PASS', '5H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D', 'PASS', '5H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D', 'PASS', '5H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', '1N', 'PASS', '2H', 'PASS', '3D', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality 0.37 to low for auction ['PAD_START', 'PAD_START', '1C', '1H', '2S', '3H', '3S', '4H', '4S', 'PASS', 'PASS', '5H', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.37 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1C', '2S', 'X', '3S', '4H', 'PASS', 'PASS', '4S', 'X'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['PAD_START', 'PAD_START', 'PASS', '1C', '2S', 'X', '3S', '4H', 'PASS', 'PASS', '4S', 'PASS']
+Quality 0.19 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+2026-05-08 03:56:05,103 INFO: [790/1000] 15750s elapsed, 19.9s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '2N', 'PASS', '4S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '2N', 'PASS', '4S'] - Samplings: 20000 max 20000
+Quality 0.31 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1C', '1D', 'PASS', '1H', '1S', 'PASS', '2S', 'PASS', '3C'] - Samplings: 32000 max 30000
+Quality 0.20 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1C', '1D', 'PASS', '1H', '1S', 'PASS', '2S', 'PASS', '3C', 'PASS', '3S'] - Samplings: 32000 max 30000
+Quality 0.38 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1C', '1D', 'PASS', '1H', '1S', 'PASS', '2S', 'PASS', '3C', 'PASS', '3S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PASS', '1D', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2S'] - Samplings: 20000 max 20000
+2026-05-08 03:59:07,467 INFO: [800/1000] 15932s elapsed, 19.9s/deal
+2026-05-08 04:01:09,155 INFO: [810/1000] 16054s elapsed, 19.8s/deal
+Quality 0.37 to low for auction ['PAD_START', 'PASS', 'PASS', '1C', '1H', '3C', '3D', 'PASS', '4C', 'PASS', '4D', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.36 to low for auction ['PAD_START', 'PASS', 'PASS', '1C', '1H', '3C', '3D', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', '4S', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['1D', 'PASS', '1S', 'PASS', '2S', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['1D', 'PASS', '1S', 'PASS', '2S', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.32 to low for auction ['PAD_START', '1C', 'PASS', '1D', '1S', '1N', '2S', 'PASS', 'PASS', '3D'] - Samplings: 32000 max 30000
+Quality 0.08 to low for auction ['PAD_START', '1C', 'PASS', '1D', '1S', '1N', '2S', 'PASS', 'PASS', '3D', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality 0.12 to low for auction ['PAD_START', '1C', 'PASS', '1D', '1S', '1N', '2S', 'PASS', 'PASS', '3D', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.32 to low for auction ['PAD_START', '1C', 'PASS', '1D', '1S', '1N', '2S', 'PASS', 'PASS', '3D'] - Samplings: 26000 max 30000
+2026-05-08 04:05:06,066 INFO: [820/1000] 16290s elapsed, 19.9s/deal
+Quality 0.36 to low for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S']
+Quality 0.02 to low for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'PASS', 'PASS']
+Quality 0.40 to low for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'PASS', 'PASS'] - Samplings: 20000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX']
+No samples found for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX', 'PASS', '3S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX', 'PASS', '3S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX', 'PASS', '3S']
+Quality 0.03 to low for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS'] - Samplings: 26000 max 30000
+Skipping their doubles
+Updated auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'PASS', 'PASS']
+Quality 0.34 to low for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'PASS', 'PASS'] - Samplings: 20000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX', 'PASS', '3S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX', 'PASS', '3S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX', 'PASS', '3S', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', '1H', 'X', '1S', '2C', 'PASS', 'PASS', '2S', 'PASS', '3H', 'X', 'PASS', 'PASS', 'XX']
+2026-05-08 04:08:19,008 INFO: [830/1000] 16483s elapsed, 19.9s/deal
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1H', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality 0.14 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1H', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality 0.23 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1H', 'PASS', '2H', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.40 to low for auction ['PAD_START', 'PASS', '1C', 'PASS', '1H', '2D', '3H', 'PASS', '3S', 'PASS', '4D', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.37 to low for auction ['PAD_START', 'PASS', '1C', 'PASS', '1H', '2D', '3H', 'PASS', '3S', 'PASS', '4D', 'PASS', '4N', 'PASS', '5S', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 04:11:24,128 INFO: [840/1000] 16669s elapsed, 19.8s/deal
+Quality 0.12 to low for auction ['PAD_START', '1C', 'PASS', '1D', '1H', 'PASS', '2H', '2S', '3H', '4S', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.25 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', '1D', '1H', 'PASS', '1S', 'PASS', '2C', '2D', 'PASS', '3D'] - Samplings: 32000 max 30000
+Quality 0.35 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', '1D', '1H', 'PASS', '1S', 'PASS', '2C', '2D', 'PASS', '3D', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', '1H', 'PASS', '2N', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D', 'PASS', '5S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', '1H', 'PASS', '2N', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D', 'PASS', '5S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 04:14:23,003 INFO: [850/1000] 16847s elapsed, 19.8s/deal
+Quality 0.31 to low for auction ['2H', 'X', 'PASS', '3D', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['2H', 'X', 'PASS', '3D', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS']
+Quality 0.32 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', 'X', 'PASS', '1H', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', 'X', 'PASS', '1H', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '4H', 'PASS', 'PASS']
+2026-05-08 04:17:20,656 INFO: [860/1000] 17025s elapsed, 19.8s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1N', 'PASS', '2H', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality 0.37 to low for auction ['1C', '1D', '1S', '4D', 'X', 'PASS', '4S', '5D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1C', '1D', '1S', '4D', 'X', 'PASS', '4S', '5D', 'PASS']
+Quality 0.33 to low for auction ['1C', '1D', '1S', '4D', 'X', 'PASS', '4S', '5D', 'PASS', 'PASS', 'X', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+2026-05-08 04:20:17,207 INFO: [870/1000] 17202s elapsed, 19.8s/deal
+2026-05-08 04:22:55,839 INFO: [880/1000] 17360s elapsed, 19.7s/deal
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', 'PASS', '2S', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', 'PASS', '2S', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality 0.07 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '2H', '2S', '2N', '3C', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.09 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '2H', '2S', '2N', '3C', 'PASS', 'PASS', '3H', '4C'] - Samplings: 32000 max 30000
+Quality 0.06 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '2H', '2S', '2N', '3C', 'PASS', 'PASS', '3H', '4C', 'PASS', '4D'] - Samplings: 32000 max 30000
+Quality 0.10 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '2H', '2S', '2N', '3C', 'PASS', 'PASS', '3H', '4C', 'PASS', '4D', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality 0.08 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '2H', '2S', '2N', '3C', 'PASS', 'PASS', '3H', '4C', 'PASS', '4D', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.09 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '2H', '2S', '2N', '3C', 'PASS', 'PASS', '3H', '4C', 'PASS', '4D'] - Samplings: 26000 max 30000
+Quality 0.09 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', '1C', 'PASS', '1S', '2H', '2S', '2N', '3C', 'PASS', 'PASS'] - Samplings: 20000 max 30000
+2026-05-08 04:26:06,971 INFO: [890/1000] 17551s elapsed, 19.7s/deal
+Quality 0.24 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', '2C', 'X', '2D', '2S', '3D'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', '2C', 'X', '2D', '2S', '3D']
+Quality 0.29 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', '2C', 'X', '2D', '2S', '3D', '4S', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', '2C', 'X', '2D', '2S', '3D', '4S', 'PASS']
+Quality 0.06 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'X', 'XX', '1S', '2C', '2D', '2S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'X', 'XX', '1S', '2C', '2D', '2S']
+Quality 0.29 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'X', 'XX', '1S', '2C', '2D', '2S', 'PASS', '3H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'X', 'XX', '1S', '2C', '2D', '2S', 'PASS', '3H']
+Quality 0.06 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'X', 'XX', '1S', '2C', '2D', '2S', 'PASS', '3H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'X', 'XX', '1S', '2C', '2D', '2S', 'PASS', '3H', 'PASS', 'PASS']
+Quality 0.14 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'X', 'XX', '1S', '2C', '2D', '2S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1H', 'X', 'XX', '1S', '2C', '2D', '2S']
+2026-05-08 04:29:51,440 INFO: [900/1000] 17776s elapsed, 19.8s/deal
+Quality 0.38 to low for auction ['1D', 'X', '2C', 'X', '2D', 'PASS', 'PASS', 'X', 'PASS', '2H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1D', 'X', '2C', 'X', '2D', 'PASS', 'PASS', 'X', 'PASS', '2H', 'PASS', 'PASS']
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PASS', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N'] - Samplings: 32000 max 30000
+Quality 0.14 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', '1H', 'PASS', '1S', 'X', '2H', '3C'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', '1H', 'PASS', '1S', 'X', '2H', '3C']
+Quality 0.11 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', '1H', 'PASS', '1S', 'X', '2H', '3C', 'PASS', 'PASS', '3H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', 'PASS', '1C', '1H', 'PASS', '1S', 'X', '2H', '3C', 'PASS', 'PASS', '3H', 'PASS']
+2026-05-08 04:33:34,759 INFO: [910/1000] 17999s elapsed, 19.8s/deal
+2026-05-08 04:34:22,262 INFO: PimcAgent decision exceeded budget: 2.21s > 2.00s (n_worlds=20)
+Quality 0.27 to low for auction ['1C', 'PASS', '1H', '2D', 'X', '4H', 'X', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['1C', 'PASS', '1H', '2D', 'X', '4H', 'PASS', 'PASS']
+Quality 0.27 to low for auction ['1C', 'PASS', '1H', '2D', 'X', '4H', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Skipping their doubles
+Could not update auction ['1C', 'PASS', '1H', '2D', 'X', '4H', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D', 'PASS', '5H', 'PASS', 'PASS'] - Samplings: 50000 max 45000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1S', 'PASS', '2C', 'PASS', '2D', 'PASS', '2N', 'PASS', '3S', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4S', 'PASS', '4N', 'PASS', '5D', 'PASS', '5H', 'PASS', 'PASS'] - Samplings: 50000 max 45000
+2026-05-08 04:37:18,582 INFO: [920/1000] 18223s elapsed, 19.8s/deal
+Quality 0.38 to low for auction ['1H', 'PASS', '2S', '3C', '3S', '4C', '4N', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.30 to low for auction ['1H', 'PASS', '2S', '3C', '3S', '4C', '4N', 'PASS', '5C', 'PASS', '5D', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.30 to low for auction ['1H', 'PASS', '2S', '3C', '3S', '4C', '4N', 'PASS', '5C', 'PASS', '5D', 'PASS', '5H', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.32 to low for auction ['1H', 'PASS', '2S', '3C', '3S', '4C', '4N', 'PASS', '5C', 'PASS', '5D', 'PASS', '5H', 'PASS', '7S', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 20000 max 20000
+Quality 0.31 to low for auction ['1C', '1D', '1H', '2D', 'X', 'PASS', '3H', '5D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1C', '1D', '1H', '2D', 'X', 'PASS', '3H', '5D', 'PASS']
+2026-05-08 04:40:25,916 INFO: [930/1000] 18410s elapsed, 19.8s/deal
+Quality 0.34 to low for auction ['PAD_START', '1H', '1S', '2S', 'X', '3D', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', '1H', '1S', '2S', 'X', '3D', 'PASS', '3N', 'PASS', '4H']
+Quality 0.15 to low for auction ['PAD_START', '1H', '1S', '2S', 'X', '3D', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', '1H', '1S', '2S', 'X', '3D', 'PASS', '3N', 'PASS', '4H', 'PASS', 'PASS']
+Quality 0.32 to low for auction ['PAD_START', '1C', 'PASS', '1D', '1S', '1N', '2D', 'PASS', '4S', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.37 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1D', 'PASS', '1H', 'PASS', '2H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N'] - Samplings: 20000 max 20000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1N', 'PASS', '2D', 'PASS', '2N', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H'] - Samplings: 32000 max 30000
+2026-05-08 04:43:48,955 INFO: [940/1000] 18613s elapsed, 19.8s/deal
+Quality 0.24 to low for auction ['1D', 'PASS', '1H', '1S', '2H', 'X', 'PASS', '2S', '3H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1D', 'PASS', '1H', '1S', '2H', 'X', 'PASS', '2S', '3H', 'PASS']
+Quality 0.08 to low for auction ['PAD_START', 'PAD_START', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', 'PASS', '4S', '5C'] - Samplings: 32000 max 30000
+Quality 0.09 to low for auction ['PAD_START', 'PAD_START', '3C', 'PASS', '3N', 'PASS', '4C', 'PASS', '4D', 'PASS', '4H', 'PASS', 'PASS', '4S', '5C', 'PASS', 'PASS', 'X', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+2026-05-08 04:47:50,195 INFO: [950/1000] 18855s elapsed, 19.8s/deal
+Quality 0.39 to low for auction ['PAD_START', 'PAD_START', '1C', '1H', '2D', '2H', '2S', 'PASS', '3N', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.38 to low for auction ['PAD_START', '1H', 'PASS', '1S', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '2N', 'PASS', '4H'] - Samplings: 32000 max 30000
+Quality 0.34 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', 'X', 'XX', '1S', 'X', 'PASS', '1N'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', 'X', 'XX', '1S', 'X', 'PASS', '1N']
+Quality 0.36 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', 'X', 'XX', '1S', 'X', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', 'X', 'XX', '1S', 'X', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H']
+2026-05-08 04:50:52,043 INFO: [960/1000] 19036s elapsed, 19.8s/deal
+2026-05-08 04:53:10,217 INFO: [970/1000] 19175s elapsed, 19.8s/deal
+Quality 0.27 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1C', 'PASS', '1S', 'PASS', '1N', 'PASS', '3D', 'PASS', '3N', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality 0.39 to low for auction ['PASS', '1C', 'PASS', '1H', 'PASS', '1S', '2C', 'PASS', '2D', '2H', 'PASS', '3H', 'PASS'] - Samplings: 32000 max 30000
+Quality 0.38 to low for auction ['PASS', '1C', 'PASS', '1H', '1N', 'X', '2D', '2H', 'PASS', 'PASS', '3C', 'PASS', '3D', '3H'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', '1C', 'PASS', '1H', '1N', 'X', '2D', '2H', 'PASS', 'PASS', '3C', 'PASS', '3D', '3H']
+Quality 0.31 to low for auction ['PASS', '1C', 'PASS', '1H', '1N', 'X', '2D', '2H', 'PASS', 'PASS', '3C', 'PASS', '3D', '3H', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PASS', '1C', 'PASS', '1H', '1N', 'X', '2D', '2H', 'PASS', 'PASS', '3C', 'PASS', '3D', '3H', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S'] - Samplings: 32000 max 30000
+No samples found for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Quality -1.00 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', '1N', 'PASS', '2C', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4H', 'PASS', '4S', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+2026-05-08 04:57:30,546 INFO: [980/1000] 19435s elapsed, 19.8s/deal
+Quality 0.10 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', '1S', '2H', 'X', 'XX', '2S', '3H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', '1S', '2H', 'X', 'XX', '2S', '3H', 'PASS']
+Quality 0.28 to low for auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', '1S', '2H', 'X', 'XX', '2S', '3H', 'PASS', '4H', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PAD_START', 'PASS', '1D', '1S', '2H', 'X', 'XX', '2S', '3H', 'PASS', '4H', 'PASS']
+2026-05-08 05:01:07,178 INFO: [990/1000] 19652s elapsed, 19.9s/deal
+Quality 0.30 to low for auction ['PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', '1N', 'X', '3C', '3S', 'PASS', '3N', 'PASS', '4S'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PAD_START', 'PASS', '1H', 'PASS', '1S', '1N', 'X', '3C', '3S', 'PASS', '3N', 'PASS', '4S']
+Quality 0.39 to low for auction ['PAD_START', 'PASS', '1C', 'PASS', '1D', 'X', '1H', '1S', '2D', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['PAD_START', 'PASS', '1C', 'PASS', '1D', 'X', '1H', '1S', '2D', 'PASS', 'PASS']
+2026-05-08 05:04:04,922 INFO: [1000/1000] 19829s elapsed, 19.8s/deal
+loaded bba_our_cc and bba_their_cc as D:\dev\gigi\BBA/CC/BEN-21GF.bbsa and D:\dev\gigi\BBA/CC/BEN-21GF.bbsa
+Loaded bidding models
+Loaded contract and bidding info models
+Loaded lead models
+Loaded single dummy models
+loaded 8 player models
+
+======================================================================
+  Evaluation: Our NN vs BEN  (1000 deals, seed=42)
+======================================================================
+
+  Our NN as NS (BEN as EW):
+    Raw NS score: mean=     -29  std=     464  (1000 games)
+
+  BEN as NS (Our NN as EW):
+    Raw NS score: mean=      55  std=     506  (1000 games)
+
+  ** IMP Advantage (Our NN - BEN, paired): **
+    Mean: -1.20 IMP/deal
+    Std:  6.71
+    SE:   0.21
+    95%CI: [-1.61, -0.78]
+    (1000 paired deals)
+
+  Total time: 19829s (19.8s/deal)
+======================================================================
+
+2026-05-08 05:04:16,014 INFO: Cleaning up 17 temporary directories...
+2026-05-08 05:04:16,042 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_41384_d0ujeo5g
+2026-05-08 05:04:16,043 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_41384_ane2kgyn
+2026-05-08 05:04:16,058 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Contract_2024_12_09_E50_keras_41384_be82vz_n
+2026-05-08 05:04:16,059 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Tricks_2024_12_09_E50_keras_41384_67r9dbgb
+2026-05-08 05:04:16,059 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_BEN_21GF_Info_8730_2025_04_18_E30_keras_41384_8183dnr7
+2026-05-08 05:04:16,060 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Lead_Suit_2024_11_04_E200_keras_41384_s8ty3gb_
+2026-05-08 05:04:16,061 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Lead_NT_2024_11_04_E200_keras_41384_zp7085qr
+2026-05-08 05:04:16,061 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_SD_2024_07_08_E20_keras_41384_c2tklnzf
+2026-05-08 05:04:16,062 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_41384_yaq7b4qc
+2026-05-08 05:04:16,062 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_lefty_nt_2024_07_08_E20_keras_41384_166jlw7f
+2026-05-08 05:04:16,063 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_dummy_nt_2024_07_08_E20_keras_41384_867_0l03
+2026-05-08 05:04:16,063 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_righty_nt_2024_07_16_E20_keras_41384_jsfr9iqp
+2026-05-08 05:04:16,064 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_decl_nt_2024_07_08_E20_keras_41384_q2io9kvn
+2026-05-08 05:04:16,064 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_lefty_suit_2024_07_08_E20_keras_41384_3qiubcrt
+2026-05-08 05:04:16,087 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_dummy_suit_2024_07_08_E20_keras_41384_atbag6sj
+2026-05-08 05:04:16,088 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_righty_suit_2024_07_16_E20_keras_41384_gjjkuuhn
+2026-05-08 05:04:16,088 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_decl_suit_2024_07_08_E20_keras_41384_db6mzvf6
+2026-05-08 05:04:16,088 INFO: Cleanup summary: 17 directories cleaned, 0 failed.
