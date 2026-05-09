@@ -175,9 +175,9 @@ def main():
     # Most common disagreement patterns
     from collections import Counter
     pair_counts = Counter(disagreement_pairs)
-    print(f"\n  Top 15 disagreement patterns (bba_bid → nn_bid):")
+    print(f"\n  Top 15 disagreement patterns (bba_bid -> nn_bid):")
     for (bba_b, nn_b), cnt in pair_counts.most_common(15):
-        print(f"    {bba_b:6s} → {nn_b:6s}: {cnt}")
+        print(f"    {bba_b:6s} -> {nn_b:6s}: {cnt}")
 
     print(f"\n  Elapsed: {elapsed:.0f}s ({elapsed/max(1,args.games):.1f}s/deal)")
     print(f"{'='*60}\n")

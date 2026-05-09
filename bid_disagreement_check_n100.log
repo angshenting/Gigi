@@ -1,0 +1,193 @@
+2026-05-09 12:51:00,204 INFO: Loading BBA models from src/config/BEN-21GF-ACE.conf
+2026-05-09 12:51:00.480476: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-09 12:51:01.205359: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-09 12:51:02,954 INFO: Checking preferred drives for temporary storage: ['D', 'F', 'C']
+2026-05-09 12:51:02,954 INFO: Drive D: Found. Free space: 753.38 GB
+2026-05-09 12:51:02,954 INFO: Drive F: Not found.
+2026-05-09 12:51:02,954 INFO: Drive C: Found. Free space: 450.44 GB
+2026-05-09 12:51:02,954 INFO: Selected Drive D: as the base for temporary files (753.38 GB free). Path: D:\BEN_model_temp_storage
+2026-05-09 12:51:02,955 INFO: Copying 'BEN-21GF-8730_2025-04-18-E30.keras' to temporary location: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_43700_uekp146s
+2026-05-09 12:51:03,002 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_43700_uekp146s\BEN-21GF-8730_2025-04-18-E30.keras
+2026-05-09 12:51:03.006038: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-05-09 12:51:03,132 INFO: Copying 'BEN-21GF-8730_2025-04-18-E30.keras' to temporary location: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_43700_3j3ftrzi
+2026-05-09 12:51:03,134 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_43700_3j3ftrzi\BEN-21GF-8730_2025-04-18-E30.keras
+2026-05-09 12:51:03,200 INFO: Copying 'Contract_2024-12-09-E50.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Contract_2024_12_09_E50_keras_43700_1_pviyyc
+2026-05-09 12:51:03,200 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Contract_2024_12_09_E50_keras_43700_1_pviyyc\Contract_2024-12-09-E50.keras
+2026-05-09 12:51:03,232 INFO: Copying 'Tricks_2024-12-09-E50.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Tricks_2024_12_09_E50_keras_43700_nbkj2raa
+2026-05-09 12:51:03,233 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Tricks_2024_12_09_E50_keras_43700_nbkj2raa\Tricks_2024-12-09-E50.keras
+2026-05-09 12:51:03,259 INFO: Copying 'BEN-21GF-Info-8730_2025-04-18-E30.keras' to temporary location: D:\BEN_model_temp_storage\isolated_BEN_21GF_Info_8730_2025_04_18_E30_keras_43700_643xqukd
+2026-05-09 12:51:03,297 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_BEN_21GF_Info_8730_2025_04_18_E30_keras_43700_643xqukd\BEN-21GF-Info-8730_2025-04-18-E30.keras
+2026-05-09 12:51:03,373 INFO: Copying 'Lead-Suit_2024-11-04-E200.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Lead_Suit_2024_11_04_E200_keras_43700_jzgfdq0f
+2026-05-09 12:51:03,421 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Lead_Suit_2024_11_04_E200_keras_43700_jzgfdq0f\Lead-Suit_2024-11-04-E200.keras
+2026-05-09 12:51:03,470 INFO: Copying 'Lead-NT_2024-11-04-E200.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Lead_NT_2024_11_04_E200_keras_43700_rrnipb16
+2026-05-09 12:51:03,519 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Lead_NT_2024_11_04_E200_keras_43700_rrnipb16\Lead-NT_2024-11-04-E200.keras
+2026-05-09 12:51:03,562 INFO: Copying 'SD_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_SD_2024_07_08_E20_keras_43700_2vyi493f
+2026-05-09 12:51:03,630 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_SD_2024_07_08_E20_keras_43700_2vyi493f\SD_2024-07-08-E20.keras
+2026-05-09 12:51:03,680 INFO: Copying 'RPDD_2024-07-08-E02.keras' to temporary location: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_43700_1evvir_7
+2026-05-09 12:51:03,745 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_43700_1evvir_7\RPDD_2024-07-08-E02.keras
+2026-05-09 12:51:03,794 INFO: Copying 'lefty_nt_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_lefty_nt_2024_07_08_E20_keras_43700_av3i3r5p
+2026-05-09 12:51:03,861 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_lefty_nt_2024_07_08_E20_keras_43700_av3i3r5p\lefty_nt_2024-07-08-E20.keras
+2026-05-09 12:51:03,903 INFO: Copying 'dummy_nt_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_dummy_nt_2024_07_08_E20_keras_43700_9zwy4kdr
+2026-05-09 12:51:03,962 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_dummy_nt_2024_07_08_E20_keras_43700_9zwy4kdr\dummy_nt_2024-07-08-E20.keras
+2026-05-09 12:51:03,999 INFO: Copying 'righty_nt_2024-07-16-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_righty_nt_2024_07_16_E20_keras_43700_s7pk50z7
+2026-05-09 12:51:04,161 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_righty_nt_2024_07_16_E20_keras_43700_s7pk50z7\righty_nt_2024-07-16-E20.keras
+2026-05-09 12:51:04,202 INFO: Copying 'decl_nt_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_decl_nt_2024_07_08_E20_keras_43700_20nke5oz
+2026-05-09 12:51:04,267 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_decl_nt_2024_07_08_E20_keras_43700_20nke5oz\decl_nt_2024-07-08-E20.keras
+2026-05-09 12:51:04,304 INFO: Copying 'lefty_suit_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_lefty_suit_2024_07_08_E20_keras_43700_itmn5xbs
+2026-05-09 12:51:04,365 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_lefty_suit_2024_07_08_E20_keras_43700_itmn5xbs\lefty_suit_2024-07-08-E20.keras
+2026-05-09 12:51:04,402 INFO: Copying 'dummy_suit_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_dummy_suit_2024_07_08_E20_keras_43700_efda1ngw
+2026-05-09 12:51:04,482 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_dummy_suit_2024_07_08_E20_keras_43700_efda1ngw\dummy_suit_2024-07-08-E20.keras
+2026-05-09 12:51:04,520 INFO: Copying 'righty_suit_2024-07-16-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_righty_suit_2024_07_16_E20_keras_43700_njmm2pyk
+2026-05-09 12:51:04,612 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_righty_suit_2024_07_16_E20_keras_43700_njmm2pyk\righty_suit_2024-07-16-E20.keras
+2026-05-09 12:51:04,660 INFO: Copying 'decl_suit_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_decl_suit_2024_07_08_E20_keras_43700_aocv43kb
+2026-05-09 12:51:04,717 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_decl_suit_2024_07_08_E20_keras_43700_aocv43kb\decl_suit_2024-07-08-E20.keras
+2026-05-09 12:51:04,760 INFO: Loading NN-only models from src/config/nn_only.conf
+2026-05-09 12:51:04,761 INFO: Checking preferred drives for temporary storage: ['D', 'F', 'C']
+2026-05-09 12:51:04,762 INFO: Drive D: Found. Free space: 753.27 GB
+2026-05-09 12:51:04,762 INFO: Drive F: Not found.
+2026-05-09 12:51:04,762 INFO: Drive C: Found. Free space: 450.44 GB
+2026-05-09 12:51:04,762 INFO: Selected Drive D: as the base for temporary files (753.27 GB free). Path: D:\BEN_model_temp_storage
+2026-05-09 12:51:04,762 INFO: Copying 'GIB-BBO-8730_2025-04-19-E30.keras' to temporary location: D:\BEN_model_temp_storage\isolated_GIB_BBO_8730_2025_04_19_E30_keras_43700_51bcn5a2
+2026-05-09 12:51:04,800 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_GIB_BBO_8730_2025_04_19_E30_keras_43700_51bcn5a2\GIB-BBO-8730_2025-04-19-E30.keras
+2026-05-09 12:51:04,872 INFO: Copying 'GIB-BBO-8730_2025-04-19-E30.keras' to temporary location: D:\BEN_model_temp_storage\isolated_GIB_BBO_8730_2025_04_19_E30_keras_43700_jlg_60gs
+2026-05-09 12:51:04,874 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_GIB_BBO_8730_2025_04_19_E30_keras_43700_jlg_60gs\GIB-BBO-8730_2025-04-19-E30.keras
+2026-05-09 12:51:04,946 INFO: Copying 'Contract_2024-12-09-E50.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Contract_2024_12_09_E50_keras_43700_fy0cgzee
+2026-05-09 12:51:04,947 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Contract_2024_12_09_E50_keras_43700_fy0cgzee\Contract_2024-12-09-E50.keras
+2026-05-09 12:51:04,969 INFO: Copying 'Tricks_2024-12-09-E50.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Tricks_2024_12_09_E50_keras_43700_fyan78ea
+2026-05-09 12:51:04,970 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Tricks_2024_12_09_E50_keras_43700_fyan78ea\Tricks_2024-12-09-E50.keras
+2026-05-09 12:51:04,991 INFO: Copying 'GIB-BBOInfo-8730_2025-04-19-E30.keras' to temporary location: D:\BEN_model_temp_storage\isolated_GIB_BBOInfo_8730_2025_04_19_E30_keras_43700_rzhy_jzb
+2026-05-09 12:51:05,029 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_GIB_BBOInfo_8730_2025_04_19_E30_keras_43700_rzhy_jzb\GIB-BBOInfo-8730_2025-04-19-E30.keras
+2026-05-09 12:51:05,111 INFO: Copying 'Lead-Suit_2024-11-04-E200.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Lead_Suit_2024_11_04_E200_keras_43700_2noo3k50
+2026-05-09 12:51:05,114 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Lead_Suit_2024_11_04_E200_keras_43700_2noo3k50\Lead-Suit_2024-11-04-E200.keras
+2026-05-09 12:51:05,153 INFO: Copying 'Lead-NT_2024-11-04-E200.keras' to temporary location: D:\BEN_model_temp_storage\isolated_Lead_NT_2024_11_04_E200_keras_43700_2gif6ttq
+2026-05-09 12:51:05,155 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_Lead_NT_2024_11_04_E200_keras_43700_2gif6ttq\Lead-NT_2024-11-04-E200.keras
+2026-05-09 12:51:05,199 INFO: Copying 'RPDD_2024-07-08-E02.keras' to temporary location: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_43700_16wnlu9g
+2026-05-09 12:51:05,202 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_43700_16wnlu9g\RPDD_2024-07-08-E02.keras
+2026-05-09 12:51:05,254 INFO: Copying 'RPDD_2024-07-08-E02.keras' to temporary location: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_43700_eglox7cc
+2026-05-09 12:51:05,257 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_43700_eglox7cc\RPDD_2024-07-08-E02.keras
+2026-05-09 12:51:05,304 INFO: Copying 'lefty_nt_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_lefty_nt_2024_07_08_E20_keras_43700_yzumukq2
+2026-05-09 12:51:05,306 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_lefty_nt_2024_07_08_E20_keras_43700_yzumukq2\lefty_nt_2024-07-08-E20.keras
+2026-05-09 12:51:05,343 INFO: Copying 'dummy_nt_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_dummy_nt_2024_07_08_E20_keras_43700_v5bn2swc
+2026-05-09 12:51:05,346 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_dummy_nt_2024_07_08_E20_keras_43700_v5bn2swc\dummy_nt_2024-07-08-E20.keras
+2026-05-09 12:51:05,383 INFO: Copying 'righty_nt_2024-07-16-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_righty_nt_2024_07_16_E20_keras_43700_t_e4ybjh
+2026-05-09 12:51:05,385 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_righty_nt_2024_07_16_E20_keras_43700_t_e4ybjh\righty_nt_2024-07-16-E20.keras
+2026-05-09 12:51:05,424 INFO: Copying 'decl_nt_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_decl_nt_2024_07_08_E20_keras_43700_df4bf2v1
+2026-05-09 12:51:05,426 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_decl_nt_2024_07_08_E20_keras_43700_df4bf2v1\decl_nt_2024-07-08-E20.keras
+2026-05-09 12:51:05,463 INFO: Copying 'lefty_suit_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_lefty_suit_2024_07_08_E20_keras_43700_i8vgcclu
+2026-05-09 12:51:05,466 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_lefty_suit_2024_07_08_E20_keras_43700_i8vgcclu\lefty_suit_2024-07-08-E20.keras
+2026-05-09 12:51:05,502 INFO: Copying 'dummy_suit_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_dummy_suit_2024_07_08_E20_keras_43700_jael9tra
+2026-05-09 12:51:05,505 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_dummy_suit_2024_07_08_E20_keras_43700_jael9tra\dummy_suit_2024-07-08-E20.keras
+2026-05-09 12:51:05,542 INFO: Copying 'righty_suit_2024-07-16-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_righty_suit_2024_07_16_E20_keras_43700_1ewjjnv2
+2026-05-09 12:51:05,545 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_righty_suit_2024_07_16_E20_keras_43700_1ewjjnv2\righty_suit_2024-07-16-E20.keras
+2026-05-09 12:51:05,584 INFO: Copying 'decl_suit_2024-07-08-E20.keras' to temporary location: D:\BEN_model_temp_storage\isolated_decl_suit_2024_07_08_E20_keras_43700_936p8n8d
+2026-05-09 12:51:05,586 INFO: Successfully created temporary copy: D:\BEN_model_temp_storage\isolated_decl_suit_2024_07_08_E20_keras_43700_936p8n8d\decl_suit_2024-07-08-E20.keras
+2026-05-09 12:51:06.125423: E tensorflow/core/util/util.cc:131] oneDNN supports DT_HALF only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+Quality 0.38 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1D', '2N', '3D', '3H', '4D', 'PASS', 'PASS', '4H', '5D'] - Samplings: 32000 max 30000
+Quality 0.39 to low for auction ['PAD_START', 'PAD_START', 'PASS', 'PASS', 'PASS', '1D', '2N', '3D', '3H', '4D', 'PASS', 'PASS', '4H', '5D', 'PASS', 'PASS', 'X', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+2026-05-09 12:53:36,476 INFO: [10/100] 120 positions, 88.3% agreement
+Quality 0.36 to low for auction ['1D', '1N', 'X', '2H', 'PASS', '3S', 'PASS', 'PASS', '4D', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1D', '1N', 'X', '2H', 'PASS', '3S', 'PASS', 'PASS', '4D', 'PASS']
+Quality 0.37 to low for auction ['1D', '1N', 'X', '2H', 'PASS', '3S', 'PASS', 'PASS', '4D', 'PASS', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1D', '1N', 'X', '2H', 'PASS', '3S', 'PASS', 'PASS', '4D', 'PASS', 'PASS']
+No samples found for auction ['PAD_START', 'PASS', '2C', 'PASS', '2D', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D', 'PASS', '5S', 'PASS', '6D', 'PASS', '6H'] - Samplings: 50000 max 45000
+Quality -1.00 to low for auction ['PAD_START', 'PASS', '2C', 'PASS', '2D', 'PASS', '2H', 'PASS', '3H', 'PASS', '3N', 'PASS', '4D', 'PASS', '4H', 'PASS', '4N', 'PASS', '5D', 'PASS', '5S', 'PASS', '6D', 'PASS', '6H'] - Samplings: 50000 max 45000
+2026-05-09 12:55:36,441 INFO: [20/100] 243 positions, 88.9% agreement
+2026-05-09 12:57:48,377 INFO: [30/100] 361 positions, 88.6% agreement
+2026-05-09 12:59:18,527 INFO: [40/100] 451 positions, 88.0% agreement
+2026-05-09 13:02:01,656 INFO: [50/100] 568 positions, 87.7% agreement
+2026-05-09 13:03:41,496 INFO: [60/100] 674 positions, 88.3% agreement
+2026-05-09 13:06:16,673 INFO: [70/100] 805 positions, 88.3% agreement
+Quality 0.34 to low for auction ['PASS', '1N', '2S', '2N', 'PASS', '3C', 'PASS', 'PASS'] - Samplings: 20000 max 20000
+Quality 0.28 to low for auction ['PASS', '1N', '2S', '2N', 'PASS', '3C', 'PASS', 'PASS', '3S'] - Samplings: 20000 max 20000
+Quality 0.26 to low for auction ['PASS', '1N', '2S', '2N', 'PASS', '3C', 'PASS', 'PASS', '3S', 'PASS', 'PASS', '4C'] - Samplings: 32000 max 30000
+Quality 0.32 to low for auction ['PASS', '1N', '2S', '2N', 'PASS', '3C', 'PASS', 'PASS', '3S', 'PASS', 'PASS', '4C', 'PASS'] - Samplings: 32000 max 30000
+2026-05-09 13:08:27,197 INFO: [80/100] 915 positions, 88.7% agreement
+Quality 0.31 to low for auction ['1H', '2C', 'PASS', 'PASS', '2D', 'PASS', '2H', '3D', 'PASS'] - Samplings: 20000 max 20000
+Quality 0.26 to low for auction ['1H', '2C', 'PASS', 'PASS', '2D', 'PASS', '2H', '3D', 'PASS', '3S', 'X'] - Samplings: 32000 max 30000
+Skipping their doubles
+Updated auction ['1H', '2C', 'PASS', 'PASS', '2D', 'PASS', '2H', '3D', 'PASS', '3S', 'PASS']
+Quality 0.09 to low for auction ['1H', '2C', 'PASS', 'PASS', '2D', 'PASS', '2H', '3D', 'PASS', '3S', 'X', '4C'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1H', '2C', 'PASS', 'PASS', '2D', 'PASS', '2H', '3D', 'PASS', '3S', 'X', '4C']
+Quality 0.18 to low for auction ['1H', '2C', 'PASS', 'PASS', '2D', 'PASS', '2H', '3D', 'PASS', '3S', 'X', '4C', 'PASS'] - Samplings: 32000 max 30000
+Skipping their doubles
+Could not update auction ['1H', '2C', 'PASS', 'PASS', '2D', 'PASS', '2H', '3D', 'PASS', '3S', 'X', '4C', 'PASS']
+2026-05-09 13:10:05,034 INFO: [90/100] 1019 positions, 88.7% agreement
+2026-05-09 13:12:12,813 INFO: [100/100] 1132 positions, 88.8% agreement
+
+============================================================
+  BBA-vs-NN BIDDING DISAGREEMENT (n=100 deals)
+  BBA conf:    src/config/BEN-21GF-ACE.conf
+  NN-only:     src/config/nn_only.conf
+============================================================
+
+  Total bid positions: 1132
+  Overall agreement:   1005/1132 = 88.8%
+  Disagreement rate:   11.2%
+
+  By auction stage:
+    opening   :  100 positions, 99.0% agreement
+    response  :  100 positions, 94.0% agreement
+    rebid     :  100 positions, 92.0% agreement
+    later     :  832 positions, 86.5% agreement
+
+  Top 15 disagreement patterns (bba_bid -> nn_bid):
+    PASS   -> X     : 6
+    5C     -> 5D    : 4
+    4H     -> PASS  : 3
+    X      -> PASS  : 3
+    3H     -> PASS  : 3
+    PASS   -> 3D    : 3
+    3N     -> PASS  : 3
+    2D     -> PASS  : 2
+    3S     -> 2S    : 2
+    4D     -> PASS  : 2
+    5D     -> 5C    : 2
+    5S     -> 6H    : 2
+    4N     -> PASS  : 2
+    4S     -> PASS  : 2
+    4C     -> 3N    : 2
+
+  Elapsed: 1267s (12.7s/deal)
+============================================================
+
+2026-05-09 13:12:19,978 INFO: Cleaning up 34 temporary directories...
+2026-05-09 13:12:19,979 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_43700_uekp146s
+2026-05-09 13:12:19,980 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_BEN_21GF_8730_2025_04_18_E30_keras_43700_3j3ftrzi
+2026-05-09 13:12:19,980 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Contract_2024_12_09_E50_keras_43700_1_pviyyc
+2026-05-09 13:12:19,981 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Tricks_2024_12_09_E50_keras_43700_nbkj2raa
+2026-05-09 13:12:19,981 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_BEN_21GF_Info_8730_2025_04_18_E30_keras_43700_643xqukd
+2026-05-09 13:12:19,982 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Lead_Suit_2024_11_04_E200_keras_43700_jzgfdq0f
+2026-05-09 13:12:19,983 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Lead_NT_2024_11_04_E200_keras_43700_rrnipb16
+2026-05-09 13:12:19,983 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_SD_2024_07_08_E20_keras_43700_2vyi493f
+2026-05-09 13:12:19,984 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_43700_1evvir_7
+2026-05-09 13:12:19,985 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_lefty_nt_2024_07_08_E20_keras_43700_av3i3r5p
+2026-05-09 13:12:19,986 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_dummy_nt_2024_07_08_E20_keras_43700_9zwy4kdr
+2026-05-09 13:12:19,986 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_righty_nt_2024_07_16_E20_keras_43700_s7pk50z7
+2026-05-09 13:12:19,987 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_decl_nt_2024_07_08_E20_keras_43700_20nke5oz
+2026-05-09 13:12:19,988 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_lefty_suit_2024_07_08_E20_keras_43700_itmn5xbs
+2026-05-09 13:12:19,989 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_dummy_suit_2024_07_08_E20_keras_43700_efda1ngw
+2026-05-09 13:12:19,989 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_righty_suit_2024_07_16_E20_keras_43700_njmm2pyk
+2026-05-09 13:12:19,990 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_decl_suit_2024_07_08_E20_keras_43700_aocv43kb
+2026-05-09 13:12:19,991 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_GIB_BBO_8730_2025_04_19_E30_keras_43700_51bcn5a2
+2026-05-09 13:12:19,991 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_GIB_BBO_8730_2025_04_19_E30_keras_43700_jlg_60gs
+2026-05-09 13:12:19,992 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Contract_2024_12_09_E50_keras_43700_fy0cgzee
+2026-05-09 13:12:19,992 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Tricks_2024_12_09_E50_keras_43700_fyan78ea
+2026-05-09 13:12:19,993 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_GIB_BBOInfo_8730_2025_04_19_E30_keras_43700_rzhy_jzb
+2026-05-09 13:12:19,993 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Lead_Suit_2024_11_04_E200_keras_43700_2noo3k50
+2026-05-09 13:12:19,994 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_Lead_NT_2024_11_04_E200_keras_43700_2gif6ttq
+2026-05-09 13:12:19,995 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_43700_16wnlu9g
+2026-05-09 13:12:19,996 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_RPDD_2024_07_08_E02_keras_43700_eglox7cc
+2026-05-09 13:12:19,996 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_lefty_nt_2024_07_08_E20_keras_43700_yzumukq2
+2026-05-09 13:12:19,997 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_dummy_nt_2024_07_08_E20_keras_43700_v5bn2swc
+2026-05-09 13:12:19,998 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_righty_nt_2024_07_16_E20_keras_43700_t_e4ybjh
+2026-05-09 13:12:19,998 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_decl_nt_2024_07_08_E20_keras_43700_df4bf2v1
+2026-05-09 13:12:19,999 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_lefty_suit_2024_07_08_E20_keras_43700_i8vgcclu
+2026-05-09 13:12:20,000 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_dummy_suit_2024_07_08_E20_keras_43700_jael9tra
+2026-05-09 13:12:20,001 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_righty_suit_2024_07_16_E20_keras_43700_1ewjjnv2
+2026-05-09 13:12:20,001 INFO: Successfully removed temporary directory: D:\BEN_model_temp_storage\isolated_decl_suit_2024_07_08_E20_keras_43700_936p8n8d
+2026-05-09 13:12:20,002 INFO: Cleanup summary: 34 directories cleaned, 0 failed.
