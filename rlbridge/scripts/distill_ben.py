@@ -61,6 +61,14 @@ def main():
     ben_models = Models.from_conf(conf, base_path=repo_root, verbose=True)
     logger.info(f"Loaded BEN models from {conf_path}")
 
+    # Wire a real Sample helper and DDS solver when the conf enables BBA
+    # (same fix as evaluate_vs_ben.py:b264cce / 10d2eba).
+    from sample import Sample
+    sample_helper = Sample.from_conf(conf, verbose=False)
+
+    from rlbridge.engine.dds import get_solver
+    ddsolver = get_solver()
+
     from rlbridge.engine.deal import Deal
     from rlbridge.engine.game import Game
     from rlbridge.engine.ben_agent import BenAgent
@@ -73,7 +81,9 @@ def main():
 
     for i in range(args.games):
         deal = Deal.random(rng)
-        agents = [BenAgent(ben_models, deal) for _ in range(4)]
+        agents = [BenAgent(ben_models, deal,
+                           sample_helper=sample_helper, ddsolver=ddsolver)
+                  for _ in range(4)]
 
         try:
             result = Game(agents, deal).play()
