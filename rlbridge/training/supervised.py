@@ -61,37 +61,57 @@ class SupervisedTrainer:
                                   torch.zeros_like(kl_per_pos))
         return kl_per_pos.sum(dim=-1).mean()
 
+    @staticmethod
+    def _weighted_ce(logits, targets, weights):
+        """Weighted-mean CE loss. Falls back to 0 when total weight is 0."""
+        per_ex = F.cross_entropy(logits, targets, reduction='none')
+        wsum = weights.sum()
+        if wsum.item() == 0.0:
+            return torch.zeros((), device=logits.device, dtype=per_ex.dtype)
+        return (per_ex * weights).sum() / wsum
+
     def _compute_loss_and_acc(self, bid_logits, card_logits, targets_int,
-                              soft_targets, is_bid, is_soft):
+                              soft_targets, is_bid, is_soft, weights=None):
         """Shared CE+KL pathway for train and eval.
 
         Returns (loss_tensor, n_correct, n_examples_for_acc).
         ``n_examples_for_acc`` excludes soft (PIMC) examples, since the soft-KL
         head doesn't have a clean "correct argmax" under near-uniform tied
         targets. Accuracy is reported over hard examples only.
+
+        ``weights`` is an optional (B,) tensor of per-example loss weights.
+        With uniform weights this reduces exactly to mean CE.
         """
         bid_idx = is_bid.nonzero(as_tuple=True)[0]
         card_hard_idx = (~is_bid & ~is_soft).nonzero(as_tuple=True)[0]
         card_soft_idx = is_soft.nonzero(as_tuple=True)[0]
 
+        if weights is None:
+            weights = torch.ones(is_bid.shape[0], device=self.device)
+
         loss = torch.tensor(0.0, device=self.device)
         n_correct = 0
         if len(bid_idx) > 0:
-            loss = loss + F.cross_entropy(
-                bid_logits[bid_idx], targets_int[bid_idx]
+            loss = loss + self._weighted_ce(
+                bid_logits[bid_idx], targets_int[bid_idx], weights[bid_idx]
             )
             n_correct += (bid_logits[bid_idx].argmax(dim=-1)
                           == targets_int[bid_idx]).sum().item()
         if len(card_hard_idx) > 0:
-            loss = loss + F.cross_entropy(
-                card_logits[card_hard_idx], targets_int[card_hard_idx]
+            loss = loss + self._weighted_ce(
+                card_logits[card_hard_idx], targets_int[card_hard_idx],
+                weights[card_hard_idx],
             )
             n_correct += (card_logits[card_hard_idx].argmax(dim=-1)
                           == targets_int[card_hard_idx]).sum().item()
         if len(card_soft_idx) > 0:
-            loss = loss + self._soft_kl_loss(
+            kl = self._soft_kl_loss(
                 card_logits[card_soft_idx], soft_targets[card_soft_idx]
             )
+            # Uniform weights → unchanged behaviour. With non-uniform card
+            # weights, scale the KL term by the mean card weight.
+            w_mean = weights[card_soft_idx].mean()
+            loss = loss + kl * w_mean
         n_acc = len(bid_idx) + len(card_hard_idx)
         return loss, n_correct, n_acc
 
@@ -103,17 +123,25 @@ class SupervisedTrainer:
         total_acc_samples = 0
         total_loss_samples = 0
 
-        for batch, targets_int, soft_targets, is_bid, is_soft in dataloader:
+        for batch_tuple in dataloader:
+            if len(batch_tuple) == 6:
+                batch, targets_int, soft_targets, is_bid, is_soft, weights = batch_tuple
+            else:
+                batch, targets_int, soft_targets, is_bid, is_soft = batch_tuple
+                weights = None
             batch = {k: v.to(self.device) for k, v in batch.items()}
             targets_int = targets_int.to(self.device)
             soft_targets = soft_targets.to(self.device)
             is_bid = is_bid.to(self.device)
             is_soft = is_soft.to(self.device)
+            if weights is not None:
+                weights = weights.to(self.device)
 
             bid_logits, card_logits, _ = self.model(batch)
 
             loss, n_correct, n_acc = self._compute_loss_and_acc(
-                bid_logits, card_logits, targets_int, soft_targets, is_bid, is_soft
+                bid_logits, card_logits, targets_int, soft_targets,
+                is_bid, is_soft, weights,
             )
 
             self.optimizer.zero_grad()
@@ -140,16 +168,25 @@ class SupervisedTrainer:
         total_acc_samples = 0
         total_loss_samples = 0
 
-        for batch, targets_int, soft_targets, is_bid, is_soft in dataloader:
+        for batch_tuple in dataloader:
+            # Collate now returns a 6-tuple; tolerate legacy 5-tuples.
+            if len(batch_tuple) == 6:
+                batch, targets_int, soft_targets, is_bid, is_soft, weights = batch_tuple
+            else:
+                batch, targets_int, soft_targets, is_bid, is_soft = batch_tuple
+                weights = None
             batch = {k: v.to(self.device) for k, v in batch.items()}
             targets_int = targets_int.to(self.device)
             soft_targets = soft_targets.to(self.device)
             is_bid = is_bid.to(self.device)
             is_soft = is_soft.to(self.device)
+            if weights is not None:
+                weights = weights.to(self.device)
 
             bid_logits, card_logits, _ = self.model(batch)
             loss, n_correct, n_acc = self._compute_loss_and_acc(
-                bid_logits, card_logits, targets_int, soft_targets, is_bid, is_soft
+                bid_logits, card_logits, targets_int, soft_targets,
+                is_bid, is_soft, weights,
             )
 
             total_loss += loss.item() * len(is_bid)

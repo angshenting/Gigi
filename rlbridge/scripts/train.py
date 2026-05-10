@@ -80,6 +80,16 @@ def parse_args():
                         help='Path to pickle of (obs, action, is_bid) from distill_ben.py')
     parser.add_argument('--val-split-frac', type=float, default=0.05,
                         help='Held-out fraction of distill data for validation (default 0.05)')
+    parser.add_argument('--bid-stage-weights', type=str, default=None,
+                        help='Comma-separated 4-tuple of per-stage bid loss '
+                             'weights: opening,response,rebid,later. '
+                             'Stage = #non-PAD bids before this position. '
+                             'Default (None) = all 1.0. Move 6 default: '
+                             '"0.0,0.25,0.5,1.0".')
+    parser.add_argument('--card-loss-weight', type=float, default=1.0,
+                        help='Per-example weight on card-play examples in the '
+                             'pretrain/distill loss. Set to 0 to freeze the '
+                             'card head against this dataset (Move 6).')
 
     # Opponent pool
     parser.add_argument('--pool-ben-ratio', type=float, default=0.0,
@@ -100,6 +110,24 @@ def main():
         level=logging.INFO,
         format='%(asctime)s %(name)s %(levelname)s: %(message)s',
     )
+
+    bid_stage_weights = None
+    if args.bid_stage_weights:
+        parts = [p.strip() for p in args.bid_stage_weights.split(',') if p.strip()]
+        if len(parts) != 4:
+            raise SystemExit(
+                f"ERROR: --bid-stage-weights needs 4 comma-separated floats "
+                f"(opening,response,rebid,later); got {args.bid_stage_weights!r}"
+            )
+        try:
+            bid_stage_weights = tuple(float(p) for p in parts)
+        except ValueError as e:
+            raise SystemExit(f"ERROR: --bid-stage-weights parse failed: {e}")
+        logging.info(
+            f"Bid stage loss weights: opening={bid_stage_weights[0]} "
+            f"response={bid_stage_weights[1]} rebid={bid_stage_weights[2]} "
+            f"later={bid_stage_weights[3]}"
+        )
 
     model_config = ModelConfig(
         d_model=args.d_model,
@@ -197,7 +225,11 @@ def main():
         logging.info(f"Generated {len(examples)} examples: {bid_count} bidding, {card_count} card play")
 
         if examples:
-            dataset = PretrainDataset(examples, model_config)
+            dataset = PretrainDataset(
+                examples, model_config,
+                bid_stage_weights=bid_stage_weights,
+                card_weight=args.card_loss_weight,
+            )
             collate_fn = make_collate_fn(model_config)
             dataloader = DataLoader(
                 dataset,
@@ -257,14 +289,22 @@ def main():
 
             collate_fn = make_collate_fn(model_config)
             train_loader = DataLoader(
-                PretrainDataset(train_examples, model_config),
+                PretrainDataset(
+                    train_examples, model_config,
+                    bid_stage_weights=bid_stage_weights,
+                    card_weight=args.card_loss_weight,
+                ),
                 batch_size=args.pretrain_batch_size,
                 shuffle=True,
                 collate_fn=collate_fn,
                 num_workers=0,
             )
             val_loader = DataLoader(
-                PretrainDataset(val_examples, model_config),
+                PretrainDataset(
+                    val_examples, model_config,
+                    bid_stage_weights=bid_stage_weights,
+                    card_weight=args.card_loss_weight,
+                ),
                 batch_size=args.pretrain_batch_size,
                 shuffle=False,
                 collate_fn=collate_fn,

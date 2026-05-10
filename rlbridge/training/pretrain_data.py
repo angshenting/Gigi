@@ -578,19 +578,52 @@ class PretrainDataset(Dataset):
     Encodes observations lazily to avoid high memory usage with large datasets.
     """
 
-    def __init__(self, examples, model_config: ModelConfig = None):
+    def __init__(self, examples, model_config: ModelConfig = None,
+                 bid_stage_weights=None, card_weight: float = 1.0):
         """
         Args:
             examples: list of (obs, target_action_id, is_bid) from
                       generate_full_game_examples(), or legacy 2-tuples from
                       generate_supervised_examples().
             model_config: ModelConfig for encode_observation()
+            bid_stage_weights: optional 4-tuple of floats
+                (opening, response, rebid, later) used as per-example loss
+                weights for bidding examples. Stage is computed from the
+                pre-bid auction length (excluding PAD_START tokens). When
+                None, all bidding examples get weight 1.0 — backward-compat.
+            card_weight: per-example weight applied to all card-play
+                examples. Default 1.0; set to 0.0 to freeze the card head's
+                gradient contribution from this dataset.
         """
         self.model_config = model_config or ModelConfig()
         self.examples = examples
+        if bid_stage_weights is not None:
+            ws = tuple(float(w) for w in bid_stage_weights)
+            if len(ws) != 4:
+                raise ValueError(
+                    f"bid_stage_weights must be 4 floats "
+                    f"(opening, response, rebid, later); got {ws}"
+                )
+            self.bid_stage_weights = ws
+        else:
+            self.bid_stage_weights = None
+        self.card_weight = float(card_weight)
 
     def __len__(self):
         return len(self.examples)
+
+    def _bid_weight(self, obs) -> float:
+        if self.bid_stage_weights is None:
+            return 1.0
+        auction = obs.get('auction', ()) if isinstance(obs, dict) else ()
+        n = sum(1 for b in auction if b != 'PAD_START')
+        if n == 0:
+            return self.bid_stage_weights[0]
+        if n == 1:
+            return self.bid_stage_weights[1]
+        if n == 2:
+            return self.bid_stage_weights[2]
+        return self.bid_stage_weights[3]
 
     def __getitem__(self, idx):
         ex = self.examples[idx]
@@ -603,7 +636,8 @@ class PretrainDataset(Dataset):
         # is_soft is True iff target is a per-card vector (PIMC raw scores).
         # Otherwise target is an int action id (BEN-style hard label).
         is_soft = isinstance(target, np.ndarray)
-        return enc, target, is_bid, is_soft
+        weight = self._bid_weight(obs) if is_bid else self.card_weight
+        return enc, target, is_bid, is_soft, weight
 
 
 # Backwards-compatible alias
@@ -616,14 +650,16 @@ def bidding_collate_fn(batch, model_config=None):
     Uses collate_observations() for proper padding of variable-length sequences.
 
     Args:
-        batch: list of (encoded_obs, target, is_bid, is_soft) tuples
+        batch: list of (encoded_obs, target, is_bid, is_soft[, weight]) tuples
             where ``target`` is either int (hard label) or np.ndarray(52,)
-            (raw DDS expected-tricks for soft KL targets).
+            (raw DDS expected-tricks for soft KL targets). The trailing
+            weight is optional; legacy 4-tuples default to weight 1.0.
 
     Returns:
-        (batch_dict, targets_int, soft_targets, is_bid, is_soft)
+        (batch_dict, targets_int, soft_targets, is_bid, is_soft, weights)
         targets_int : (B,) long  — valid where is_soft=False
         soft_targets: (B, 52) float — valid where is_soft=True
+        weights     : (B,) float — per-example loss weight
     """
     if model_config is None:
         model_config = ModelConfig()
@@ -632,6 +668,10 @@ def bidding_collate_fn(batch, model_config=None):
     raw_targets = [item[1] for item in batch]
     is_bid = torch.tensor([item[2] for item in batch], dtype=torch.bool)
     is_soft = torch.tensor([item[3] for item in batch], dtype=torch.bool)
+    weights = torch.tensor(
+        [float(item[4]) if len(item) > 4 else 1.0 for item in batch],
+        dtype=torch.float32,
+    )
 
     targets_int = torch.zeros(len(batch), dtype=torch.long)
     soft_targets = torch.zeros(len(batch), 52, dtype=torch.float32)
@@ -642,7 +682,7 @@ def bidding_collate_fn(batch, model_config=None):
             targets_int[i] = int(t)
 
     batch_dict = collate_observations(obs_list, model_config)
-    return batch_dict, targets_int, soft_targets, is_bid, is_soft
+    return batch_dict, targets_int, soft_targets, is_bid, is_soft, weights
 
 
 def make_collate_fn(model_config: ModelConfig = None):
